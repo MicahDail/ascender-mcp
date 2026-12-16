@@ -62,18 +62,17 @@ afterEach(async () => {
 describe("config and cache", () => {
   it("configFromEnv reads every variable and falls back to defaults", () => {
     const empty = configFromEnv({});
-    expect(empty).toEqual({ username: undefined, password: undefined, districtId: undefined, baseUrl: "https://portals10.ascendertx.com", cacheFile: undefined, timeoutMs: undefined, minDelayMs: undefined, hostCacheFile: undefined, autoDiscoverHost: true });
+    expect(empty).toEqual({ username: undefined, password: undefined, baseUrl: "", cacheFile: undefined, timeoutMs: undefined, minDelayMs: undefined, configError: expect.stringContaining("ASCENDER_PORTAL_URL is not set") });
     const full = configFromEnv({
       ASCENDER_USERNAME: "u",
       ASCENDER_PASSWORD: "p",
-      ASCENDER_DISTRICT_ID: "000000",
-      ASCENDER_BASE_URL: "https://portal.example.test///",
+      ASCENDER_PORTAL_URL: "https://portals20.ascendertx.com/ParentPortal/login?distid=000000",
       ASCENDER_CACHE_FILE: "/tmp/x.json",
       ASCENDER_TIMEOUT_MS: "1234",
       ASCENDER_MIN_DELAY_MS: "5",
     });
-    expect(full).toEqual({ username: "u", password: "p", districtId: "000000", baseUrl: "https://portal.example.test", cacheFile: "/tmp/x.json", timeoutMs: 1234, minDelayMs: 5, hostCacheFile: undefined });
-    expect(configFromEnv().baseUrl).toMatch(/^https:\/\//);
+    expect(full).toEqual({ username: "u", password: "p", districtId: "000000", baseUrl: "https://portals20.ascendertx.com", cacheFile: "/tmp/x.json", timeoutMs: 1234, minDelayMs: 5 });
+    expect(configFromEnv().baseUrl).toBe("");
   });
 
   it("ignores cache files for another host or district, unreadable files, and caches without a roster", async () => {

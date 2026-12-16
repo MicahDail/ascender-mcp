@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "ascender-mcp",
   "display_name": "Ascender Parent Portal (unofficial, read-only)",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Unofficial read-only MCP server for the Ascender Parent Portal (district SIS: grades, attendance, report cards). Uses the portal's private pages.",
   "author": {
     "name": "Micah Dail"
@@ -20,7 +20,6 @@
       "env": {
         "ASCENDER_USERNAME": "${user_config.username}",
         "ASCENDER_PASSWORD": "${user_config.password}",
-        "ASCENDER_DISTRICT_ID": "${user_config.district_id}",
         "ASCENDER_PORTAL_URL": "${user_config.portal_url}"
       }
     }
@@ -52,14 +51,8 @@
     "portal_url": {
       "type": "string",
       "title": "Parent Portal login link",
-      "description": "Your district's full Parent Portal login link, copied from the district website (for example https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX). The host and district id are read from it.",
-      "required": false
-    },
-    "district_id": {
-      "type": "string",
-      "title": "District id",
-      "description": "District id from your portal login link (the distid parameter). Only needed if the login link is not set; the server then finds the numbered host that serves the district.",
-      "required": false
+      "description": "Your district's full Parent Portal login link, copied from the district website (for example https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX). It is needed because Ascender serves districts from numbered hosts, and the link carries both the host and the district id. The server reads both from it.",
+      "required": true
     }
   },
   "repository": {

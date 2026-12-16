@@ -1,6 +1,6 @@
 {
   "name": "ascender-mcp",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Unofficial read-only MCP server for the Ascender Parent Portal (district student information system: grades, attendance, report cards). Uses the portal's private pages; not affiliated with Ascender or any school district.",
   "scripts": {
     "build": "tsc -p tsconfig.json",

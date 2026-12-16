@@ -2,6 +2,16 @@
 
 All notable changes to ascender-mcp are documented here.
 
+## [0.3.4] - 2026-12-16
+
+### Changed
+
+- **Breaking:** `ASCENDER_PORTAL_URL` is now the only setting for the portal host and district. Set it to your district's full Parent Portal login link, copied from the district website. The host and district id (`?distid=`) are read from it. A `loginNN.ascendertx.com` host is mapped to the matching `portalsNN.ascendertx.com` host.
+- **Breaking:** `ASCENDER_DISTRICT_ID`, `ASCENDER_BASE_URL` and `ASCENDER_HOST_CACHE_FILE` are no longer read. If you used them, replace them with `ASCENDER_PORTAL_URL`.
+- Removed automatic host discovery and the host cache. `ascender_healthcheck` no longer reports `hostSource` or `hostProbes`; it still reports `baseUrl`.
+- If `ASCENDER_PORTAL_URL` is missing, the server fails with `config_missing` before contacting the portal and says to paste the district's Parent Portal login link. It also fails with `config_missing` when the link is not a valid URL, is not an Ascender portal host (`portalsNN.ascendertx.com` or `loginNN.ascendertx.com`), has no `distid`, or when the portal says the host does not serve that district.
+- Documentation explains why the portal link is needed: Ascender serves districts from numbered hosts, and the link carries both the host and the district id. Without the district, the portal will not log you in.
+
 ## [0.3.3] - 2026-12-16
 
 ### Added

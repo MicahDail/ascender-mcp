@@ -44,7 +44,7 @@ export class TimeoutError extends AscenderError {
 }
 export class NetworkError extends AscenderError {
   constructor(message: string, step = "request") {
-    super(message, "network_error", step, "Could not reach the Ascender Parent Portal. Check the network connection and ASCENDER_BASE_URL.");
+    super(message, "network_error", step, "Could not reach the Ascender Parent Portal. Check the network connection and ASCENDER_PORTAL_URL.");
   }
 }
 export class HttpError extends AscenderError {

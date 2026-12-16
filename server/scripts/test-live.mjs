@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Live, READ-ONLY smoke test. Starts the built MCP server over stdio and calls each tool once.
-// Reads credentials from env or ./.env (ASCENDER_USERNAME + ASCENDER_PASSWORD + ASCENDER_DISTRICT_ID).
+// Reads credentials from env or ./.env (ASCENDER_USERNAME + ASCENDER_PASSWORD + ASCENDER_PORTAL_URL).
 // Prints counts and shapes only: no names, grades, courses, IDs or tokens.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -77,7 +77,7 @@ async function call(name, args = {}) {
   }
 }
 
-if (!process.env.ASCENDER_DISTRICT_ID) console.log("Note: ASCENDER_DISTRICT_ID is not set; the server will fail with config_missing.");
+if (!process.env.ASCENDER_PORTAL_URL) console.log("Note: ASCENDER_PORTAL_URL is not set; the server will fail with config_missing.");
 await call("ascender_healthcheck");
 await call("ascender_list_students");
 await call("ascender_get_summary");

@@ -13,8 +13,10 @@ An unofficial, read-only [Model Context Protocol](https://modelcontextprotocol.i
 
 ## Quick start
 
+`ASCENDER_PORTAL_URL` is your district's Parent Portal login link, copied from the district's website. It is needed because Ascender serves districts from numbered hosts (`portals10`, `portals20` and so on), and the link carries both the host and the district id (`?distid=`). Without the district, the portal will not log you in. See "Find your district" in the full documentation.
+
 ```bash
-ASCENDER_USERNAME=your-username ASCENDER_PASSWORD=... ASCENDER_DISTRICT_ID=000000 npx -y ascender-mcp
+ASCENDER_USERNAME=your-username ASCENDER_PASSWORD=... ASCENDER_PORTAL_URL="https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX" npx -y ascender-mcp
 ```
 
 From this source tree: `cd server && npm ci && npm run build`, then `node dist/index.js`. Credentials are read from environment variables or a local `.env` file, never hardcoded. The optional HTTP transport listens on `http://127.0.0.1:3335/mcp`.
