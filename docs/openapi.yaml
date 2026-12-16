@@ -9,7 +9,7 @@ info:
     Each operation is marked x-status: verified-live or inferred, and x-mcp-tools lists the ascender-mcp 0.3.1 tools that read it (one tool per data source).
 servers:
   - url: https://portals10.ascendertx.com
-    description: Default portal host (ASCENDER_BASE_URL)
+    description: Example portal host; the host and district id come from ASCENDER_PORTAL_URL
 components:
   securitySchemes:
     sessionCookie:

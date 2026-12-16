@@ -7,7 +7,7 @@ Status labels:
 - **verified-live**: requested directly (read-only) and the response was parsed.
 - **inferred**: seen in the portal's JavaScript or HTML but not exercised, or behavior deduced from observations.
 
-Base URL: `https://portals10.ascendertx.com` (configurable with `ASCENDER_BASE_URL`). All paths are under `/ParentPortal`. The district is chosen by the `distid` query parameter on the login page.
+Base URL: the numbered host in the district's Parent Portal login link, for example `https://portals10.ascendertx.com` or `https://portals20.ascendertx.com`. The server reads the host and the district id from `ASCENDER_PORTAL_URL`, which is set to that link. All paths are under `/ParentPortal`. The district is chosen by the `distid` query parameter on the login page.
 
 ## Login flow (verified-live)
 
@@ -96,7 +96,7 @@ Rule: each tool returns exactly one data source. Tools never blend, merge or fal
 
 Removed in 0.2.0: `ascender_get_grades` (split), `ascender_get_attendance` (split), `ascender_get_schedule` (the schedule is part of the summary).
 
-Login requires the district id: `ASCENDER_DISTRICT_ID` is required. Without `distid` on the login page, the login POST redirects to `/ParentPortal/login.html`; the server fails fast with `config_missing` before any request.
+Login requires the district id, which comes from the `distid` value in `ASCENDER_PORTAL_URL`. If `ASCENDER_PORTAL_URL` is missing or has no `distid`, the server fails fast with `config_missing` before any request. Without `distid` on the login page, the login POST redirects to `/ParentPortal/login.html`.
 
 ## Not called (writes or state changes)
 

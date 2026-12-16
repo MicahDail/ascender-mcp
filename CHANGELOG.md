@@ -2,6 +2,14 @@
 
 All notable changes to ascender-mcp are documented here.
 
+## [0.3.6] - 2026-12-16
+
+### Changed
+
+- Replaced the "NN" shorthand in documentation and error messages with plain wording such as "portals10, portals20, and so on" and "login10, login20, and so on". Example links now use `https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX`.
+- Fixed the README contents link to the "Find your district" section.
+- The API map and OpenAPI file now say the portal host and district id come from `ASCENDER_PORTAL_URL`.
+
 ## [0.3.5] - 2026-12-16
 
 ### Removed
@@ -12,17 +20,17 @@ All notable changes to ascender-mcp are documented here.
 
 ### Changed
 
-- **Breaking:** `ASCENDER_PORTAL_URL` is now the only setting for the portal host and district. Set it to your district's full Parent Portal login link, copied from the district website. The host and district id (`?distid=`) are read from it. A `loginNN.ascendertx.com` host is mapped to the matching `portalsNN.ascendertx.com` host.
+- **Breaking:** `ASCENDER_PORTAL_URL` is now the only setting for the portal host and district. Set it to your district's full Parent Portal login link, copied from the district website. The host and district id (`?distid=`) are read from it. A `login` host (`login10`, `login20`, and so on) is mapped to the `portals` host with the same number.
 - **Breaking:** `ASCENDER_DISTRICT_ID`, `ASCENDER_BASE_URL` and `ASCENDER_HOST_CACHE_FILE` are no longer read. If you used them, replace them with `ASCENDER_PORTAL_URL`.
 - Removed automatic host discovery and the host cache. `ascender_healthcheck` no longer reports `hostSource` or `hostProbes`; it still reports `baseUrl`.
-- If `ASCENDER_PORTAL_URL` is missing, the server fails with `config_missing` before contacting the portal and says to paste the district's Parent Portal login link. It also fails with `config_missing` when the link is not a valid URL, is not an Ascender portal host (`portalsNN.ascendertx.com` or `loginNN.ascendertx.com`), has no `distid`, or when the portal says the host does not serve that district.
+- If `ASCENDER_PORTAL_URL` is missing, the server fails with `config_missing` before contacting the portal and says to paste the district's Parent Portal login link. It also fails with `config_missing` when the link is not a valid URL, is not an Ascender portal host (`portals10`, `portals20`, and so on, or `login10`, `login20`, and so on), has no `distid`, or when the portal says the host does not serve that district.
 - Documentation explains why the portal link is needed: Ascender serves districts from numbered hosts, and the link carries both the host and the district id. Without the district, the portal will not log you in.
 
 ## [0.3.3] - 2026-12-16
 
 ### Added
 
-- `ASCENDER_PORTAL_URL`: set it to your district's full Parent Portal login link. The portal host and district id are read from it. A `loginNN.ascendertx.com` host is mapped to the matching `portalsNN.ascendertx.com` host.
+- `ASCENDER_PORTAL_URL`: set it to your district's full Parent Portal login link. The portal host and district id are read from it. A `login` host (`login10`, `login20`, and so on) is mapped to the `portals` host with the same number.
 - Automatic host discovery: with only `ASCENDER_DISTRICT_ID` and no host, the server checks the public login page of the numbered hosts (`portals10`, then `portals20`, then the other numbered hosts) and uses the one that serves the district, without logging in. If a configured host shows the portal's "invalid district" page, the server looks for the right host the same way.
 - The resolved host is remembered in `~/.cache/ascender-mcp/hosts.json` (override with `ASCENDER_HOST_CACHE_FILE`). The file holds district ids and host names only.
 - `ascender_healthcheck` reports `hostSource` (`portal_url`, `configured`, `cache`, `discovered` or `default`) and `hostProbes`.

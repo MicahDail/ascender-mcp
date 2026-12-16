@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "ascender-mcp",
   "display_name": "Ascender Parent Portal (unofficial, read-only)",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Unofficial read-only MCP server for the Ascender Parent Portal (district SIS: grades, attendance, report cards). Uses the portal's private pages.",
   "author": {
     "name": "Micah Dail"
@@ -51,7 +51,7 @@
     "portal_url": {
       "type": "string",
       "title": "Parent Portal login link",
-      "description": "Your district's full Parent Portal login link, copied from the district website (for example https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX). It is needed because Ascender serves districts from numbered hosts, and the link carries both the host and the district id. The server reads both from it.",
+      "description": "Your district's full Parent Portal login link, copied from the district website (for example https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX). It is needed because Ascender serves districts from numbered hosts, and the link carries both the host and the district id. The server reads both from it.",
       "required": true
     }
   },

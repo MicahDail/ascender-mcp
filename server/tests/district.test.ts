@@ -25,7 +25,7 @@ afterEach(async () => {
   }
 });
 
-const LINK = "https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX";
+const LINK = "https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX";
 
 describe("portal URL parsing", () => {
   it("reads host and distid from portals links", () => {
@@ -35,7 +35,7 @@ describe("portal URL parsing", () => {
     expect(parsePortalUrl("http://PORTALS10.ascendertx.com/ParentPortal/login?distid=7")).toEqual({ baseUrl: "https://portals10.ascendertx.com", districtId: "7" });
   });
 
-  it("maps loginNN hosts to portalsNN", () => {
+  it("maps login hosts to the portals host with the same number", () => {
     expect(parsePortalUrl("https://login20.ascendertx.com/ParentPortal/login.html?distid=123456")).toEqual({ baseUrl: "https://portals20.ascendertx.com", districtId: "123456" });
   });
 

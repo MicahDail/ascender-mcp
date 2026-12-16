@@ -4,7 +4,7 @@
  * Ascender serves districts from numbered hosts (https://portals10.ascendertx.com, portals20, ...).
  * A district's Parent Portal login link carries both the host and the district id (?distid=...).
  * ASCENDER_PORTAL_URL is that link; the server reads the host and district id from it.
- * Some districts link to loginNN.ascendertx.com, which is mapped to the matching portalsNN host.
+ * Some districts link to login10.ascendertx.com, login20.ascendertx.com, and so on, which are mapped to the portals host with the same number.
  */
 
 export interface PortalUrlParts {
@@ -12,7 +12,7 @@ export interface PortalUrlParts {
   districtId: string;
 }
 
-const LINK_HINT = "Copy your district's Parent Portal login link from the district website (for example https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX) and set ASCENDER_PORTAL_URL to it.";
+const LINK_HINT = "Copy your district's Parent Portal login link from the district website (for example https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX) and set ASCENDER_PORTAL_URL to it.";
 
 /** Reads the host and district id from a portal login link. Throws Error with a user-facing message. */
 export function parsePortalUrl(raw: string): PortalUrlParts {
@@ -28,7 +28,7 @@ export function parsePortalUrl(raw: string): PortalUrlParts {
   const login = host.match(/^login(\d+)\.ascendertx\.com$/);
   if (login) host = "portals" + login[1] + ".ascendertx.com";
   if (!/^portals\d+\.ascendertx\.com$/.test(host)) {
-    throw new Error("ASCENDER_PORTAL_URL host " + u.hostname + " is not an Ascender Parent Portal host (expected portalsNN.ascendertx.com or loginNN.ascendertx.com). " + LINK_HINT);
+    throw new Error("ASCENDER_PORTAL_URL host " + u.hostname + " is not an Ascender Parent Portal host (expected a host such as portals10.ascendertx.com or portals20.ascendertx.com, or login10.ascendertx.com, login20.ascendertx.com, and so on). " + LINK_HINT);
   }
   const districtId = (u.searchParams.get("distid") || "").trim();
   if (!districtId) {

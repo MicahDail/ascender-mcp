@@ -9,7 +9,7 @@ An unofficial, **read-only** [Model Context Protocol](https://modelcontextprotoc
 
 > **Official school records.** Grades, attendance and report cards returned here are the district's official records as shown in the parent portal. They can lag behind what teachers have entered, and the school or district is the authoritative source.
 
-**Contents:** [Features](#features) · [Quick start](#quick-start) · [Find your district](#find-your-district) · [Configuration](#configuration) · [Tools](#tools) · [Tool reference](#tool-reference) · [How it works](#how-it-works) · [Data notes and caveats](#data-notes-and-caveats) · [Troubleshooting](#troubleshooting) · [Security and privacy](#security-and-privacy) · [Development](#development) · [Changelog and license](#changelog-and-license)
+**Contents:** [Features](#features) · [Quick start](#quick-start) · [Find your district](#find-your-district-why-the-portal-link-is-needed) · [Configuration](#configuration) · [Tools](#tools) · [Tool reference](#tool-reference) · [How it works](#how-it-works) · [Data notes and caveats](#data-notes-and-caveats) · [Troubleshooting](#troubleshooting) · [Security and privacy](#security-and-privacy) · [Development](#development) · [Changelog and license](#changelog-and-license)
 
 ## Features
 
@@ -28,14 +28,14 @@ Every call returns data for **all** students linked to the parent account. There
 
 ## Quick start
 
-**Requirements:** Node.js 22 or newer, and an Ascender Parent Portal account (user name and password) plus your district's Parent Portal login link (see [Find your district](#find-your-district)).
+**Requirements:** Node.js 22 or newer, and an Ascender Parent Portal account (user name and password) plus your district's Parent Portal login link (see [Find your district](#find-your-district-why-the-portal-link-is-needed)).
 
 ### 1. Run the server with npx
 
 No clone or build step is needed. `npx` downloads the package from npm and runs it (the process waits for an MCP client on stdin; press Ctrl+C to stop):
 
 ```bash
-ASCENDER_USERNAME=your-username ASCENDER_PASSWORD=... ASCENDER_PORTAL_URL="https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX" npx -y ascender-mcp
+ASCENDER_USERNAME=your-username ASCENDER_PASSWORD=... ASCENDER_PORTAL_URL="https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX" npx -y ascender-mcp
 ```
 
 In normal use you do not start it by hand: your MCP client launches it, with the credentials in the client configuration (see below). Credentials can also go in a `.env` file in the working directory (see `.env.example`). The file is read from the working directory unless `ASCENDER_ENV_FILE` is set, and it never overrides variables already in the environment.
@@ -50,7 +50,7 @@ Ascender serves school districts from numbered hosts, such as `portals10.ascende
 
 That is why `ASCENDER_PORTAL_URL` is the only setting for the district and host. You paste the whole link, and the server reads both values from it, so there is nothing to look up or guess.
 
-1. Open your school district's website and find its **Parent Portal** link. It looks like `https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX`. Some districts link to `https://loginNN.ascendertx.com/ParentPortal/login.html?distid=XXXXXX`, which works too: the server uses the matching `portalsNN.ascendertx.com` host.
+1. Open your school district's website and find its **Parent Portal** link. It looks like `https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX`. The host number differs by district: `portals10`, `portals20`, and so on. Some districts link to `login10`, `login20`, and so on, for example `https://login10.ascendertx.com/ParentPortal/login.html?distid=XXXXXX`, which works too: the server uses the matching `portals` host with the same number.
 2. Set `ASCENDER_PORTAL_URL` to that link.
 3. Set `ASCENDER_USERNAME` and `ASCENDER_PASSWORD` to your own parent account.
 
@@ -67,7 +67,7 @@ Claude Desktop (`claude_desktop_config.json`):
       "env": {
         "ASCENDER_USERNAME": "your-username",
         "ASCENDER_PASSWORD": "your-password",
-        "ASCENDER_PORTAL_URL": "https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX"
+        "ASCENDER_PORTAL_URL": "https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX"
       }
     }
   }
@@ -85,7 +85,7 @@ Rakazo:
       "env": {
         "ASCENDER_USERNAME": "your-username",
         "ASCENDER_PASSWORD": "your-password",
-        "ASCENDER_PORTAL_URL": "https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX"
+        "ASCENDER_PORTAL_URL": "https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX"
       }
     }
   }
@@ -109,7 +109,7 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
       "env": {
         "ASCENDER_USERNAME": "your-username",
         "ASCENDER_PASSWORD": "your-password",
-        "ASCENDER_PORTAL_URL": "https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX"
+        "ASCENDER_PORTAL_URL": "https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX"
       }
     }
   }
@@ -124,7 +124,7 @@ On Windows, if Claude Desktop cannot find `npx`, use `"command": "cmd"` and `"ar
 claude mcp add ascender \
   --env ASCENDER_USERNAME=your-username \
   --env ASCENDER_PASSWORD=your-password \
-  --env ASCENDER_PORTAL_URL="https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX" \
+  --env ASCENDER_PORTAL_URL="https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX" \
   -- npx -y ascender-mcp
 ```
 
@@ -141,7 +141,7 @@ In `opencode.json` (project) or `~/.config/opencode/opencode.json`:
       "environment": {
         "ASCENDER_USERNAME": "your-username",
         "ASCENDER_PASSWORD": "your-password",
-        "ASCENDER_PORTAL_URL": "https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX"
+        "ASCENDER_PORTAL_URL": "https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX"
       },
       "enabled": true
     }
@@ -177,7 +177,7 @@ Set the credentials as environment variables in the same shell. The HTTP transpo
 #### Claude Desktop: .mcpb bundle (from source)
 
 ```bash
-npm run mcpb     # writes mcpb-build/ascender-mcp-0.3.5.mcpb
+npm run mcpb     # writes mcpb-build/ascender-mcp-0.3.6.mcpb
 ```
 
 Open the `.mcpb` file with Claude Desktop. Claude Desktop asks for the user name, password and Parent Portal login link and stores the password as a sensitive setting.
@@ -190,7 +190,7 @@ Credentials come only from environment variables or `.env`. Nothing secret, and 
 | --- | --- | --- |
 | `ASCENDER_USERNAME` | none | User name for your Ascender Parent Portal account. |
 | `ASCENDER_PASSWORD` | none | Password. Used only for the login form POST. |
-| `ASCENDER_PORTAL_URL` | none (required) | Your district's full Parent Portal login link, copied from the district website, for example `https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX`. The host and district id are read from it. A `loginNN.ascendertx.com` host is mapped to `portalsNN.ascendertx.com`. If it is missing or invalid, the server fails with `config_missing` before contacting the portal. Earlier versions also had `ASCENDER_DISTRICT_ID` and `ASCENDER_BASE_URL`; they are no longer read. |
+| `ASCENDER_PORTAL_URL` | none (required) | Your district's full Parent Portal login link, copied from the district website, for example `https://portals10.ascendertx.com/ParentPortal/login?distid=XXXXXX`. The host and district id are read from it. A `login` host (`login10`, `login20`, and so on) is mapped to the `portals` host with the same number. If it is missing or invalid, the server fails with `config_missing` before contacting the portal. Earlier versions also had `ASCENDER_DISTRICT_ID` and `ASCENDER_BASE_URL`; they are no longer read. |
 | `ASCENDER_CACHE_FILE` | unset (memory only) | File for the session cookies and student list, so restarts reuse the session instead of logging in again. Written with mode 600. It holds session cookies, so protect it like a password. |
 | `ASCENDER_TIMEOUT_MS` | `30000` | Per-request timeout in milliseconds. |
 | `ASCENDER_MIN_DELAY_MS` | `350` | Minimum delay between requests to the portal. |
