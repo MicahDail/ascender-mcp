@@ -1,0 +1,1112 @@
+<!DOCTYPE html><html lang="en"><head>
+    <title data-localize="headTitle.myaccount">My Account</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+<meta name="_csrf" content="csrf-fixture-token">
+<meta name="_csrf_header" content="X-CSRF-TOKEN">
+<!-- ALC-17 import the tab icon from commonwebportals -->
+<link rel="shortcut icon" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="Bookmark" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="stylesheet" href="/ParentPortal/css/bootstrap.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.dataTables.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/fullcalendar.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.realperson.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/roll.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-toggle.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-datepicker3.css">
+
+<link rel="stylesheet" href="/ParentPortal/css/plugins/material.css">
+
+
+
+
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/font-awesome.min.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/animate.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/foundation-datepicker.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/common.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/gap.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/button.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/bar.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/content.css">
+</head><body class="hold-transition sidebar-mini sidebar-open"><input type="hidden" id="urlMainId" value="/ParentPortal">
+<!-- // ALC-34/39 -->
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/license.css">
+
+<!-- 
+<link rel="stylesheet" href="/ParentPortal/css/less/defaulttheme.css">
+ -->
+
+
+
+
+<!-- foundation datepicker control language package  end -->
+
+
+<!-- Plugins-->
+
+
+
+
+
+
+
+
+<!-- -->
+
+
+
+
+<!-- foundation-datepicker -->
+
+
+
+<!-- datepicker language package -->
+
+
+
+<!-- color picker start -->
+
+
+
+
+
+<!-- color picker end-->
+
+
+
+
+
+
+
+<!-- LESS -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/ParentPortal/css/less/defaulttheme.css">
+
+
+
+<!--  
+
+
+-->
+<!-- AUS-643 Improved function of left bar-->
+
+
+
+
+
+
+
+
+    <div class="wrapper">
+        <button id="skipNav" data-localize="label.skipNav"></button>
+<!--Loading style-->
+
+<!-- <div class="text-center">
+    <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+    &nbsp;<span data-localize="label.loading"></span>
+</div> -->
+
+<!--end Loading style-->
+
+<!-- Navbar -->
+            <nav class="main-header navbar navbar-expand navbar-light clearfix">
+                <!-- Left navbar links -->
+                <ul class="navbar-nav menuIconList">
+                    <li class="nav-item">
+                        <button class="nav-link menuList tab-click" data-widget="pushmenu" aria-label="" data-localize="label.collapseOrExpand" data-localize-nottext="true"><i class="fa fa-bars"></i></button>
+                    </li>
+                </ul>
+
+
+
+                <!-- Right navbar links -->
+                <ul class="navbar-nav nav-right">
+                    <!-- Notifications Dropdown Menu -->
+                    
+                    <li class="nav-item dropdown messageDropdown">
+                        <button class="nav-link tab-click" data-toggle="dropdown" aria-label="" data-localize="label.notification" data-localize-nottext="true" aria-owns="studentList">
+                            <i class="fa fa-bell-o" aria-hidden="true"></i>
+                            <span class="navbar-badge" id="selected-student-unread-alerts">0</span>
+                        </button>
+                        <ul class="dropdown-menu msg-list list-unstyled dropdown-menu-right" id="studentList" role="listbox">
+                            <li>
+                                <a href="/ParentPortal/alerts" class="text-center" role="option">
+                                    <strong data-localize="label.seeAllAlerts"></strong>&nbsp;
+                                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link help-link tab-click" onclick="clickHelp('false' == ''?'':false)" href="javascript:void(0)" role="link" aria-label="" data-localize="label.goToHelpPage" data-localize-nottext="true">
+                            <i class="fa fa-question-circle"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="nav-link dropdown">
+                            <button class="btn btn-default dropdown-toggle tab-click" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" role="button" aria-label="" data-localize="label.usersDropdown" data-localize-nottext="true">
+                                <i class="fa fa-user-circle"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu1">
+                                
+                                <li><a href="/ParentPortal/myaccount"><i class="fa fa-user pull-right" aria-hidden="true"></i><span data-localize="summary.myaccount"></span></a></li>
+                                
+                                <li>
+                               
+                               		<a href="javascript:document.getElementById('logoutForm').submit()">
+                               			<i class="fa fa-sign-out pull-right" aria-hidden="true"></i>
+                               			<span data-localize="summary.logout"></span>
+                               		</a>
+	        						<form action="/ParentPortal/logoutPP" method="post" id="logoutForm">
+                                		<input type="hidden" name="_csrf" value="csrf-fixture-token">
+                                		 <input type="submit" style="display:none" value="submit">
+                                	</form>
+                                
+                                
+                                </li>
+                            </ul>
+                        </div>
+
+                    </li>
+                    
+                </ul>
+            </nav>
+            <!-- /.navbar -->
+        <!-- Main Sidebar Container -->
+
+<input type="hidden" id="maxTimeoutTime" value="5400">
+<aside class="main-sidebar sidebar-dark-primary">
+    <div class="scroll_wrap">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- My Account Hide -->
+            <!-- Logo -->
+            <div class="navbar nav_title">
+                <a href="/ParentPortal/home" class="site-title">
+                    <img src="/ParentPortal/images/ascender_logo.png" alt="" class="mCS_img_loaded" data-localize="label.logoAlt">
+                </a>
+                <ul class="navbar-nav menuIconList">
+                    <li class="nav-item">
+                        <button class="nav-link menuList" data-widget="pushmenu" aria-label="" data-localize="label.collapseOrExpand" data-localize-nottext="true"><i class="fa fa-bars"></i></button>
+                    </li>
+                </ul>
+            </div>
+
+            <p id="dropDownTips" class="forAria" data-localize="label.dropDownTips" aria-hidden="true"></p>
+            
+                <!-- Sidebar user panel -->
+                <div class="user-panel pb-3 d-flex">
+                    
+                        <!-- <div id="selected-student-picture" class="image"
+                             style="background-image:url(/PicturesDirectory/default.jpg)">
+                        </div>-->
+                        <div id="selected-student-picture" class="image" style="background-image:url('/ParentPortal/getStudentPicture/900002')"></div>
+                        <div class="info">
+                            <span data-localize="summary.selectstudent"></span>
+                            
+                                <h2 id="selectedstudentname">Blake Example</h2>
+                            
+                        </div>
+                    
+                </div>
+
+
+                <div class="menu-section">
+                    
+                        <h3><span data-localize="summary.district"></span>:</h3>
+                        <ul class="nav side-menu campusList partialResults" data-url="">
+                            <li class="nonSelectable">
+                            <span>
+                                <i class="fa fa-building" aria-hidden="true"></i> &nbsp;
+                                <span class="inline-block"></span>
+                            </span>
+                            </li>
+                        </ul>
+                        <h3><span data-localize="summary.campus"></span>:</h3>
+                        <ul class="nav side-menu campusList partialResults" data-url="">
+                            <li class="nonSelectable">
+                        <span>
+                            <i class="fa fa-building" aria-hidden="true"></i>
+                            
+                                &nbsp;
+                                
+                                <span class="inline-block" id="selected-campus-name">Example Elementary</span>
+                            
+                        </span>
+                            </li>
+                        </ul>
+                    
+                    <h3 class="menu-title">
+                        <span data-localize="summary.student"></span>:
+                        <button data-target="#addStudentModal" id="addStudentNavLink" data-toggle="modal" class="btn
+                        btn-theme-outline btn-xs pull-right" data-localize="summary.addstudent">
+                        </button>
+                        <span class="clearfix"></span>
+                        <!-- INNER PANEL BREAK -->
+                    </h3>
+                    
+                        <nav>
+                            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" data-accordion="false">
+                                <li class="nav-item has-treeview m-b-35">
+                                    <button class="nav-link" aria-haspopup="true" aria-describedby="dropDownTips">
+                                        <i class="nav-icon fa fa-users" aria-hidden="true"></i>
+                                        <span class="nav-right-part">
+                                            <i class="i-word" data-localize="summary.mystudent"></i>
+                                            <i class="right fa fa-angle-down"></i>
+                                        </span>
+                                    </button>
+                                    <ul class="nav nav-treeview">
+                                        
+                                            <li class="nav-item student-list-panel ">
+                                                <button class="nav-link selectstudentbyid" data-id="900001">
+                                                    <b class="fontNormal">Alex Example</b>
+                                                </button>
+                                            </li>
+                                        
+                                            <li class="nav-item student-list-panel  activeStu">
+                                                <button class="nav-link selectstudentbyid" data-id="900002">
+                                                    <b class="fontNormal">Blake Example</b>
+                                                </button>
+                                            </li>
+                                        
+
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                    
+                </div>
+            
+            <!-- / My Account Hide-->
+
+            <!--My Account Show-->
+            <!-- Sidebar Menu -->
+            <nav class="mt-2 ">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" data-accordion="false">
+                    <!-- menu-open -->
+
+                    <li class="menu-section">
+                        <h3><span data-localize="summary.navigation"></span>:</h3>
+
+                    </li>
+
+
+                    <!--start Admin sidebar -->
+                    
+                    <!--end Admin sidebar -->
+                    <li><input type="hidden" id="activeMenu" value=""></li>
+                    
+                        
+                            <li class="nav-item " id="summaryMenu">
+                                <a href="/ParentPortal/home" class="nav-link" data-id="summaryNav">
+                                    <i class="nav-icon fa fa-home" aria-hidden="true"></i>
+                                    <p data-localize="summary.title"></p>
+                                </a>
+                            </li>
+                            <li class="nav-item " id="attendanceMenu">
+                                <a href="/ParentPortal/attendance" class="nav-link" data-id="attendanceNav">
+                                    <i class="nav-icon fa fa-calendar" aria-hidden="true"></i>
+                                    <p data-localize="attendance.title"></p>
+                                </a>
+                            </li>
+                            
+                            <li class="nav-item has-treeview">
+                                <button class="nav-link" aria-haspopup="true" aria-describedby="dropDownTips">
+                                    <i class="nav-icon fa fa-graduation-cap" aria-hidden="true"></i>
+                                    <span class="nav-right-part">
+                                        <i class="i-word" data-localize="summary.grades"></i>
+                                        <i class="right fa fa-angle-down"></i>
+                                    </span>
+                                </button>
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item " id="gradesMenu">
+                                        <a href="/ParentPortal/grades" class="nav-link" data-id="gradesNav">
+                                            <p data-localize="grades.title"></p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item " id="assignmentsMenu">
+                                        <a href="/ParentPortal/assignments" class="nav-link" data-id="assignmentsNav">
+                                            <p data-localize="assignments.title"></p>
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            
+							
+                            
+                                <li class="nav-item " id="immunizationsMenu">
+                                    <a href="/ParentPortal/immunizations" class="nav-link" data-id="immunizationsNav">
+                                        <i class="nav-icon fa fa-user-md" aria-hidden="true"></i>
+                                        <p data-localize="immunizations.title"></p>
+                                    </a>
+                                </li>
+                            
+                            <li class="nav-item " id="alertsMenu">
+                                <a href="/ParentPortal/alerts" class="nav-link" data-id="alertsNav">
+                                    <i class="nav-icon fa fa-bell" aria-hidden="true"></i>
+                                    <p data-localize="alerts.title"></p>
+                                </a>
+                            </li>
+                        
+                        <li class="nav-item" id="linksMenu">
+                            <a href="/ParentPortal/links" class="nav-link" data-id="linksNav">
+                                <i class="nav-icon fa fa-anchor" aria-hidden="true"></i>
+                                <p data-localize="links.title"></p>
+                            </a>
+                        </li>
+                    
+
+                </ul>
+            </nav>
+            <!-- /.sidebar-menu -->
+            <!-- ALC-17 version should be in the bottom of the navigation menu -->
+            <!-- ALC-17 version should be in the bottom of the navigation menu -->
+
+
+<div class="version-Info">
+  <span data-localize="login.versionLabel"></span><span data-localize="login.version"></span><span class="hide" id="lastNumberSpan" data-localize="login.versionLastNumber"></span><span class="hide" id="timeStampSpan"></span>
+</div>
+
+        </div>
+        <div class="scroll_bar">
+            <div class="scroll_slider"></div>
+        </div>
+    </div>
+    <!-- /.sidebar -->
+    <ul class="sidebar-btm">
+        
+            <li>
+                <a class="myAccountToolTip" href="/ParentPortal/myaccount" role="link" aria-label="" data-localize="label.myAccount" data-localize-location="title" data-localize-nottext="true" data-toggle="tooltip" data-placement="top" title="label.myAccount"><i class="fa fa-user"></i></a>
+            </li>
+        
+        <li>
+            
+                <form class="userLogoutForm" action="/ParentPortal/logoutPP" method="post" id="userLogoutForm">
+                    <button class="logoutBtn" type="submit" role="button" aria-label="" data-localize="label.logout" data-localize-nottext="true" data-toggle="tooltip" data-placement="top" data-localize-location="title" title="label.logout">
+                        <i class="fa fa-sign-out"></i>
+                    </button>
+                    <input type="hidden" name="_csrf" value="csrf-fixture-token">
+                </form>
+            
+            
+            <!-- <a href="/ParentPortal/logout" role="logout" aria-label="" data-localize="label.logout" data-localize-notText="true"><i class="fa fa-sign-out"></i></a> -->
+        </li>
+    </ul>
+</aside>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                <h4 class="modal-title">
+                    <span class="modal-title h5"><i class="text-primary fa fa-users"></i>
+                        &nbsp;<span data-localize="myaccount.addstu"></span></span>
+                </h4>
+            </div>
+            <form method="post" class="form-horizontal form-signin form-modal" id="addStudentForm" role="form">
+	            <div class="modal-body">
+	                <div class="well well-lg font-15" data-localize="myaccount.enterinfo">
+	                </div>
+                
+                    <div class="form-group">
+                        <label class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.stuportalid"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="studentPortalID" aria-label="" class="form-control" placeholder="" name="portalid" data-localize="myaccount.stuportalid">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label-title col-md-3 text-right">
+                            <span data-localize="myaccount.birthdate"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="birthDayDate" aria-label="" class="form-control" placeholder="" data-localize="myaccount.birthdate" name="birthday" maxlength="10" datatype="DATE" onfocus="jsMasking('birthDayDate');" data-type="DATE">
+                        </div>
+                        <div class="col-md-4">
+                            <ul class="validate-list">
+                                <li data-localize="myaccount.format"></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                            <div class="col-md-12" style="display: none" id="idNotExitedErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.idNotExited">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="idBirthNotMatchErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.idBirthNotMatch">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="hasAddedStuErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.hasAddedStu">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="addStudentErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.processingRequest">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="invalidStudentErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.invalidRequest">
+                                </div>
+                            </div>
+                    </div>
+                    <hr>
+                    <div class="form-group text-right m-lr-none">
+                    	<button type="button" class="btn btn-default" data-dismiss="modal" data-localize="myaccount.closebtn"></button>
+                        <button type="button" class="btn btn-primary" id="addStudentBtn" data-localize="myaccount.addstubtn"></button>
+                    </div>
+	            </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end Add Student Modal -->
+
+
+
+
+
+
+        <main class="content-wrapper" tabindex="-1">
+            <section class="content admin-content">
+                <h3 class="clearfix no-print section-title" data-localize="myaccount.title"></h3>
+                <div class="content-bg EMP-detail">
+                    <div class="campus-content panel-group" id="accordion">
+                        
+<!--Student Menu-->
+<div class="panel panel-default x-panel">
+    <div class="panel-heading">
+        <h4 class="panel-title">
+            <i class="fa fa-users"></i>
+            <span id="stumenuSpan" data-localize="myaccount.stumenu"></span>
+            <a data-toggle="collapse" data-parent="#accordion" href="#studentContent" aria-labelledby="stumenuSpan" class="chevron-icon pull-right">
+                <i class="fa fa-chevron-down hidden"></i>
+                <i class="fa fa-chevron-up"></i>
+            </a>
+        </h4>
+    </div>
+    <div id="studentContent" class="panel-collapse collapse show">
+        <div class="panel-body">
+            <!--student list-->
+            <div id="associatedStudentsGrid" class="partialResults">
+                <div class="row masonry-container">
+                    <!-- Enroll a new student box -->
+                     <div class="grid-item col-xs-12 col-sm-6 col-md-5 col-lg-5">
+                        <div class="student-profile-panel x-panel panel-primary-outline-fill" role="article">
+                            <div class="x-title">
+                                <span class="h5">
+                                    &nbsp;
+                                    <span class="student-name">&nbsp;</span>
+                                </span>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x-content" style="display: block;">
+                                <div class="col-lg-5 col-sm-6">
+                                    <div class="post-thumbnail" role="presentation" style="background-image:url('images/GetStudentPicture.png')"> </div>
+                                </div>
+                                <div class="col-lg-7 col-sm-6">
+                                    <div class="btn-group btn-group-vertical btn-block">
+                                    		
+                                               
+                                               
+                                                 <a class="accountUsers btn btn-theme m-b-35" href="myaccount/myNewStudents" role="button" title="Enroll a New Student" aria-label="" data-localize="myaccount.enrollANewStudent" data-localize-nottext="true">
+		                                            <span data-localize="myaccount.enrollANewStudent" class="lgxs-visable font-12"></span>
+		                                            <span data-localize="myaccount.enrollNew" class="md-visable"></span>
+		                                        </a>
+                                               
+                                           
+                                      
+                                        
+                                                
+                                                
+			                                         <a class="accessSde btn btn-theme" href="#addStudentModal" data-toggle="modal" aria-haspopup="true" aria-label="" title="Link An Existing Student" data-localize="myaccount.linkAnExistingStudent" data-localize-nottext="true">
+			                                           <span data-localize="myaccount.linkAnExistingStudent" class="lgxs-visable font-12"></span> 
+			                                           <span data-localize="myaccount.linkExisting" class="md-visable"></span> 
+			                                        </a>
+                                                
+                                        
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="col-md-12">
+                                    <hr class="line-solid">
+                                    <div class="collapse panel">
+                                        <table class="table table-striped">
+                                            <tbody>
+                                                
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end Enroll a new student box -->
+                
+                
+                    <div class="grid-item col-xs-12 col-sm-6 col-md-5 col-lg-5" id="studentFakeStu01A">
+                        <div class="student-profile-panel x-panel panel-primary-outline-fill" role="article">
+                            <div class="x-title">
+                                <span class="h5">
+                                    <i class="fa fa-user" aria-hidden="true"></i>&nbsp;
+                                    <span class="student-name">Alex Example</span>
+                                    <input class="student-id" type="hidden" value="FakeStu01A">
+                                </span>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x-content" style="display: block;" role="group" aria-label="Alex Example">
+                                <div class="col-lg-5 col-sm-6">
+
+                                    
+
+                                    <div class="post-thumbnail" role="presentation" style="background-image:url('/ParentPortal/getStudentPicture/900001')">
+                                        
+                                    </div>
+                                </div>
+                                <div class="col-lg-7 col-sm-6">
+                                    <div class="btn-group btn-group-vertical btn-block">
+                                        <a class="accountUsers btn btn-success" data-toggle="collapse" aria-label="Users" href="#900001" aria-expanded="false" aria-controls="900001" data-localize="myaccount.users">
+                                           
+                                        </a>
+                                         
+                                            
+                                            
+	                                            <a href="/ParentPortal/myaccount/studentupdate?studentId=900001" class="accessSde btn btn-info" title="View / Edit" aria-label="View / Edit" data-localize="myaccount.viewEdit">
+	                                        	</a>
+                                            
+                                        
+
+                                       
+                                        <button class="deleteStudent btn btn-danger m-t-sm" onclick="deleteStudent(this)" aria-label="" data-localize="myaccount.delete" data-localize-nottext="true">
+                                            <i class="fa fa-times" aria-hidden="true"></i>
+                                            &nbsp;<span data-localize="myaccount.delete"></span>
+                                        </button>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="col-md-12">
+                                    <hr class="line-solid">
+                                    <div id="900001" class="collapse panel" role="alert">
+                                        <table class="table table-striped">
+                                         <thead>
+                                            <tr>
+                                                <th class="text-center" colspan="2" data-localize="myaccount.associatedUsers">    
+                                                 </th>
+                                                </tr>
+                                         </thead>
+                                            <tbody>
+                                               
+                                                <tr>
+                                                    <td class="text-left">
+                                                        parentuser
+                                                    </td>
+                                                    <td class="text-right">
+                                                        2026-12-15 12:44:45
+                                                    </td>
+                                                </tr>
+                                                <!-- 
+                                                <tr>
+                                                    <td class="text-left">
+                                                        otheruser
+                                                    </td>
+                                                    <td class="text-right">
+                                                        11/07/18 11:32
+                                                    </td>
+                                                </tr>
+ 												-->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-item col-xs-12 col-sm-6 col-md-5 col-lg-5" id="studentFakeStu02B">
+                        <div class="student-profile-panel x-panel panel-primary-outline-fill" role="article">
+                            <div class="x-title">
+                                <span class="h5">
+                                    <i class="fa fa-user" aria-hidden="true"></i>&nbsp;
+                                    <span class="student-name">Blake Example</span>
+                                    <input class="student-id" type="hidden" value="FakeStu02B">
+                                </span>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x-content" style="display: block;" role="group" aria-label="Blake Example">
+                                <div class="col-lg-5 col-sm-6">
+
+                                    
+
+                                    <div class="post-thumbnail" role="presentation" style="background-image:url('/ParentPortal/getStudentPicture/900002')">
+                                        
+                                    </div>
+                                </div>
+                                <div class="col-lg-7 col-sm-6">
+                                    <div class="btn-group btn-group-vertical btn-block">
+                                        <a class="accountUsers btn btn-success" data-toggle="collapse" aria-label="Users" href="#900002" aria-expanded="false" aria-controls="900002" data-localize="myaccount.users">
+                                           
+                                        </a>
+                                         
+                                            
+                                            
+	                                            <a href="/ParentPortal/myaccount/studentupdate?studentId=900002" class="accessSde btn btn-info" title="View / Edit" aria-label="View / Edit" data-localize="myaccount.viewEdit">
+	                                        	</a>
+                                            
+                                        
+
+                                       
+                                        <button class="deleteStudent btn btn-danger m-t-sm" onclick="deleteStudent(this)" aria-label="" data-localize="myaccount.delete" data-localize-nottext="true">
+                                            <i class="fa fa-times" aria-hidden="true"></i>
+                                            &nbsp;<span data-localize="myaccount.delete"></span>
+                                        </button>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="col-md-12">
+                                    <hr class="line-solid">
+                                    <div id="900002" class="collapse panel" role="alert">
+                                        <table class="table table-striped">
+                                         <thead>
+                                            <tr>
+                                                <th class="text-center" colspan="2" data-localize="myaccount.associatedUsers">    
+                                                 </th>
+                                                </tr>
+                                         </thead>
+                                            <tbody>
+                                               
+                                                <tr>
+                                                    <td class="text-left">
+                                                        parentuser
+                                                    </td>
+                                                    <td class="text-right">
+                                                        2026-12-15 12:44:45
+                                                    </td>
+                                                </tr>
+                                                <!-- 
+                                                <tr>
+                                                    <td class="text-left">
+                                                        otheruser
+                                                    </td>
+                                                    <td class="text-right">
+                                                        11/07/18 11:32
+                                                    </td>
+                                                </tr>
+ 												-->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+            <!--end student list-->
+        </div>
+    </div>
+</div>
+<!--end Student Menu-->
+<!-- delete Student Modal-->
+<div class="modal fade" id="deleteStuModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                <h4 class="modal-title">
+                    <span class="modal-title h5"><i class="text-danger fa fa-exclamation-triangle"></i>
+                        &nbsp;<span data-localize="myaccount.confirmdel"></span></span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <p><span data-localize="myaccount.deletestudent"></span><span id="deleteStudentName"></span></p>
+                <p data-localize="myaccount.areyousure"></p>
+                <input type="hidden" id="deleteStudentId">
+            </div>
+            <div class="modal-footer">
+            	<button type="button" class="btn btn-default" data-dismiss="modal" data-localize="myaccount.cancelbtn"></button>
+                <button type="button" class="btn btn-danger" id="deleteStudentBtn" data-localize="myaccount.confirmdelbtn"></button>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end delete Student Modal -->
+
+                        
+<!-- Contact Information -->
+<div class="panel panel-default x-panel">
+    <div class="panel-heading">
+        <h4 class="panel-title">
+            <i class="fa fa-address-book"></i>
+            <span id="contactinfoSpan" data-localize="myaccount.contactinfo"></span>
+            <a data-toggle="collapse" data-parent="#accordion" href="#contactInfo" aria-labelledby="contactinfoSpan" class="chevron-icon pull-right">
+                <i class="fa fa-chevron-down hidden"></i>
+                <i class="fa fa-chevron-up"></i>
+            </a>
+        </h4>
+    </div>
+    <div id="contactInfo" class="panel-collapse collapse show">
+        <div class="panel-body">
+            <div class="col-md-12 text-center m-b-md collapse" id="errorMsg">
+                <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="errorSendVerifyCodeMsg">
+                <span class="alert alert-danger alert-error" role="alert" data-localize="myaccount.errorSendVerifyCodeMsg"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="sendVerifyCodeMsg">
+                <span class="alert alert-success" role="alert" data-localize="myaccount.SendVerifyCodeMsg"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="errorCallingLookUpMsg">
+                <span class="alert alert-danger alert-error" role="alert" data-localize="myaccount.errorCallingLookUpMsg"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="mobileNumberInvalidMsg">
+                <span class="alert alert-danger alert-error" role="alert" data-localize="myaccount.mobileNumberInvalidMsg"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="errorSmsEmailEmptyMsg">
+                <span class="alert alert-danger alert-error" role="alert" data-localize="myaccount.errorSmsEmailEmptyMsg"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="verificationErrorMsg">
+                <span class="alert alert-danger alert-error" role="alert" data-localize="myaccount.verificationErrorMsg"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="resendVerificaitonSuccessMsg">
+                <span class="alert alert-success" role="alert" data-localize="myaccount.resendVerificaitonSuccess"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="mobileNumberVerifiedSuccessMsg">
+                <span class="alert alert-success" role="alert" data-localize="myaccount.mobileNumberVerifiedSuccess"></span>
+            </div>
+            <div class="col-md-12 text-center m-b-md collapse" id="errorEmailBeingUsedAnotherUser">
+                <span class="alert alert-danger alert-error" role="alert" data-localize="validation.emailBeingUsed"></span>
+            </div>
+            <!-- contact form -->
+            <form class="form-horizontal form-signin" id="updateEmailForm" role="form">
+                <div class="form-group">
+                    <label for="emailAddress" class="control-label-title col-md-3 text-right" title=""><span data-localize="myaccount.emailaddr"></span>:</label>
+                    <div class="col-md-5">
+                        <div class="input-w-100 input-group">
+                            <span class="input-group-addon" id="unverfiedIcon" style="display:none">
+                                <span class="text-danger" data-localize="myaccount.unverified"></span>&nbsp;
+                                <i class="fa fa-times" aria-hidden="true"></i>
+                            </span>
+                            <input type="text" id="emailAddress" class="form-control" placeholder="" name="emailAddress" disabled="" value="parent@example.com">
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+                    
+                    
+                        <button type="button" data-toggle="modal" data-target="#removeEmailModal" id="deleteEmail" aria-label="Remove Email" aria-controls="removeEmailModal" style="" class="btn btn-danger pull-right">
+                            <i class="fa fa-trash" aria-hidden="true"></i>&nbsp;<span data-localize="myaccount.removeemail"></span>
+                        </button>
+                        <button id="updateEmailBtn" class="btn btn-default pull-right" type="button" aria-label="Update Email" style="display:none">
+                            <i class="fa fa-fresh" aria-hidden="true"></i>&nbsp;<span data-localize="myaccount.updateemail">Update Email</span>
+                        </button>
+                        
+                        
+                    </div>
+                </div>
+                <div class="form-group emailVerify" id="emailVerifyMessage" style="display:none">
+                    <div class="col-md-offset-3 col-md-7 text-left">
+                        <p id="verifyEmailMessage" class="form-control-static">
+                            <span data-localize="myaccount.emailverify1"></span>
+                            <span id="emailShowText">parent@example.com</span><br>
+                            <span data-localize="myaccount.emailverify2"></span>
+                        </p>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" id="resendEmailBtn" class="btn btn-default pull-right resendCode" aria-label="Re-send" aria-describedby="verifyEmailMessage" data-localize="myaccount.resend">
+                        </button>
+                    </div>
+                </div>
+            </form>
+            
+            <!--end contact form-->
+        </div>
+    </div>
+</div>
+<!-- end Contact Information -->
+
+<!-- Remove Email Modal -->
+<div class="modal fade" id="removeEmailModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                <h4 class="modal-title">
+                    <span class="modal-title h5"><i class="text-danger fa fa-exclamation-triangle"></i>
+                        &nbsp;<span data-localize="myaccount.confirmdel"></span></span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <p data-localize="myaccount.deleteemailcont"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" data-localize="myaccount.cancelbtn"></button>
+                <button type="button" class="btn btn-danger" data-localize="myaccount.confirmdelbtn" id="removeEmailBtn"></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end Remove Email Modal -->
+
+
+                        <!-- Security Information -->
+<div class="panel panel-default x-panel">
+    <div class="panel-heading">
+        <h4 class="panel-title">
+            <i class="fa fa-key"></i>
+            <span id="securityinfoSpan" data-localize="myaccount.securityinfo"></span>
+            <a data-toggle="collapse" data-parent="#accordion" href="#securityInfo" aria-labelledby="securityinfoSpan" class="chevron-icon pull-right">
+                <i class="fa fa-chevron-down hidden"></i>
+                <i class="fa fa-chevron-up"></i>
+            </a>
+        </h4>
+    </div>
+    <div id="securityInfo" class="panel-collapse collapse show">
+        <div class="panel-body">
+            <!-- security form -->
+            <form class="form-horizontal form-signin" id="defaultForm" role="form">
+                <div class="form-group">
+                    <label for="updatePassword" class="control-label-title col-md-3 text-right" title="">
+                        <span data-localize="myaccount.updatepass"></span>:
+                    </label>
+                    <div class="col-md-5">
+                        <input type="password" id="updatePassword" class="form-control" placeholder="" name="username" disabled="disabled" value="12345678">
+                    </div>
+                    <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+                        <button type="button" data-toggle="modal" data-target="#updatePassModal" aria-label="Update Password" aria-controls="updatePassModal" class="btn btn-default pull-right" data-localize="myaccount.updatepassword">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="securityQuestion" class="control-label-title col-md-3 text-right"><span data-localize="myaccount.securityques"></span>:</label>
+                    <div class="col-md-5">
+                        <input type="text" id="securityQuestion" class="form-control" placeholder="" name="securityques" disabled="disabled" value="What was your high school mascot?">
+                    </div>
+                    <div class="col-md-4">
+                        <button type="button" data-toggle="modal" data-target="#updateHint" aria-label="Update Hint" aria-controls="updateHint" class="btn btn-default pull-right" data-localize="myaccount.updatehint">
+                        </button>
+                    </div>
+                    
+                </div>
+                <div class="form-group">
+                    <label for="securityAnswer" class="control-label-title col-md-3 text-right"><span data-localize="myaccount.securityans"></span>:</label>
+                    <div class="col-md-5">
+                        <input type="text" id="securityAnswer" class="form-control" placeholder="" name="securityans" disabled="disabled" value="ExampleAnswer">
+                    </div>
+                </div>
+            </form>
+            <!--end security form-->
+        </div>
+    </div>
+</div>
+<!-- end Security Information -->
+
+<!-- ALC-30 set default min and max length for password-->
+
+
+    
+
+
+
+    
+ 
+<!-- Update Password Modal -->
+<div class="modal fade" id="updatePassModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                <h4 class="modal-title">
+                    <span class="modal-title h5"><i class="text-primary fa fa-key"></i>
+                        &nbsp;<span data-localize="myaccount.changepass"></span></span>
+                </h4>
+            </div>
+            <form action="/ParentPortal/myaccount/updatePassword" method="post" class="form-horizontal form-signin form-modal" id="updatePassForm" role="form">
+            	<div class="modal-body">
+                
+                    <div class="form-group">
+                        <label for="oldpass" class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.oldpassword"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="password" id="oldpass" class="form-control" placeholder="" name="oldpassword" maxlength="46">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newpass" class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.newpassword"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="password" id="newpass" class="form-control" placeholder="" name="newpassword" maxlength="46">
+                            <small class="help-block passwordError" style="display: none;"></small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmpass" class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.confirmpass"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="password" id="confirmpass" class="form-control" placeholder="" name="confirmpassword" maxlength="46">
+                            <small class="help-block repasswordError" style="display: none;"></small>
+                        </div>
+                    </div>
+
+                
+                
+                <div class="col-md-12 successAlerts" style="display: none" id="updatePassword_successMsg">
+                    <div class="alertContent alert alert-success" data-dismiss="alert" data-localize="myaccount.successMsg">
+                    </div>
+                </div>
+                <div class="col-md-12 successAlerts" style="display: none" id="updatePassword_oldpassErrorMsg">
+                    <div class="alertContent alert alert-danger" data-dismiss="alert" data-localize="myaccount.oldpassErrorMsg">
+                    </div>
+                </div>
+                <div class="col-md-12 successAlerts" style="display: none" id="updatePassword_failureMsg">
+                    <div class="alertContent alert alert-danger" data-dismiss="alert" data-localize="myaccount.failureMsg">
+                    </div>
+                </div>
+
+            	</div>
+            	<div class="modal-footer">
+            		<button type="button" class="btn btn-default" data-dismiss="modal" data-localize="myaccount.cancelbtn"></button>
+            		<button class="btn btn-primary" type="button" data-localize="myaccount.savebtn" id="updatePasswordBtn"></button>
+                        
+            	</div>
+			</form>
+        </div>
+    </div>
+</div>
+<!-- ALC-30  password validation from back-end and added common validation-->
+
+    
+<!-- end Update Password Modal -->
+
+<!-- Update Security Question Modal -->
+<div class="modal fade" id="updateHint" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                <h4 class="modal-title">
+                    <span class="modal-title h5"><i class="text-primary fa fa-lock"></i>
+                        &nbsp;<span data-localize="myaccount.updatehint"></span></span>
+                </h4>
+            </div>
+            <form action="/ParentPortal/myaccount/updateHits" method="post" class="form-horizontal form-signin form-modal" id="updateQuestionForm" role="form">
+            	<div class="modal-body">
+                
+                    <div class="form-group">
+                        <label for="questioncont" class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.question"></span>:
+                        </label>
+                        <div class="col-md-8">
+                            <div class="selectAnswer">
+                            	
+	                                <select class="form-control" id="questioncont" name="question">
+	                                
+	                               		<option value="1">What was the name of your first pet?</option>
+	                                
+	                               		<option value="2" selected="">What was your high school mascot?</option>
+	                                
+	                               		<option value="3">What was your phone number growing up?</option>
+	                                
+	                               		<option value="4">Who is your favorite musician or band?</option>
+	                                
+	                           	
+	                           	
+                                
+                                <!-- 
+                                    <option value="0" data-localize="myaccount.Question0"></option>
+                                    <option value="1" data-localize="myaccount.Question1"></option>
+                                    <option value="2" data-localize="myaccount.Question2"></option>
+                                    <option value="3" data-localize="myaccount.Question3"></option>
+                                    <option value="4" data-localize="myaccount.Question4"></option>
+                                     -->
+                                </select>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="answercont" class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.answer"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="answercont" class="form-control" placeholder="" name="answer" value="ExampleAnswer">
+                        </div>
+                    </div>
+
+                
+                
+	                <div class="col-md-12 successAlerts" style="display: none" id="updateSecurity_successMsg">
+	                    <div class="alertContent alert alert-success" data-dismiss="alert" data-localize="myaccount.successMsg">
+	                    </div>
+	                </div>
+	                <div class="col-md-12 successAlerts" style="display: none" id="updateSecurity_failureMsg">
+	                    <div class="alertContent alert alert-danger" data-dismiss="alert" data-localize="myaccount.failureMsg">
+	                    </div>
+	                </div>
+	
+	            </div>
+	            <div class="modal-footer">
+	            	<button type="button" class="btn btn-default" data-dismiss="modal" data-localize="myaccount.cancelbtn"></button>
+	            	<button class="btn btn-primary" type="button" data-localize="myaccount.savebtn" id="updateSecurityBtn"></button>
+                        
+	            </div>
+			</form>
+        </div>
+    </div>
+</div>
+<!-- end Update Security Question Modal -->
+
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+     <footer class="main-footer">
+   <strong>Copyright © 2020 by the Texas Computer Cooperative.&nbsp;</strong> All
+    rights reserved.&nbsp;
+    <strong>Host: 10.0.0.1</strong>
+</footer>
+<div class="loadingOn" style="display:none;" id="loadingOn">
+  <div class="loadEffect">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+  </div>
+</div>
+<!-- ALC-39 -->
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

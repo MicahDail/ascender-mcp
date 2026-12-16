@@ -1,0 +1,1019 @@
+<!DOCTYPE html><html lang="en"><head>
+<title data-localize="headTitle.attendance">Attendance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/responsive.dataTables.min.css">
+
+<meta name="_csrf" content="csrf-fixture-token">
+<meta name="_csrf_header" content="X-CSRF-TOKEN">
+<!-- ALC-17 import the tab icon from commonwebportals -->
+<link rel="shortcut icon" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="Bookmark" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="stylesheet" href="/ParentPortal/css/bootstrap.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.dataTables.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/fullcalendar.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.realperson.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/roll.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-toggle.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-datepicker3.css">
+
+<link rel="stylesheet" href="/ParentPortal/css/plugins/material.css">
+
+
+
+
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/font-awesome.min.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/animate.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/foundation-datepicker.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/common.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/gap.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/button.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/bar.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/content.css">
+</head><body class="hold-transition sidebar-mini sidebar-open"><input type="hidden" id="urlMainId" value="/ParentPortal">
+<!-- // ALC-34/39 -->
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/license.css">
+
+<!-- 
+<link rel="stylesheet" href="/ParentPortal/css/less/defaulttheme.css">
+ -->
+
+
+
+
+<!-- foundation datepicker control language package  end -->
+
+
+<!-- Plugins-->
+
+
+
+
+
+
+
+
+<!-- -->
+
+
+
+
+<!-- foundation-datepicker -->
+
+
+
+<!-- datepicker language package -->
+
+
+
+<!-- color picker start -->
+
+
+
+
+
+<!-- color picker end-->
+
+
+
+
+
+
+
+<!-- LESS -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/ParentPortal/css/less/defaulttheme.css">
+
+
+
+<!--  
+
+
+-->
+<!-- AUS-643 Improved function of left bar-->
+
+
+
+
+
+
+	<div class="wrapper">
+		<button id="skipNav" data-localize="label.skipNav"></button>
+<!--Loading style-->
+
+<!-- <div class="text-center">
+    <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+    &nbsp;<span data-localize="label.loading"></span>
+</div> -->
+
+<!--end Loading style-->
+
+<!-- Navbar -->
+            <nav class="main-header navbar navbar-expand navbar-light clearfix">
+                <!-- Left navbar links -->
+                <ul class="navbar-nav menuIconList">
+                    <li class="nav-item">
+                        <button class="nav-link menuList tab-click" data-widget="pushmenu" aria-label="" data-localize="label.collapseOrExpand" data-localize-nottext="true"><i class="fa fa-bars"></i></button>
+                    </li>
+                </ul>
+
+
+
+                <!-- Right navbar links -->
+                <ul class="navbar-nav nav-right">
+                    <!-- Notifications Dropdown Menu -->
+                    
+                    <li class="nav-item dropdown messageDropdown">
+                        <button class="nav-link tab-click" data-toggle="dropdown" aria-label="" data-localize="label.notification" data-localize-nottext="true" aria-owns="studentList">
+                            <i class="fa fa-bell-o" aria-hidden="true"></i>
+                            <span class="navbar-badge" id="selected-student-unread-alerts">0</span>
+                        </button>
+                        <ul class="dropdown-menu msg-list list-unstyled dropdown-menu-right" id="studentList" role="listbox">
+                            <li>
+                                <a href="/ParentPortal/alerts" class="text-center" role="option">
+                                    <strong data-localize="label.seeAllAlerts"></strong>&nbsp;
+                                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link help-link tab-click" onclick="clickHelp('false' == ''?'':false)" href="javascript:void(0)" role="link" aria-label="" data-localize="label.goToHelpPage" data-localize-nottext="true">
+                            <i class="fa fa-question-circle"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="nav-link dropdown">
+                            <button class="btn btn-default dropdown-toggle tab-click" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" role="button" aria-label="" data-localize="label.usersDropdown" data-localize-nottext="true">
+                                <i class="fa fa-user-circle"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu1">
+                                
+                                <li><a href="/ParentPortal/myaccount"><i class="fa fa-user pull-right" aria-hidden="true"></i><span data-localize="summary.myaccount"></span></a></li>
+                                
+                                <li>
+                               
+                               		<a href="javascript:document.getElementById('logoutForm').submit()">
+                               			<i class="fa fa-sign-out pull-right" aria-hidden="true"></i>
+                               			<span data-localize="summary.logout"></span>
+                               		</a>
+	        						<form action="/ParentPortal/logoutPP" method="post" id="logoutForm">
+                                		<input type="hidden" name="_csrf" value="csrf-fixture-token">
+                                		 <input type="submit" style="display:none" value="submit">
+                                	</form>
+                                
+                                
+                                </li>
+                            </ul>
+                        </div>
+
+                    </li>
+                    
+                </ul>
+            </nav>
+            <!-- /.navbar -->
+		<!-- Main Sidebar Container -->
+
+<input type="hidden" id="maxTimeoutTime" value="5400">
+<aside class="main-sidebar sidebar-dark-primary">
+    <div class="scroll_wrap">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- My Account Hide -->
+            <!-- Logo -->
+            <div class="navbar nav_title">
+                <a href="/ParentPortal/home" class="site-title">
+                    <img src="/ParentPortal/images/ascender_logo.png" alt="" class="mCS_img_loaded" data-localize="label.logoAlt">
+                </a>
+                <ul class="navbar-nav menuIconList">
+                    <li class="nav-item">
+                        <button class="nav-link menuList" data-widget="pushmenu" aria-label="" data-localize="label.collapseOrExpand" data-localize-nottext="true"><i class="fa fa-bars"></i></button>
+                    </li>
+                </ul>
+            </div>
+
+            <p id="dropDownTips" class="forAria" data-localize="label.dropDownTips" aria-hidden="true"></p>
+            
+                <!-- Sidebar user panel -->
+                <div class="user-panel pb-3 d-flex">
+                    
+                        <!-- <div id="selected-student-picture" class="image"
+                             style="background-image:url(/PicturesDirectory/default.jpg)">
+                        </div>-->
+                        <div id="selected-student-picture" class="image" style="background-image:url('/ParentPortal/getStudentPicture/900002')"></div>
+                        <div class="info">
+                            <span data-localize="summary.selectstudent"></span>
+                            
+                                <h2 id="selectedstudentname">Blake Example</h2>
+                            
+                        </div>
+                    
+                </div>
+
+
+                <div class="menu-section">
+                    
+                        <h3><span data-localize="summary.district"></span>:</h3>
+                        <ul class="nav side-menu campusList partialResults" data-url="">
+                            <li class="nonSelectable">
+                            <span>
+                                <i class="fa fa-building" aria-hidden="true"></i> &nbsp;
+                                <span class="inline-block"></span>
+                            </span>
+                            </li>
+                        </ul>
+                        <h3><span data-localize="summary.campus"></span>:</h3>
+                        <ul class="nav side-menu campusList partialResults" data-url="">
+                            <li class="nonSelectable">
+                        <span>
+                            <i class="fa fa-building" aria-hidden="true"></i>
+                            
+                                &nbsp;
+                                
+                                <span class="inline-block" id="selected-campus-name">Example Elementary</span>
+                            
+                        </span>
+                            </li>
+                        </ul>
+                    
+                    <h3 class="menu-title">
+                        <span data-localize="summary.student"></span>:
+                        <button data-target="#addStudentModal" id="addStudentNavLink" data-toggle="modal" class="btn
+                        btn-theme-outline btn-xs pull-right" data-localize="summary.addstudent">
+                        </button>
+                        <span class="clearfix"></span>
+                        <!-- INNER PANEL BREAK -->
+                    </h3>
+                    
+                        <nav>
+                            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" data-accordion="false">
+                                <li class="nav-item has-treeview m-b-35">
+                                    <button class="nav-link" aria-haspopup="true" aria-describedby="dropDownTips">
+                                        <i class="nav-icon fa fa-users" aria-hidden="true"></i>
+                                        <span class="nav-right-part">
+                                            <i class="i-word" data-localize="summary.mystudent"></i>
+                                            <i class="right fa fa-angle-down"></i>
+                                        </span>
+                                    </button>
+                                    <ul class="nav nav-treeview">
+                                        
+                                            <li class="nav-item student-list-panel ">
+                                                <button class="nav-link selectstudentbyid" data-id="900001">
+                                                    <b class="fontNormal">Alex Example</b>
+                                                </button>
+                                            </li>
+                                        
+                                            <li class="nav-item student-list-panel  activeStu">
+                                                <button class="nav-link selectstudentbyid" data-id="900002">
+                                                    <b class="fontNormal">Blake Example</b>
+                                                </button>
+                                            </li>
+                                        
+
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                    
+                </div>
+            
+            <!-- / My Account Hide-->
+
+            <!--My Account Show-->
+            <!-- Sidebar Menu -->
+            <nav class="mt-2 ">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" data-accordion="false">
+                    <!-- menu-open -->
+
+                    <li class="menu-section">
+                        <h3><span data-localize="summary.navigation"></span>:</h3>
+
+                    </li>
+
+
+                    <!--start Admin sidebar -->
+                    
+                    <!--end Admin sidebar -->
+                    <li><input type="hidden" id="activeMenu" value="attendance"></li>
+                    
+                        
+                            <li class="nav-item " id="summaryMenu">
+                                <a href="/ParentPortal/home" class="nav-link" data-id="summaryNav">
+                                    <i class="nav-icon fa fa-home" aria-hidden="true"></i>
+                                    <p data-localize="summary.title"></p>
+                                </a>
+                            </li>
+                            <li class="nav-item current-page" id="attendanceMenu">
+                                <a href="/ParentPortal/attendance" class="nav-link" data-id="attendanceNav">
+                                    <i class="nav-icon fa fa-calendar" aria-hidden="true"></i>
+                                    <p data-localize="attendance.title"></p>
+                                </a>
+                            </li>
+                            
+                            <li class="nav-item has-treeview">
+                                <button class="nav-link" aria-haspopup="true" aria-describedby="dropDownTips">
+                                    <i class="nav-icon fa fa-graduation-cap" aria-hidden="true"></i>
+                                    <span class="nav-right-part">
+                                        <i class="i-word" data-localize="summary.grades"></i>
+                                        <i class="right fa fa-angle-down"></i>
+                                    </span>
+                                </button>
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item " id="gradesMenu">
+                                        <a href="/ParentPortal/grades" class="nav-link" data-id="gradesNav">
+                                            <p data-localize="grades.title"></p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item " id="assignmentsMenu">
+                                        <a href="/ParentPortal/assignments" class="nav-link" data-id="assignmentsNav">
+                                            <p data-localize="assignments.title"></p>
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            
+							
+                            
+                                <li class="nav-item " id="immunizationsMenu">
+                                    <a href="/ParentPortal/immunizations" class="nav-link" data-id="immunizationsNav">
+                                        <i class="nav-icon fa fa-user-md" aria-hidden="true"></i>
+                                        <p data-localize="immunizations.title"></p>
+                                    </a>
+                                </li>
+                            
+                            <li class="nav-item " id="alertsMenu">
+                                <a href="/ParentPortal/alerts" class="nav-link" data-id="alertsNav">
+                                    <i class="nav-icon fa fa-bell" aria-hidden="true"></i>
+                                    <p data-localize="alerts.title"></p>
+                                </a>
+                            </li>
+                        
+                        <li class="nav-item" id="linksMenu">
+                            <a href="/ParentPortal/links" class="nav-link" data-id="linksNav">
+                                <i class="nav-icon fa fa-anchor" aria-hidden="true"></i>
+                                <p data-localize="links.title"></p>
+                            </a>
+                        </li>
+                    
+
+                </ul>
+            </nav>
+            <!-- /.sidebar-menu -->
+            <!-- ALC-17 version should be in the bottom of the navigation menu -->
+            <!-- ALC-17 version should be in the bottom of the navigation menu -->
+
+
+<div class="version-Info">
+  <span data-localize="login.versionLabel"></span><span data-localize="login.version"></span><span class="hide" id="lastNumberSpan" data-localize="login.versionLastNumber"></span><span class="hide" id="timeStampSpan"></span>
+</div>
+
+        </div>
+        <div class="scroll_bar">
+            <div class="scroll_slider"></div>
+        </div>
+    </div>
+    <!-- /.sidebar -->
+    <ul class="sidebar-btm">
+        
+            <li>
+                <a class="myAccountToolTip" href="/ParentPortal/myaccount" role="link" aria-label="" data-localize="label.myAccount" data-localize-location="title" data-localize-nottext="true" data-toggle="tooltip" data-placement="top" title="label.myAccount"><i class="fa fa-user"></i></a>
+            </li>
+        
+        <li>
+            
+                <form class="userLogoutForm" action="/ParentPortal/logoutPP" method="post" id="userLogoutForm">
+                    <button class="logoutBtn" type="submit" role="button" aria-label="" data-localize="label.logout" data-localize-nottext="true" data-toggle="tooltip" data-placement="top" data-localize-location="title" title="label.logout">
+                        <i class="fa fa-sign-out"></i>
+                    </button>
+                    <input type="hidden" name="_csrf" value="csrf-fixture-token">
+                </form>
+            
+            
+            <!-- <a href="/ParentPortal/logout" role="logout" aria-label="" data-localize="label.logout" data-localize-notText="true"><i class="fa fa-sign-out"></i></a> -->
+        </li>
+    </ul>
+</aside>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                <h4 class="modal-title">
+                    <span class="modal-title h5"><i class="text-primary fa fa-users"></i>
+                        &nbsp;<span data-localize="myaccount.addstu"></span></span>
+                </h4>
+            </div>
+            <form method="post" class="form-horizontal form-signin form-modal" id="addStudentForm" role="form">
+	            <div class="modal-body">
+	                <div class="well well-lg font-15" data-localize="myaccount.enterinfo">
+	                </div>
+                
+                    <div class="form-group">
+                        <label class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.stuportalid"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="studentPortalID" aria-label="" class="form-control" placeholder="" name="portalid" data-localize="myaccount.stuportalid">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label-title col-md-3 text-right">
+                            <span data-localize="myaccount.birthdate"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="birthDayDate" aria-label="" class="form-control" placeholder="" data-localize="myaccount.birthdate" name="birthday" maxlength="10" datatype="DATE" onfocus="jsMasking('birthDayDate');" data-type="DATE">
+                        </div>
+                        <div class="col-md-4">
+                            <ul class="validate-list">
+                                <li data-localize="myaccount.format"></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                            <div class="col-md-12" style="display: none" id="idNotExitedErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.idNotExited">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="idBirthNotMatchErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.idBirthNotMatch">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="hasAddedStuErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.hasAddedStu">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="addStudentErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.processingRequest">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="invalidStudentErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.invalidRequest">
+                                </div>
+                            </div>
+                    </div>
+                    <hr>
+                    <div class="form-group text-right m-lr-none">
+                    	<button type="button" class="btn btn-default" data-dismiss="modal" data-localize="myaccount.closebtn"></button>
+                        <button type="button" class="btn btn-primary" id="addStudentBtn" data-localize="myaccount.addstubtn"></button>
+                    </div>
+	            </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end Add Student Modal -->
+
+
+
+
+
+
+		<main class="content-wrapper" tabindex="-1">
+		<section class="content">
+			<h3 class="clearfix no-print section-title" data-localize="attendance.title"></h3>
+			<div class="content-bg EMP-detail">
+				<div class="x-panel">
+					<div class="x-content atten-content">
+						<div class="row content-white m-lr-none" style="display:block">
+							<div class="col-md-3 col-sm-12 col-xs-12 no-print">
+								<div class="attendance-bar">
+									<div class="semester-selector-section">
+										<div class="semesterSelector col-md-12 col-lg-10 col-xs-10">
+											<div class="partialResults">
+												<div class="form-group">
+													<label for="attensemester" class="col-sm-6 col-md-6 col-lg-6 col-xs-6 control-label h5" data-localize="discipline.semester"></label>
+													<div class="col-sm-6 semesterDropdown">
+														<select id="attensemester" class="form-control totalViewList">
+															
+																<option value="1" selected="">1</option>
+															
+																<option value="2">2</option>
+															
+														</select>
+													</div>
+												</div>
+
+											</div>
+											<div class="clearfix"></div>
+										</div>
+										<div class="col-md-12 col-lg-2 col-xs-2" id="attendancePrintDiv">
+											<button id="attendancePrintButton" aria-label="Print" onclick="printClick()" class="pull-right visible-lg visible-sm visible-xs noStyle">
+												<i class="fa fa-2x fa-print selectable"></i>
+											</button>
+											<div class="visible-md">
+												<a href="javascript:void(0)" class="btn btn-block"> <i class="fa fa-print selectable"></i>&nbsp;<span data-localize="attendance.print"></span>
+												</a>
+												<div class="clearfix"></div>
+
+											</div>
+										</div>
+										<div class="clearfix"></div>
+									</div>
+									<!-- Tab -->
+									<ul class="nav nav-tab vertical-tab" role="tablist" id="vtab">
+										<li><a href="#detailedAttendanceView" id="detailAttendaceTab" aria-selected="true" class="active activedetailedAttendanceView" data-toggle="tab" role="tab" data-value="Detailed Attendance" data-localize="attendance.detailedattendance"></a></li>
+										<li><a href="#calendarView" data-toggle="tab" aria-selected="false" data-value="Calendar View" id="calendarContentTab" role="tab" data-localize="attendance.calendarview" class="activecalendarView"></a></li>
+										<li><a href="#totalsView" data-toggle="tab" id="totalsviewTab" aria-selected="false" data-value="Totals View" data-localize="attendance.totalsview" role="tab" class="activetotalviewlist"></a></li>
+									</ul>
+									<!-- / Tab -->
+									<div>
+										<div class="calendar-legend1">
+											<div class="h5">
+												<strong data-localize="attendance.legend"></strong>
+											</div>
+											<h3 data-legend-type="basic">
+												<span class="center-block label label-danger text-left" data-localize="attendance.unexcused"></span>
+											</h3>
+											<h3 data-legend-type="basic">
+												<span class="center-block label label-warning text-left" data-localize="attendance.tardies"></span>
+											</h3>
+											<h3 data-legend-type="basic">
+												<span class="center-block label label-success text-left" data-localize="attendance.excused"></span>
+											</h3>
+											<h3 data-legend-type="basic">
+												<span class="center-block label label-info text-left" data-localize="attendance.schoolrelated"></span>
+											</h3>
+										</div>
+
+										<div class="calendar-legend2" style="display: none;">
+											<div class="h5">
+												<strong data-localize="attendance.legend"></strong>
+											</div>
+
+
+										</div>
+									</div>
+									<div id="responsiveAlert" style="display: none">
+										<div class="alert alert-warning-outline-fill atten-alert fade in" role="alertdialog">
+											<button type="button" class="close" data-dismiss="alert" aria-label="" data-localize="label.closeAlert" data-localize-nottext="true">
+												<span aria-hidden="true">×</span>
+											</button>
+											<span data-localize="attendance.viewdetails"></span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-9  col-sm-12 col-xs-12">
+								<!-- START - TABS PANES -->
+								<div class="tab-content vertical-tab-content">
+									<div class="tab-pane active" id="detailedAttendanceView" aria-labelledby="detailAttendaceTab">
+										<h4 class="lead visible-lg visible-md" data-localize="attendance.detailedattendance"></h4>
+										<h4 class="lead text-center visible-sm visible-xs" data-localize="attendance.detailedattendance"></h4>
+										<hr class="line-solid visible-sm visible-xs">
+										<div class="show-detailed-attendance-container form-horizontal no-print">
+											<div class="form-group">
+												<div class="col-md-10 col-md-offset-2 col-lg-2 col-lg-offset-10 text-right">
+													<div class="switch pull-right switch-detail" tabindex="0">
+
+														<input id="detailToggle" class="toggle-trigger" data-toggle="toggle" type="checkbox" data-on="label.Detailed" data-off="label.Simple" aria-label="checbox" aria-describedby="detailToggleDesc">
+														<div class="forAria" id="detailToggleDesc">
+															<span class="toggle-desc-on" data-localize="label.Detailed"></span> <span class="toggle-desc-off" data-localize="label.Simple"></span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="clearfix"></div>
+										<!-- PANEL BREAK -->
+										<div class="partialResults">
+											<!-- error msg -->
+											<div class="alert alert-success alert-dismissable font-15" id="detailAttendanceError" style="display: none;" role="alertdialog">
+												<button type="button" class="close" data-dismiss="alert" aria-label="" data-localize="label.closeAlert" data-localize-nottext="true" aria-hidden="true">
+													×</button>
+												<strong><i class="fa fa-frown-o"></i></strong>&nbsp;<span data-localize="summary.errormsg">Schedules are
+													currently disabled</span>
+											</div>
+											<!-- end error msg-->
+											<div>
+												<div id="DataTables_Table_0_wrapper" class="dataTables_wrapper form-inline">
+
+													<div id="detailAttendancePrintDiv">
+														<div class="overflowAuto-x">
+															<table class="table table-striped dataTable-init dataTable  responsive-table" data-res-target="tr" id="DataTables_Table_0_atten" role="grid">
+																<thead id="detailAttenHeader_id" class="sortHead">
+																	<tr role="row">
+																		<th id="periodDetailTh" class="text-left sorting_disabled" rowspan="1" colspan="1"><span data-localize="attendance.period"></span></th>
+																		<th id="courseDetailTh" class="text-left sorting_disabled" rowspan="1" colspan="1"><span data-localize="attendance.course"></span></th>
+																		<th id="instructorDetailTh" class="text-left sorting_disabled" rowspan="1" colspan="1"><span data-localize="attendance.instructor"></span></th>
+																		
+																			<th id="detailAttenHeader0" class="text-center sorting_disabled" rowspan="1" colspan="1">9/16</th>
+																		
+																			<th id="detailAttenHeader1" class="text-center sorting_disabled" rowspan="1" colspan="1">9/29</th>
+																		
+																			<th id="detailAttenHeader2" class="text-center sorting_disabled" rowspan="1" colspan="1">11/19</th>
+																		
+																			<th id="detailAttenHeader3" class="text-center sorting_disabled" rowspan="1" colspan="1">12/1</th>
+																		
+																	</tr>
+																</thead>
+																<tbody id="detailAtten_id">
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">1</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course H</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">2</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course I</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left ">
+																						<span class="center-block label label-success text-left detail-icon">E</span>
+																					</td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">3</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course I</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">4</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course J</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">5</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course J</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">6</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course K</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">6</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course L</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">6</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course M</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">7</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course N</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left ">
+																						<span class="center-block label label-success text-left detail-icon">E</span>
+																					</td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left ">
+																						<span class="center-block label label-success text-left detail-icon">E</span>
+																					</td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left ">
+																						<span class="center-block label label-success text-left detail-icon">E</span>
+																					</td>
+																			
+																		</tr>
+																	
+																		<tr class="odd" role="row">
+																			<td data-title="" data-localize="attendance.period" headers="periodDetailTh" class="text-left">8</td>
+																			<td data-title="" data-localize="attendance.course" headers="courseDetailTh" class="text-left ">Course O</td>
+																			<td data-title="" data-localize="attendance.instructor" headers="instructorDetailTh" class="text-left ">
+																				 
+                                                                                    Teacher
+                                                                                
+																				
+																			</td>
+																			
+																				<td data-title="9/16" headers="detailAttenHeader0" class="text-left "></td>
+																			
+																				<td data-title="9/29" headers="detailAttenHeader1" class="text-left "></td>
+																			
+																				<td data-title="11/19" headers="detailAttenHeader2" class="text-left "></td>
+																			
+																				<td data-title="12/1" headers="detailAttenHeader3" class="text-left "></td>
+																			
+																		</tr>
+																	
+																</tbody>
+															</table>
+														</div>
+													</div>
+
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="tab-pane no-print" id="calendarView" aria-labelledby="calendarContentTab">
+										<h4 class="lead visible-lg visible-md" data-localize="attendance.calendarview"></h4>
+										<h4 class="lead text-center visible-sm visible-xs" data-localize="attendance.calendarview"></h4>
+										<div class="partialResults">
+											<!-- error msg -->
+											<div class="alert alert-success alert-dismissable font-15" id="calendarviewError" style="display: none;">
+												<button type="button" class="close" data-dismiss="alert" aria-label="" data-localize="label.closeAlert" data-localize-nottext="true" aria-hidden="true">
+													×</button>
+												<strong><i class="fa fa-frown-o"></i></strong>&nbsp;<span data-localize="summary.errormsg">Schedules are
+													currently disabled</span>
+											</div>
+											<!-- end error msg-->
+											<!--<div id='calendar'></div>-->
+											<div class="calendarList">
+												<div class="col-md-6 col-lg-4 margin-bottom-10 calendarMonthDiv">
+													<div class="well well-sm"></div>
+													<div class="fullCalendar-init"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="tab-pane no-print" id="totalsView" aria-labelledby="totalsviewTab">
+										<h4 class="lead visible-lg visible-md" data-localize="attendance.totalsview"></h4>
+										<h4 class="lead text-center visible-sm visible-xs" data-localize="attendance.totalsview"></h4>
+										<div class="partialResults">
+											<!-- error msg -->
+											<div class="alert alert-success alert-dismissable font-15" id="totalViewError" style="display: none;">
+												<button type="button" class="close" data-dismiss="alert" aria-label="" data-localize="label.closeAlert" data-localize-nottext="true" aria-hidden="true">
+													×</button>
+												<strong><i class="fa fa-frown-o"></i></strong>&nbsp;<span data-localize="summary.errormsg"></span>
+											</div>
+											<!-- end error msg-->
+											<div>
+												<div class="dataTables_wrapper form-inline">
+
+													<div>
+														<div class="overflowAuto-x">
+															<table class="table table-striped dataTable-init dataTable responsive-table" data-res-target="tr" id="DataTables_Table_1" role="grid">
+																<thead class="sortHead">
+																	<tr role="row">
+																		
+																		<th id="periodTotalTh" class="text-left" rowspan="1" colspan="1"><span data-localize="attendance.period"></span></th>
+																		<th id="courseTotalTh" class="text-left" rowspan="1" colspan="1"><span data-localize="attendance.course"></span></th>
+																		<th id="instructorTotalTh" class="text-left" rowspan="1" colspan="1"><span data-localize="attendance.instructor"></span></th>
+																		<th id="totalabsencesTotalTh" class="text-left" rowspan="1" colspan="1"><span data-localize="attendance.totalabsences"></span></th>
+																		<th id="excusedTotalTh" class="text-left" rowspan="1" colspan="1"><span data-localize="attendance.excused"></span></th>
+																		<th id="unexcusedTotalTh" class="text-left" rowspan="1" colspan="1"><span data-localize="attendance.unexcused"></span></th>
+																		<th id="schoolrelatedTotalTh" class="text-left" rowspan="1" colspan="1"><span data-localize="attendance.schoolrelated"></span></th>
+																		<th id="tardiesTotalTh" class="text-left" rowspan="1" colspan="1"><span data-localize="attendance.tardies"></span></th>
+																	</tr>
+																</thead>
+																<tbody id="totalAttendance_id">
+																</tbody>
+															</table>
+														</div>
+													</div>
+
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- STOP - TABS PANES -->
+							</div>
+						</div>
+						<div class="row content-white m-lr-none" id="disableScheduleMsg" style="display:none">
+							<div class="panel-body">
+								<h4 class="modal-title">
+									<span class="modal-title h5" data-localize="summary.disableScheduleMessage"></span>
+								</h4>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal fade" id="totalModal" tabindex="-1" role="dialog" data-backdrop="static" aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<button type="button" class="close" data-dismiss="modal" aria-label="" data-localize="label.closeModal" data-localize-nottext="true">
+									<span aria-hidden="true">×</span>
+								</button>
+								<h4 class="modal-title">
+									<span class="modal-title h5">Details for 2</span>
+								</h4>
+							</div>
+							<div class="modal-body">
+								<table class="table">
+									<tbody>
+										<tr data-dt-row="1" data-dt-column="2">
+											<th data-localize="attendance.course" id="courseTh"></th>
+											<td>Course P</td>
+										</tr>
+										<tr data-dt-row="1" data-dt-column="3">
+											<th data-localize="attendance.instructor" id="instructorTh"></th>
+											<td>Teacher, Teacher&nbsp;</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<!-- /.modal-content -->
+					</div>
+					<!-- /.modal -->
+				</div>
+			</div>
+		</section>
+		</main>
+	</div>
+	<div class="modal fade  btnSelfModal" id="eventAttenModal" tabindex="-1" role="dialog" aria-hidden="false">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-label="" data-localize="attendance.closeModal" data-localize-nottext="true">
+						<span aria-hidden="true">×</span>
+					</button>
+					<h4 class="modal-title">
+						<span data-localize="attendance.attendanceDetailFor"></span> <span id="attenDate"></span>
+					</h4>
+				</div>
+				<div class="modal-body">
+					<table class="table table-striped table-bordered" id="attenModalList">
+						<thead>
+							<tr>
+								<th data-localize="attendance.period"></th>
+								<th data-localize="attendance.class"></th>
+								<th data-localize="attendance.title"></th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+			<!-- /.modal-content -->
+		</div>
+		<!-- /.modal -->
+	</div>
+	<!-- Add Form Modal -->
+<div class="modal fade" id="ppNotesModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                    <div class="modal-title">
+                        <span class="modal-title h5" id="modal-notes-title"></span>
+                    </div>
+                </div>
+                <div class="modal-body" id="modal-notes-detail">
+                      
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end Add Form Modal -->
+
+	 <footer class="main-footer">
+   <strong>Copyright © 2020 by the Texas Computer Cooperative.&nbsp;</strong> All
+    rights reserved.&nbsp;
+    <strong>Host: 10.0.0.1</strong>
+</footer>
+<div class="loadingOn" style="display:none;" id="loadingOn">
+  <div class="loadEffect">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+  </div>
+</div>
+<!-- ALC-39 -->
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+
+
+</body></html>

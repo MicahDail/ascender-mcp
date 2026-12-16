@@ -1,0 +1,650 @@
+<!DOCTYPE html><html lang="en"><head>
+        <title data-localize="login.indexTitle"></title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+       
+
+        
+<meta name="_csrf" content="csrf-fixture-token">
+<meta name="_csrf_header" content="X-CSRF-TOKEN">
+<!-- ALC-17 import the tab icon from commonwebportals -->
+<link rel="shortcut icon" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="Bookmark" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="stylesheet" href="/ParentPortal/css/bootstrap.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.dataTables.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/fullcalendar.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.realperson.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/roll.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-toggle.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-datepicker3.css">
+
+<link rel="stylesheet" href="/ParentPortal/css/plugins/material.css">
+
+
+
+
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/font-awesome.min.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/animate.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/foundation-datepicker.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/common.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/gap.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/button.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/bar.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/content.css">
+</head><body class="account-wrap loginBody" id="loginBody"><input type="hidden" id="urlMainId" value="/ParentPortal">
+<!-- // ALC-34/39 -->
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/license.css">
+
+<!-- 
+<link rel="stylesheet" href="/ParentPortal/css/less/defaulttheme.css">
+ -->
+<script src="/ParentPortal/js/jquery.min.js"></script>
+<script src="/ParentPortal/js/bootstrap.min.js"></script>
+<script src="/ParentPortal/js/plugins/jquery.realperson.js"></script>
+
+<!-- foundation datepicker control language package  end -->
+<script src="/ParentPortal/js/plugins/jquery.localize.js"></script>
+<script src="/ParentPortal/js/adminlte.js"></script>
+<!-- Plugins-->
+<script src="/ParentPortal/js/plugins/icheck.min.js"></script>
+<script src="/ParentPortal/js/plugins/jquery.dataTables.js"></script>
+<script src="/ParentPortal/js/dataTables/jquery.dataTables.rowReordering.js"></script>
+<script src="/ParentPortal/js/dataTables/jquery.dataTables.rowGrouping.js"></script>
+<script src="/ParentPortal/js/plugins/moment.min.js"></script>
+<script src="/ParentPortal/js/plugins/fullcalendar.js"></script>
+
+<script src="/ParentPortal/js/plugins/locale-all.js"></script>
+<!-- <script src='/ParentPortal/js/plugins/gcal.js'></script>-->
+<script src="/ParentPortal/js/plugins/scrollBar.js"></script>
+<script src="/ParentPortal/js/plugins/masonry.pkgd.min.js"></script>
+<script src="/ParentPortal/js/plugins/imagesloaded.pkgd.min.js"></script>
+<script src="/ParentPortal/js/plugins/bootstrap-toggle.js"></script>
+<!-- foundation-datepicker -->
+<script src="/ParentPortal/js/plugins/foundation-datepicker.js"></script>
+<script src="/ParentPortal/js/lang/foundationDatePicker/foundation-datepicker.en.js"></script>
+<script src="/ParentPortal/js/lang/foundationDatePicker/foundation-datepicker.es.js"></script>
+<!-- datepicker language package -->
+<script src="/ParentPortal/js/plugins/bootstrap-datepicker.js"></script>
+<script src="/ParentPortal/js/lang/bootstrapDatePicker/bootstrap-datetimepicker.es.js"></script>
+
+<!-- color picker start -->
+<script src="/ParentPortal/js/plugins/ej2-colorpicker/ej2-base.min.js"></script>
+<script src="/ParentPortal/js/plugins/ej2-colorpicker/ej2-buttons.min.js"></script>
+<script src="/ParentPortal/js/plugins/ej2-colorpicker/ej2-popups.min.js"></script>
+<script src="/ParentPortal/js/plugins/ej2-colorpicker/ej2-splitbuttons.min.js"></script>
+<script src="/ParentPortal/js/plugins/ej2-colorpicker/ej2-inputs.min.js"></script>
+<!-- color picker end-->
+<script src="/ParentPortal/js/plugins/jquery.maskedinput-1.3.1.js"></script>
+<script>
+	var ctx = "ParentPortal";
+	console.log("ctx:"+ctx);
+	var token = $("meta[name='_csrf']").attr("content");
+    var header = $("meta[name='_csrf_header']").attr("content");
+    $(document).ajaxSend(function(e, xhr, options) {
+        xhr.setRequestHeader(header, token);
+	});
+	
+    var helpLinkFromProperties = "https://testhelp.ascendertx.com/ParentPortal/links.htmlparentportal/doku.php"
+</script>
+<script src="/ParentPortal/js/common.js"></script>
+<script src="/ParentPortal/js/plugins/bootstrapValidator.js"></script>
+
+
+
+<!-- LESS -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/ParentPortal/css/less/defaulttheme.css">
+
+
+
+<!--  
+<script>
+  less = {
+    env: "development",
+    async: false,
+    fileAsync: false,
+    poll: 1000,
+    dumpLineNumbers: "comments",
+    relativeUrls: false
+  };
+</script>
+<script src="/ParentPortal/js/less.min.js"></script>
+-->
+<!-- AUS-643 Improved function of left bar-->
+<script src="/CommonWebPortals/scripts/leftBar.js"></script>
+
+
+        <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600&amp;display=swap" rel="stylesheet"> 
+        <link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/newStyle.css">
+    
+ 
+        
+     <!-- ALC-30 set default min and max length for password-->
+		
+        
+        
+        
+    <div class="grayBg"></div>
+<!--ALC-17 UI Alignment of ASCENDER and portals-->
+<button id="skipNav" data-localize="label.skipNav"></button>
+  <header class="account-header">
+        <a class="logoA" href="/ParentPortal/login" role="link">
+            <img src="/CommonWebPortals/images/ParentPortal/ParentPortalLogo.png" id="title-logo" alt="" data-localize="login.logoImg">
+        </a>
+         
+          <div class="langSelect">
+            <!--ALC-17 UI Alignment of ASCENDER and portals-->    
+              <ul class="nav navbar-nav langSelectInner">
+              
+                  <li class="dropdown">
+                    <a href="javascript:void(0);" data-toggle="dropdown" class="dropdown-toggle tab-click" id="globalSet2" tabindex="0" aria-label="" data-localize="label.chooseLanguage" data-localize-nottext="true">
+                      <span data-localize="language.english"></span>
+                          &nbsp;
+                   </a>
+                      <ul class="dropdown-menu" role="menu" aria-labelledby="globalSet2">
+                              <li role="menuitem">
+                                <a title="" href="" data-localize="language.english" onclick="showText('en')">   
+                                </a>
+                              </li>
+                              <li role="menuitem">
+                                <a title="" href="" data-localize="language.spanish" onclick="showText('es')">
+                               
+                                </a>
+                              </li>
+                      </ul>
+                  </li>
+                  <!-- START - TOP NAV BAR HELP LINK -->
+                     <!--ALC-30 add title for icons  -->
+                     <!-- AMP-1950 add visual queue to fix accessibility -->
+                  <li class="">
+                    <a data-localize-location="title" class="helpLink help-link tab-click" onclick="clickHelp(false)" href="javascript:void(0)" aria-label="" data-localize="label.help" data-localize-nottext="true" tabindex="0">
+                      <span data-localize="login.help"></span>
+                      <i class="fa fa-question-circle" aria-hidden="true"></i>
+                      <span class="sr-only" title="" data-localize="login.help">
+                        Help
+                      </span>
+                    </a>
+          
+                  </li>
+                  <li class="">
+                    <a data-localize-location="title" class="helpLink help-link tab-click" href="https://www.facebook.com/Ascendertx/" target="_blank" aria-label="" data-localize="label.facebook" data-localize-nottext="true" tabindex="0">
+                      <i class="fa fa-facebook-official" aria-hidden="true"></i>
+                      <span class="sr-only" title="" data-localize="label.facebook">
+                      </span>
+                    </a>
+                  </li>
+                  <li class="">
+                    <a data-localize-location="title" class="helpLink help-link tab-click" href="https://www.twitter.com/ascendertx/" target="_blank" aria-label="" data-localize="label.twitter" data-localize-nottext="true" tabindex="0">
+                      <i class="fa fa-twitter" aria-hidden="true"></i>
+                      <span class="sr-only" title="" data-localize="label.twitter">
+                      </span>
+                    </a>
+                  </li>
+                  <li class="">
+                    <a data-localize-location="title" class="helpLink help-link tab-click" href="https://www.linkedin.com/company/ascendertx/" target="_blank" aria-label="" data-localize="label.linkedin" data-localize-nottext="true" tabindex="0">
+                      <i class="fa fa-linkedin-square" aria-hidden="true"></i>
+                      <span class="sr-only" title="" data-localize="label.linkedin">
+                      </span>
+                    </a>
+                  </li>
+                 
+                  <!-- FINISH - TOP NAV BAR HELP LINK -->
+              </ul>
+          
+                      </div>
+
+
+  </header>
+<!--ALC-17 UI Alignment of ASCENDER and portals-->
+<div class="mainContent">
+    <ul id="homeTab" class="nav nav-tabs clearfix">
+      <!-- AMP-1950  fix accessibility -->
+        <li><a id="loginTab" onclick="loginTab('login')" role="tab" href="#loginPanel" data-toggle="tab" class="active" data-localize="login.titleLogin"></a></li>
+        <li><a id="createTab" onclick="loginTab('createAccount')" role="tab" href="#createBody" data-toggle="tab" data-localize="login.createNewAccount"></a></li>
+        <!-- ALC-17 "New student enrollment" always show not according to "sessionScope.allowParentAccessEn" -->     
+		<li><a id="enrollmentTab" onclick="loginTab('enrollment')" role="tab" href="#enrollment" data-toggle="tab" class="hidden-xs hidden-sm" data-localize="login.titleHaveNewStudent"></a></li>
+        <li><a id="documentsTab" onclick="loginTab('downloadpublicdocument')" role="tab" href="#documents" data-toggle="tab" class="hidden-xs hidden-sm"><span>Exampletown ISD                         </span> <span data-localize="login.titleNeedDocuments"></span></a></li>	   </ul>
+    <div id="homeTabContent" class="tab-content">
+        <div class="tab-pane fade active show" id="loginPanel">
+            <div class="account-box flex between">
+                <!-- AMP-2554 fixed "No message given when ParentPortal is Inactive." -->
+                 
+	                <form id="loginForm2" action="/ParentPortal/loginPP" class="card" method="post">
+                        <!--AMP-8945-->
+                        
+	                        <div>                                 
+	                            <div class="form-warp">
+	                                    <div class="form-group has-labelRight-msg">
+	                                            <label class="control-field-label" id="usernameLabel" for="inputUserNameLogin">
+	                                                <span data-localize="login.userName"></span>
+	                                            </label>
+	                                            <div class="valid-wrap icon-group">
+	                                                <i class="fa fa-user left-icon" aria-hidden="true"></i>
+	                                                <input type="text" id="inputUserNameLogin" class="form-control" placeholder="" aria-label="" data-localize="login.userName" name="username" required="required">
+	                                            </div>
+	                                            
+	                                        </div>
+	                                        <div class="form-group has-labelRight-msg">
+	                                            <label class="control-field-label" id="passwordLabel" for="inputPasswordLogin">
+	                                                <span data-localize="login.password"></span>
+	                                            </label>
+	                                            <div class="valid-wrap icon-group">
+	                                                <i class="fa fa-lock left-icon" aria-hidden="true"></i>
+	                                                <!-- ALC-30  password validation-->
+	                                                <input type="password" id="inputPasswordLogin" class="form-control password" placeholder="" aria-label="" name="password" data-localize="login.password" required="required" maxlength="46">
+	                                            </div>
+	                                            
+	                                        </div>
+	                                        <div class="form-group clearfix">
+	                                        </div>
+	                                        
+	                                                
+	                                                
+	                                            
+	                                        
+	                                            
+	                                            
+	                                                
+	                                            
+	                                            
+	                                        
+	
+	                                         
+	                                        <div class="form-group">
+	                                            <!-- AMP-1950 add visual queue to fix accessibility -->
+	                                            <button id="btn_submit" type="submit" name="signin" class="btn btn-success tab-click" data-localize="login.titleLogin" role="button"></button>                       
+	                                        </div>
+	                                        <div class="form-group clearfix">
+	                                                <a href="forgotPassword" class="forgotPasswordLink pull-left">
+	                                                        <span data-localize="login.resetPsd"></span>
+	                                                    </a>
+	                                                <a href="forgotUsername" class="forgotPasswordLink pull-right">
+	                                                        <span data-localize="login.forgotUsername"></span>
+	                                                    </a>
+	                                                
+	                                        </div>
+	                            </div>        
+	                        </div>
+	                            <input type="hidden" name="_csrf" value="csrf-fixture-token">
+	                        </form>
+	             
+                  
+                    <form action="/ParentPortal/logoutPP" method="post" id="logoutForm">
+                        <input type="hidden" name="_csrf" value="csrf-fixture-token">
+                        <input type="submit" style="display:none" value="submit">
+                    </form>
+                    <div class="on-screen-message-content-right">
+                        <!-- ALC-17 fix district photo size -->
+                        <div class="district-photo">
+                            <!-- ALC-17 hide the picture before load completely -->
+                           <!-- AMP-1950 add alt text to fix accessibility -->
+                            <img class="hidden" src="/ParentPortal/getDistrictPicture/000000" alt="" aria-label="" data-localize="login.districtPhoto" data-localize-nottext="true">
+                        </div>
+                    </div>
+        </div>
+        </div>
+        <div class="tab-pane fade" id="createBody">
+                
+            <div class="panel-body step-wizard p-l-r-50">
+                    <!-- ALC-17 changed error message UI -->
+                    <div>
+                            <ul class="nav nav-tabs step-anchor account-common-step" id="myTab" role="tablist">
+							 <!-- AMP-1950 fix accessibility -->
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="step1-tab" role="tab" aria-controls="step1" aria-selected="true" tabindex="-1">
+                                            <span class="step-number" data-localize="createAccount.userInformation">
+                                            
+                                            </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                         <!-- AMP-1950 fix accessibility -->
+                                        <a class="nav-link" id="step2-tab" role="tab" aria-controls="step2" aria-selected="false" tabindex="-1" aria-disabled="true">
+                                            <span class="step-number" data-localize="createAccount.securityQuestion">
+                                        
+                                            </span>
+                                        </a>
+                                    </li>
+                                    <!-- ALC-34 -->
+                                    
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="step4-tab" role="tab" aria-controls="step4" aria-selected="false" tabindex="-1" aria-disabled="true">
+                                            <span class="step-number" data-localize="createAccount.complete">
+                                                    
+                                            </span>
+                                        </a>
+                                    </li>
+                                    </ul>
+                                    <div class="m-t-10 m-b-sm">
+                                            <div class="alert alert-error" id="errorCreate" style="display: none" data-localize="createAccount.errorCreator" role="alert"></div>
+                                            <div class="alert alert-error" id="usernameBeingUsed" style="display: none" data-localize="validation.usernameBeingUsed" role="alert"></div>
+                                            <div class="alert alert-error" id="emailBeingUsed" style="display: none" data-localize="validation.emailBeingUsed" role="alert"></div>
+                                        </div>
+                                    <div class="tab-content" id="myTabContent">
+                                    <div class="tab-pane fade show active" id="step1" role="tabpanel" aria-labelledby="step1-tab">
+                                            <form class="form-horizontal form-signin" id="defaultForm" role="form" autocomplete="off">
+                                                    <div class="form-group has-right-msg">
+                                                            <label for="inputUserName" class="control-label-title col-md-3 text-right" title=""><span data-localize="label.userName"></span>:</label>
+                                                            <div class="col-md-5">
+                                                                <div class="input-group-relative icon-group has-hint-box">
+                                                                        <i class="fa fa-user left-icon" aria-hidden="true"></i>
+                                                                       <!-- AMP-1950 add reading text to fix accessibility -->
+                                                                        <input type="text" id="inputUserName" class="form-control" placeholder="" name="usernameC" required="required" data-localize="label.userName" autocomplete="off" aria-labelledby="aria-label-username">                                                                    <small class="help-block userNameError" style="display: none;"></small>
+                                                                        <div class="input-hint-message" id="aria-label-username">
+                                                                            <p data-localize="validation.num6-25" aria-label=""></p>
+                                                                        </div> 
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <input type="hidden" name="password">
+                                                        <div class="form-group form-group-password invalidMore has-right-msg">
+                                                                <label for="inputPassword" class="control-label-title col-md-3 text-right"><span data-localize="label.password"></span>:</label>
+                                                                <div class="col-md-5">
+                                                                    <div class="input-group-relative icon-group has-hint-box">
+                                                                            <i class="fa fa-key left-icon" aria-hidden="true"></i>
+                                                                            <!-- ALC-30  password validation-->
+                                                                            <input type="password" id="inputPassword" class="form-control" aria-labelledby="aria-label-password" data-toggle="password" placeholder="" name="passwordC" required="required" data-localize="label.password" autocomplete="new-password" maxlength="46"> 
+                                                                            <div class="input-group-addon">
+                                                                                <!-- AMP-1950 add reading text to fix accessibility -->
+                                                                                <span class="input-group-text tab-click"><button tabindex="-1" type="button" role="switch" aria-checked="true" class="eye-switch"><i class="fa fa-eye"></i><span class="sr-only" data-localize="login.passwordShow"></span><span class="sr-only" data-localize="login.passwordHide"></span></button></span>
+                                                                            </div>
+                                                                            <!-- AMP-1950 fix accessibility -->
+                                                                            <small class="help-block passwordError" role="alert" style="display: none;"></small>
+                                                                            <div class="input-hint-message" id="aria-label-password">
+                                                                                    <ul class="validate-list">
+                                                                                             <!-- AMP-1950 add reading text to fix accessibility -->
+                                                                                            <li data-localize="validation.uservalidate" aria-label=""></li>
+                                                                                            <li class="noneStyle">
+                                                                                                 <ol role="list">
+                                                                                                    <li data-localize="validation.useruppercase" role="listitem"></li>
+                                                                                                    <li data-localize="validation.userlowercase" role="listitem"> </li>
+                                                                                                    <li data-localize="validation.userNumbers" role="listitem"></li>
+                                                                                                    <li data-localize="validation.specialCharacters" role="listitem"></li>
+                                                                                                </ol>
+                                                                                            </li>
+                                                                                            
+                                                                                        </ul>
+                                                                            </div> 
+                                                                    </div>
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                            
+                                                            <div class="form-group form-group-password has-right-msg">
+                                                                    <label for="inputRePassword" class="control-label-title col-md-3 text-right"><span data-localize="label.reEnterPassword"></span>:</label>
+                                                                    <div class="col-md-5">
+                                                                        <div class="input-group-relative icon-group has-hint-box">
+                                                                                <i class="fa fa-key left-icon" aria-hidden="true"></i>
+                                                                                <!-- ALC-30  password validation-->
+                                                                                <!-- AMP-1950 add reading text to fix accessibility -->
+                                                                                <input type="password" id="inputRePassword" class="form-control" data-toggle="password" placeholder="" aria-labelledby="aria-label-repassword" data-localize="label.reEnterPassword" name="repasswordC" required="required" autocomplete="new-password" maxlength="46">  
+                                                                                 <!-- AMP-1950 add reading text to fix accessibility -->
+                                                                                 <div class="input-group-addon">
+                                                                                 <span class="input-group-text tab-click"><button tabindex="-1" type="button" role="switch" aria-checked="true" class="eye-switch"><i class="fa fa-eye"></i><span class="sr-only" data-localize="login.passwordShow"></span><span class="sr-only" data-localize="login.passwordHide"></span></button></span>
+                                                                                </div>
+                                                                                <!-- AMP-1950 fix accessibility -->
+                                                                                <small class="help-block repasswordError" role="alert" style="display: none;"></small>
+                                                                                <div class="input-hint-message" id="aria-label-repassword">
+                                                                                        <p data-localize="validation.passwordmatch">
+                                                                                        </p>
+                                                                                    </div> 
+                                                                        </div>
+                                                                        
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-group has-right-msg">
+                                                                        <label for="inputEmail" class="control-label-title col-md-3 text-right"><span data-localize="label.emailAddressLable"></span>:</label>
+                                                                        <div class="col-md-5">
+                                                                            <div class="input-group-relative icon-group has-hint-box">
+                                                                                    <i class="fa fa-envelope left-icon" aria-hidden="true"></i>
+                                                                                    <!-- AMP-1950 add reading text to fix accessibility -->
+                                                                                    <input type="text" id="inputEmail" class="form-control" placeholder="" aria-labelledby="aria-label-email" data-localize="label.emailAddressHolder" name="emailC" required="" autocomplete="off">
+                                                                                    <div class="input-hint-message" id="aria-label-email">
+                                                                                            <p data-localize="validation.Required">
+                                                                                            </p>
+                                                                                        </div> 
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-group has-right-msg">
+                                                                            
+                                                                        </div>
+                                                                    <hr>
+                                                                    <div class="text-right">
+                                                                         <!-- AMP-1950 add visual queue to fix accessibility -->
+                                                                        <button type="button" class="btn btn-success next-step1 tab-click" data-localize="createAccount.next"></button>
+                                                                        <button type="button" class="btn btn-default-red text-danger cancel-btn tab-click" data-localize="createAccount.cancel" onclick="backToLogin('ParentPortal', '000000')"></button>
+                                                                    </div>
+                                            </form>
+                                    </div>
+                                    <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="step2-tab">
+                                            <p data-localize="createAccount.theInformationWillbe"></p>
+                                            <hr>
+                                            <form class="form-horizontal form-signin" role="form" id="form-step2">
+                                                    <div class="form-group has-right-msg">
+                                                            <label for="units" class="control-label-title col-md-3 text-right"><span data-localize="createAccount.selectQuestion"></span>:</label>
+                                                            <div class="col-md-5">
+                                                        
+                                                        <select class="form-control" id="units">
+                                                            
+                                                        </select>
+                                                            
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <ul class="validate-list">
+
+                                                                </ul>
+                                                                    
+                                                            </div>
+                                                        </div> 
+                                                        <div class="form-group form-group-password has-right-msg">
+                                                                <label for="inputanswer" class="control-label-title col-md-3 text-right"><span data-localize="validation.answer"></span>:</label>
+                                                                <div class="col-md-5">
+                                                                    <div class="input-group-relative icon-group">
+                                                                            <i class="fa fa-key left-icon" aria-hidden="true"></i>
+                                                                            <input type="password" id="inputanswer" class="form-control" data-toggle="password" placeholder="" name="answer" data-localize="validation.answer">  
+                                                                            <div class="input-group-addon">
+                                                                                <!-- AMP-1950 add switch to fix accessibility -->
+                                                                                <span class="input-group-text tab-click"><button tabindex="-1" type="button" role="switch" aria-checked="true" class="eye-switch"><i class="fa fa-eye"></i><span class="sr-only" data-localize="login.passwordShow"></span><span class="sr-only" data-localize="login.passwordHide"></span></button></span>
+                                                                            </div>
+                                                                    </div>
+                                                                    
+                                                                </div>
+                                                                
+                                                            </div>
+                                                            <hr>
+                                                            <div class="text-right">
+                                                                <!-- ALC-17 updated button style -->
+                                                                <!-- AMP-1950 add visual queue to fix accessibility -->
+                                                                <button type="button" class="btn btn-success back-step1 tab-click" data-localize="createAccount.back"></button>
+                                                                <button type="button" class="btn btn-success next-step2 tab-click" data-localize="createAccount.next"></button>
+                                                                <button type="button" class="btn btn-default-red cancel-btn tab-click" onclick="backToLogin('ParentPortal','000000')" data-localize="createAccount.cancel"></button>
+                                                            </div>
+                                            </form>
+                                            
+
+                                    </div>
+                                    <!-- ALC-34 -->
+                                    
+                                    <div class="tab-pane fade" id="step4" role="tabpanel" aria-labelledby="step4-tab">
+                                            <div class="row finish-content">
+                                                <div class="text-center">
+                                                        <!-- <span class="fa-stack fa-pull-left fa-4x">
+                                                                <i class="fa fa-circle fa-stack-2x" aria-hidden="true"></i>
+                                                                <i class="fa fa-check fa-stack-1x text-success" aria-hidden="true"></i>
+                                                            </span> -->
+                                                            <h1 class="text-primary completeMsg" data-localize="createAccount.thankU"></h1>
+                                                            <!-- 
+                                                            <p>
+                                                                <span data-localize="createAccount.finish1"></span>
+                                                                <span><strong data-localize="createAccount.finish2"></strong></span>
+                                                                <span data-localize="createAccount.finish3"></span>
+
+                                                                
+                                                            </p>
+                                                            -->
+                                                </div>
+                                                    
+                                            </div>
+                                            <hr>
+                                            <div class="text-right">
+                                                    <a href="javascript:void(0)" class="btn btn-success" id="finishBtn" data-localize="createAccount.finish2">Finish
+
+                                                    </a>
+                                                    <!-- <button type="button" class="btn btn-default-red cancel-btn" onClick="backToLogin('ParentPortal', '000000')" data-localize="createAccount.cancel"></button> -->
+
+                                                </div>
+                                    </div>
+                                    </div>
+                            
+                            </div>
+            </div>
+        </div>
+        <!-- ALC-17 "New student enrollment" always show not according to "sessionScope.allowParentAccessEn" -->
+        <div class="tab-pane fade hidden-xs hidden-sm" id="enrollment">
+                <div class="account-box flex between">
+                    <ul>
+                        <li data-localize="login.textNewStudent"></li>
+                        <li data-localize="login.textReturningStudent"></li>
+                    </ul>
+                </div>
+                
+        </div>
+        <div class="tab-pane fade hidden-xs hidden-sm" id="documents">
+            <div class="account-box flex between">
+                <div>
+                    <p data-localize="login.textNeedDocuments1">
+                            
+                    </p>
+                    <ul>
+                        
+                            <li class="langCode1">Supply Lists</li>
+                            <li class="langCode2" style="display: none">Supply Lists</li>
+                        
+                    </ul>
+                    <div>
+                        <a class="btn btn-new langCode1" href="/ParentPortal/downloadPublicDocument?langCode=1" data-localize="login.downloadPublicDocuments"></a>
+                        <a class="btn btn-new langCode2" href="/ParentPortal/downloadPublicDocument?langCode=2" data-localize="login.downloadPublicDocuments" style="display: none"></a>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+        
+    </div>
+    <div class="visible-sm visible-xs">
+        <!-- ALC-17 "New student enrollment" always show not according to "sessionScope.allowParentAccessEn" -->
+        <div class="gray-bg">
+            <h2><span>Exampletown ISD                         </span> <span data-localize="login.titleNeedDocuments"></span></h2>
+            <div class="account-box flex between">
+                <div>
+                    <p data-localize="login.textNeedDocuments1">
+                        
+                    </p>
+                    <ul>
+                        
+                            <li class="langCode1">Supply Lists</li>
+                            <li class="langCode2" style="display: none">Supply Lists</li>
+                        
+                    </ul>
+                    <div>
+                        <a class="btn btn-new langCode1" href="/ParentPortal/downloadPublicDocument?langCode=1" data-localize="login.downloadPublicDocuments"></a>
+                                <a class="btn btn-new langCode2" href="/ParentPortal/downloadPublicDocument?langCode=2" data-localize="login.downloadPublicDocuments" style="display: none"></a>
+                    </div>
+                </div>
+            
+            </div>
+        </div>
+        <div class="gray-bg">
+            <h2 data-localize="login.titleHaveNewStudent"></h2>
+            <div class="account-box flex between">
+                <ul>
+                    <li data-localize="login.textNewStudent"></li>
+                    <li data-localize="login.textReturningStudent"></li>
+                </ul>
+            </div>
+        </div>
+   </div>
+   
+   
+</div>
+
+
+<!--ALC-17 UI Alignment of ASCENDER and portals-->
+<footer class="login-footer no-print">
+    <div class="row">
+        <!-- AMP-1950  fix accessibility -->
+      <div class="col-md-8 col-sm-9">
+          <p class="text-left">
+              <span data-localize="login.authorizedText"></span><br>
+              <span data-localize="login.footerCopyright"></span><br>
+          </p>
+      </div>
+      <div class="col-md-4 col-sm-3">
+          <div class="text-right">
+              <div>
+                <a data-localize="login.titleTccAccessibilityStatement" href="javascript:void(0);" id="AccessibilityLink"></a>  
+                <br>
+                <span data-localize="login.browserReuirements">
+                </span>
+                <!-- AMP-1950 add ariaLabel to fix accessibility -->
+                <a href="https://www.mozilla.org" title="" aria-label="" data-localize="login.firefox" data-localize-nottext="true" class="firefox-link">
+                  <i class="fa fa-firefox link-color" data-localize="login.firefox" data-localize-nottext="true"></i>
+                </a>
+                <a href="https://www.google.com/chrome/" title="" aria-label="" data-localize="login.googleChrome" data-localize-nottext="true">
+                  <i class="fa fa-chrome link-color" data-localize="login.googleChrome" data-localize-nottext="true"></i>
+                </a>
+                <a href="https://www.apple.com/safari/" title="" aria-label="" data-localize="login.appleSafari" data-localize-nottext="true">
+                  <i class="fa fa-safari link-color" data-localize="login.appleSafari" data-localize-nottext="true"></i>
+                </a>
+              </div>
+              	<!--ALC-17 hide modal When you go to the page-->
+                <!-- AMP-1950  fix accessibility -->
+              <div id="AccessibilityModal" class="modalAccessibility" style="display: none;" role="dialog" aria-describedby="dialogDesc">
+                  <div class="modalAccessibility-content tab-click">
+                    <p>
+                        <span class="close tab-click" aria-label="close">×</span>
+                    </p>
+                    <p id="dialogDesc">
+                        <span data-localize="login.textTccAccessibilityStatement1" aria-label=""></span>
+                        <a href="https://www.w3.org/TR/WCAG20/" target="_blank" data-localize="login.textTccAccessibilityStatement2" aria-label=""></a>
+                        <span data-localize="login.textTccAccessibilityStatement3" aria-label=""> </span>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLScVEpUzBsCM1XLzRVieEoJAaFWRZoPEmUU2fZcWz2TyDTsb7g/viewform?usp=pp_url&amp;entry.372715739=TxEIS" target="_blank" role="link" aria-label="" data-localize="login.goToContact" data-localize-nottext="true">
+                            <span data-localize="login.textTccAccessibilityStatement4" aria-label=""></span></a>.
+                    </p>
+                  </div>
+               
+              </div>
+              <!-- Modal -->
+          </div>
+
+      </div>
+    </div>
+   </footer>
+
+<!-- ALC-30  password validation from back-end and added common validation-->
+<script>
+    var minPSDLen = "16"
+    var maxPSDLen = "46"
+    //ALC-17 get the district ID
+    var districtID = '000000'
+
+    // Set default tabName on page load
+    $(document).ready(function() {
+        sessionStorage.setItem("tabName", "login");
+    });
+</script>
+<script src="/CommonWebPortals/scripts/commonValid.js"></script>
+<script src="/ParentPortal/js/plugins/bootstrap-progressbar.js"></script>
+<script src="/ParentPortal/js/account/index.js"></script> 
+<script src="/ParentPortal/js/plugins/bootstrap-show-password.js"></script>
+<script src="/ParentPortal/js/account/createUser.js"></script>
+ <script>
+  var licenseAPIPortal = 'getLicenseContent'
+ </script>
+<script type="text/javascript" language="JavaScript" charset="utf-8" src="/CommonWebPortals/scripts/license.js"></script>
+
+
+</body></html>

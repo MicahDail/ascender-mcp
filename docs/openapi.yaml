@@ -1,0 +1,228 @@
+openapi: 3.0.3
+info:
+  title: Ascender Parent Portal private API (unofficial)
+  version: 0.3.1
+  description: >
+    Unofficial description of the private endpoints used by the Ascender Parent Portal web app,
+    as read by ascender-mcp. Not published or supported by Ascender. Authentication is a form
+    login with a CSRF token and session cookies. The selected student is server-side session state.
+    Each operation is marked x-status: verified-live or inferred, and x-mcp-tools lists the ascender-mcp 0.3.1 tools that read it (one tool per data source).
+servers:
+  - url: https://portals10.ascendertx.com
+    description: Default portal host (ASCENDER_BASE_URL)
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: JSESSIONID
+      description: Session cookie set at login. Other cookies (TCCSESSIONID, sessionId, AWSALB) are sent too.
+  parameters:
+    studentId:
+      name: studentId
+      in: path
+      required: true
+      schema: { type: string }
+    semester:
+      name: semester
+      in: query
+      schema: { type: integer }
+security:
+  - sessionCookie: []
+paths:
+  /ParentPortal/login:
+    get:
+      summary: Login page with CSRF token
+      security: []
+      x-status: verified-live
+      parameters:
+        - name: distid
+          in: query
+          schema: { type: string }
+          description: District id (required by ascender-mcp; without it login fails)
+      responses:
+        "200": { description: HTML login form (fields username, password, hidden _csrf) }
+  /ParentPortal/loginPP:
+    post:
+      summary: Submit login
+      security: []
+      x-status: verified-live
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [username, password, _csrf]
+              properties:
+                username: { type: string }
+                password: { type: string, format: password }
+                _csrf: { type: string }
+      responses:
+        "302": { description: "Success, Location /callback?redirect_uri=.../ParentPortal/homedescription: Success, Location /callback?redirect_uri=.../ParentPortal/home&... ; failure returns the login page... ; failure returns the login page" }
+  /ParentPortal/home:
+    get:
+      summary: Home page; sidebar lists students (button.selectstudentbyid[data-id])
+      x-status: verified-live
+      x-mcp-tools: [ascender_list_students]
+      responses:
+        "200": { description: HTML }
+        "302": { description: Redirect to /ParentPortal/login when the session expired }
+  /ParentPortal/home/summary/{studentId}:
+    get:
+      summary: Select a student in the session and return summary JSON
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_summary]
+      parameters:
+        - $ref: "#/components/parameters/studentId"
+      responses:
+        "200":
+          description: JSON with Student, Campus, StuSchedule, and the Published Grades button flags isERCDetailsAvailable, isIPRDetailsAvailable, isElementaryBasedSkillsRCAvailable, isSSOAvailable
+          content:
+            application/json:
+              schema: { type: object }
+  /ParentPortal/grades/getCycleGrades:
+    get:
+      summary: Cycle grades per course for the session student
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_cycle_grades]
+      parameters:
+        - { name: semester, in: query, schema: { type: integer } }
+      responses:
+        "200": { description: "JSON { data[], cycleRepeat[] }" }
+  /ParentPortal/grades/getSemesterGrades:
+    get:
+      summary: Semester averages, exam, final grade and credits
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_semester_grades]
+      parameters:
+        - { name: semester, in: query, schema: { type: integer } }
+      responses:
+        "200": { description: "JSON { data[], isHasExam }" }
+  /ParentPortal/grades/getCycleContent:
+    get:
+      summary: Assignment detail HTML fragment for one course and cycle
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_assignment_grades]
+      parameters:
+        - { name: pSemester, in: query, schema: { type: integer } }
+        - { name: pCycle, in: query, schema: { type: integer } }
+        - { name: pPeriod, in: query, schema: { type: string } }
+        - { name: pCourseId, in: query, schema: { type: string } }
+        - { name: pShowBlankGrades, in: query, schema: { type: boolean, default: false }, description: "Include assignments without a grade. The portal blank-grades toggle starts on Hide (false). Exposed as ascender_get_assignment_grades includeBlankGrades (default false)." }
+      responses:
+        "200": { description: HTML fragment }
+  /ParentPortal/grades/getCycleContent1:
+    get:
+      summary: Assignment detail variant for other assessment types
+      x-status: inferred
+      responses:
+        "200": { description: HTML fragment }
+  /ParentPortal/grades/selectStudent:
+    get:
+      summary: Page-specific student switch used by the grades page (not used by ascender-mcp)
+      x-status: inferred
+      responses:
+        "200": { description: unknown }
+  /ParentPortal/assignments/findAssignments:
+    get:
+      summary: Assignment list for the session student
+      x-status: verified-live
+      x-mcp-tools: [ascender_list_assignments]
+      parameters:
+        - { name: pCourseID, in: query, schema: { type: string, default: All } }
+        - { name: pCycle, in: query, schema: { type: string }, description: "cycle number or All" }
+        - { name: view, in: query, schema: { type: integer }, description: "0 all, 1 graded, 2 pending" }
+        - { name: pMaxDueDate, in: query, schema: { type: string }, description: MM/DD/YYYY or empty }
+        - { name: pIncludeBlankDueDates, in: query, schema: { type: boolean } }
+      responses:
+        "200": { description: "JSON { data[] }" }
+  /ParentPortal/attendance/detailattendance/{studentId}:
+    get:
+      summary: Dated attendance detail per course
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_attendance_detail]
+      parameters:
+        - $ref: "#/components/parameters/studentId"
+        - { name: semesterId, in: query, schema: { type: integer } }
+      responses:
+        "200": { description: "JSON { detailAttendanceList[] }" }
+  /ParentPortal/attendance/totalattendance/{studentId}:
+    get:
+      summary: Attendance totals per course
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_attendance_totals]
+      parameters:
+        - $ref: "#/components/parameters/studentId"
+        - { name: semesterId, in: query, schema: { type: integer } }
+      responses:
+        "200": { description: "JSON { totalAttendanceList[] }" }
+  /ParentPortal/attendance/calendetview/{studentId}:
+    get:
+      summary: Attendance calendar events
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_attendance_calendar]
+      parameters:
+        - $ref: "#/components/parameters/studentId"
+        - { name: semesterId, in: query, schema: { type: integer } }
+      responses:
+        "200": { description: "JSON { calendarAttendanceMap, calendarTitleMap }" }
+  /ParentPortal/immunizations/getImmunization:
+    get:
+      summary: Immunization records for the session student
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_immunizations]
+      responses:
+        "200": { description: "JSON { data[] }" }
+  /ParentPortal/alerts/viewalerts/{studentId}:
+    get:
+      summary: Alerts for a student (reading does not mark them read)
+      x-status: verified-live
+      x-mcp-tools: [ascender_list_alerts]
+      parameters:
+        - $ref: "#/components/parameters/studentId"
+        - { name: viewRead, in: query, schema: { type: boolean } }
+        - { name: viewCurrentYear, in: query, schema: { type: boolean } }
+      responses:
+        "200": { description: "JSON { alertList[], unreadAlertCount }" }
+  /ParentPortal/home/electronicReportCard:
+    get:
+      summary: Electronic report card page (linked from the Get ERC button; returns the portal error page when isERCDetailsAvailable is 0)
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_report_card]
+      responses:
+        "200": { description: HTML }
+  /ParentPortal/ElementaryReportCards:
+    get:
+      summary: Elementary skills report card page (empty content observed)
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_skills_report_card]
+      responses:
+        "200": { description: HTML }
+  /ParentPortal/home/interimProgressReport:
+    get:
+      summary: Interim progress report page (blank template observed)
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_interim_progress]
+      responses:
+        "200": { description: HTML }
+  /ParentPortal/links:
+    get:
+      summary: Links page (empty content observed)
+      x-status: verified-live
+      x-mcp-tools: [ascender_list_links]
+      responses:
+        "200": { description: HTML }
+  /ParentPortal/myaccount:
+    get:
+      summary: My Account page (view only)
+      x-status: verified-live
+      x-mcp-tools: [ascender_get_account_info]
+      responses:
+        "200": { description: HTML }
+  /ParentPortal/myaccount/onlineRegistrationForms:
+    get:
+      summary: Online registration forms linked from My Account (not used)
+      x-status: inferred
+      responses:
+        "200": { description: HTML }

@@ -1,0 +1,507 @@
+{
+ "Campus": {
+  "currentSemester": 1,
+  "currentCycle": 2,
+  "semestersPerYear": 2,
+  "cyclesPerSemester": 2,
+  "adaPeriod": 2,
+  "failingGrade": 69,
+  "pointScaleLow": -1,
+  "pointScaleHigh": -1,
+  "pointGoal": -1,
+  "adaAttendance": false,
+  "hasExam": false,
+  "hasCitizenship": false,
+  "displayNumericGradesAsAlpha": false,
+  "id": "900",
+  "name": "Example Elementary",
+  "defaultCitizenshipGrade": "",
+  "lowGradeLevel": null,
+  "semesterRanges": {
+   "1": {
+    "semester": "1",
+    "begin": "20260811",
+    "end": "20261218",
+    "endCyc1": "20261008",
+    "endCyc2": "20261217",
+    "endCyc3": ""
+   },
+   "2": {
+    "semester": "2",
+    "begin": "20261218",
+    "end": "20270526",
+    "endCyc1": "20270312",
+    "endCyc2": "20270526",
+    "endCyc3": ""
+   }
+  },
+  "notes": null,
+  "districtNotes": null,
+  "rawCampusNotes": [],
+  "rawDistNotes": [
+   {
+    "campusNoteId": 1,
+    "id": null,
+    "campusId": "900",
+    "langCode": "98",
+    "note": ""
+   }
+  ],
+  "lowGrdLvl": "EE",
+  "campusNoteFontSize": "",
+  "gradeReportingOptions": null,
+  "demographic": null,
+  "gradebookOptions": {
+   "allowPriorAttendancePosting": false,
+   "specialProgramsToDisplay": [
+    "EconomicallyDisadvantaged",
+    "SpecialEducation",
+    "GiftedAndTalented",
+    "Bilingual",
+    "ESL",
+    "AtRisk",
+    "LEP"
+   ],
+   "overrideSemester": false,
+   "addCategoriesLock": false,
+   "pgpFlag": " ",
+   "disciplineFlag": "0",
+   "genericProgramsToDisplay": "0",
+   "alloweditgradesforpreviouscycle": false,
+   "teacherAllowStandardsBasedGrading": false,
+   "allowStandardsBasedGrading": false,
+   "gradeConversionModel": {
+    "gradeConversionID": 0,
+    "pointScaleLow": 0,
+    "pointScaleHigh": 0
+   },
+   "usesElementarySkillsReportCard": true,
+   "allowWgtTypePercentFlag": "0",
+   "allowWgtTypePointsFlag": "0",
+   "allowWgtTypeMultiplierFlag": "0",
+   "allowRubrics": false,
+   "convertMissingStandardToZero": false,
+   "standardScoreType": "B",
+   "allowRptCardNarrative": "0",
+   "usesBehaviorGrading": false,
+   "gradebookCampus": true,
+   "attendanceCampus": true
+  },
+  "currentYear": null,
+  "numberOfSemesters": 0,
+  "numberOfCycles": 0
+ },
+ "currentSemester": 1,
+ "code": 1,
+ "detailAttendanceList": [
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "1",
+   "course": "Course A",
+   "instructor": "Teacher A",
+   "detailCodeList": [
+    [],
+    [],
+    []
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "2",
+   "course": "Course A",
+   "instructor": "Teacher A",
+   "detailCodeList": [
+    [
+     {
+      "attendanceID": 1,
+      "studentID": "900001",
+      "campusId": "900",
+      "date": 1788238800000,
+      "absDate": "20260901",
+      "period": 2,
+      "code": "N",
+      "rcardEquivalent": "A",
+      "rcardDescription": "Dr Note",
+      "courseNumber": "0540",
+      "attendanceStyle": "label-success"
+     }
+    ],
+    [
+     {
+      "attendanceID": 2,
+      "studentID": "900001",
+      "campusId": "900",
+      "date": 1788325200000,
+      "absDate": "20260902",
+      "period": 2,
+      "code": "N",
+      "rcardEquivalent": "A",
+      "rcardDescription": "Dr Note",
+      "courseNumber": "0540",
+      "attendanceStyle": "label-success"
+     }
+    ],
+    []
+   ],
+   "simpleCodeList": [
+    [
+     {
+      "attendanceID": 1,
+      "studentID": "900001",
+      "campusId": "900",
+      "date": 1788238800000,
+      "absDate": "20260901",
+      "period": 2,
+      "code": "E",
+      "rcardEquivalent": "A",
+      "rcardDescription": "Dr Note",
+      "courseNumber": null,
+      "attendanceStyle": "label-success"
+     }
+    ],
+    [
+     {
+      "attendanceID": 2,
+      "studentID": "900001",
+      "campusId": "900",
+      "date": 1788325200000,
+      "absDate": "20260902",
+      "period": 2,
+      "code": "E",
+      "rcardEquivalent": "A",
+      "rcardDescription": "Dr Note",
+      "courseNumber": null,
+      "attendanceStyle": "label-success"
+     }
+    ],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "3",
+   "course": "Course B",
+   "instructor": "Teacher B",
+   "detailCodeList": [
+    [],
+    [],
+    []
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "4",
+   "course": "Course B",
+   "instructor": "Teacher B",
+   "detailCodeList": [
+    [],
+    [],
+    []
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "5",
+   "course": "Course C",
+   "instructor": "Teacher C",
+   "detailCodeList": [
+    [],
+    [],
+    []
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "6",
+   "course": "Course D",
+   "instructor": "Teacher D",
+   "detailCodeList": [
+    [],
+    [],
+    []
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "7",
+   "course": "Course D",
+   "instructor": "Teacher D",
+   "detailCodeList": [
+    [],
+    [],
+    [
+     {
+      "attendanceID": 3,
+      "studentID": "900001",
+      "campusId": "900",
+      "date": 1789534800000,
+      "absDate": "20260916",
+      "period": 7,
+      "code": "A",
+      "rcardEquivalent": "A",
+      "rcardDescription": "Absence",
+      "courseNumber": "0530",
+      "attendanceStyle": "label-success"
+     }
+    ]
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    [
+     {
+      "attendanceID": 3,
+      "studentID": "900001",
+      "campusId": "900",
+      "date": 1789534800000,
+      "absDate": "20260916",
+      "period": 7,
+      "code": "E",
+      "rcardEquivalent": "A",
+      "rcardDescription": "Absence",
+      "courseNumber": null,
+      "attendanceStyle": "label-success"
+     }
+    ]
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "8",
+   "course": "Course E",
+   "instructor": "Teacher E",
+   "detailCodeList": [
+    [],
+    [],
+    []
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "8",
+   "course": "Course F",
+   "instructor": "Teacher F",
+   "detailCodeList": [
+    [],
+    [],
+    []
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  },
+  {
+   "studentId": "900001",
+   "semesterId": null,
+   "period": "8",
+   "course": "Course G",
+   "instructor": "Teacher G",
+   "detailCodeList": [
+    [],
+    [],
+    []
+   ],
+   "simpleCodeList": [
+    [],
+    [],
+    []
+   ],
+   "codeHeaderList": [
+    "9/1",
+    "9/2",
+    "9/16"
+   ],
+   "hasInstructorNote": false,
+   "instructorNote": null,
+   "instructorEmail": "",
+   "withdrawn": false
+  }
+ ],
+ "semester": {
+  "1": {
+   "semester": "1",
+   "begin": "20260811",
+   "end": "20261218",
+   "endCyc1": "20261008",
+   "endCyc2": "20261217",
+   "endCyc3": ""
+  },
+  "2": {
+   "semester": "2",
+   "begin": "20261218",
+   "end": "20270526",
+   "endCyc1": "20270312",
+   "endCyc2": "20270526",
+   "endCyc3": ""
+  }
+ },
+ "Student": {
+  "studentId": "900001",
+  "studentRegKey": "",
+  "firstName": "Alex",
+  "middleName": "Example",
+  "lastName": "Example",
+  "birthdate": 1577836800000,
+  "gender": "F",
+  "studentPicture": "",
+  "unreadAlert": 5,
+  "enrollmentDate": null,
+  "isExcludedFromGrading": false,
+  "track": 1,
+  "grade": "83",
+  "addressLine1": "",
+  "addressLine2": "",
+  "contactInfo": null,
+  "phoneAc": "",
+  "phoneNum": "",
+  "enrollments": [
+   {
+    "studentEnrollID": "101900001",
+    "campusId": "900",
+    "studentId": null,
+    "withdrawalDate": "",
+    "entryDate": "20260812",
+    "enrollmentStatus": 1,
+    "gradeLevel": "05",
+    "track": "01",
+    "strNum": "",
+    "strName": "",
+    "aptNum": "",
+    "city": "",
+    "state": "",
+    "zip": "",
+    "zip4": ""
+   }
+  ],
+  "emailAssociationStatus": 1,
+  "accessCD": null,
+  "dob": null,
+  "fname": null,
+  "teaSSOAvailable": false,
+  "studentNameLFM": "Example",
+  "studentNameFML": "Example"
+ },
+ "message": "Success"
+}

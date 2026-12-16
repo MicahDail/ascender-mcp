@@ -1,0 +1,1032 @@
+{
+ "code": 1,
+ "message": "Success",
+ "data": [
+  {
+   "assignment": "Assignment 5",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course F",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 6",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "08/24/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 7",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "08/26/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 8",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "08/28/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 9",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/01/26",
+   "failingGrade": false,
+   "grade": "61"
+  },
+  {
+   "assignment": "Assignment 10",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/02/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 11",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/03/26",
+   "failingGrade": false,
+   "grade": "68"
+  },
+  {
+   "assignment": "Assignment 12",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/04/26",
+   "failingGrade": false,
+   "grade": "70"
+  },
+  {
+   "assignment": "Assignment 13",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/02/26",
+   "failingGrade": false,
+   "grade": "100"
+  },
+  {
+   "assignment": "Assignment 14",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/04/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 15",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/09/26",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 16",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/11/26",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 17",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "09/14/26",
+   "failingGrade": false,
+   "grade": "88"
+  },
+  {
+   "assignment": "Assignment 18",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 19",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "73"
+  },
+  {
+   "assignment": "Assignment 20",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "65"
+  },
+  {
+   "assignment": "Assignment 21",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 22",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 23",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 24",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 25",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "68"
+  },
+  {
+   "assignment": "Assignment 26",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "61"
+  },
+  {
+   "assignment": "Assignment 27",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 28",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 29",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 30",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 31",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 32",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "68"
+  },
+  {
+   "assignment": "Assignment 4",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "61"
+  },
+  {
+   "assignment": "Assignment 3",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "64"
+  },
+  {
+   "assignment": "Assignment 33",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course A",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 34",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "08/14/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 35",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "08/25/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 36",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "09/04/26",
+   "failingGrade": false,
+   "grade": "69"
+  },
+  {
+   "assignment": "Assignment 37",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "09/04/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 38",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "09/09/26",
+   "failingGrade": false,
+   "grade": "69"
+  },
+  {
+   "assignment": "Assignment 39",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "09/10/26",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 40",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "09/11/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 41",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/16/26",
+   "failingGrade": false,
+   "grade": "73"
+  },
+  {
+   "assignment": "Assignment 42",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/16/26",
+   "failingGrade": false,
+   "grade": "64"
+  },
+  {
+   "assignment": "Assignment 43",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/19/26",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 44",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/22/26",
+   "failingGrade": false,
+   "grade": "60"
+  },
+  {
+   "assignment": "Assignment 45",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/23/26",
+   "failingGrade": false,
+   "grade": "73"
+  },
+  {
+   "assignment": "Assignment 46",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/29/26",
+   "failingGrade": false,
+   "grade": "73"
+  },
+  {
+   "assignment": "Assignment 47",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/29/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 48",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/01/26",
+   "failingGrade": false,
+   "grade": "60"
+  },
+  {
+   "assignment": "Assignment 49",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/06/26",
+   "failingGrade": false,
+   "grade": "92"
+  },
+  {
+   "assignment": "Assignment 50",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/19/26",
+   "failingGrade": false,
+   "grade": "70"
+  },
+  {
+   "assignment": "Assignment 51",
+   "assignmentNote": "note",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/19/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 52",
+   "assignmentNote": "note",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/19/26",
+   "failingGrade": false,
+   "grade": "73"
+  },
+  {
+   "assignment": "Assignment 53",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/23/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 54",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/26/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 55",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/26/26",
+   "failingGrade": false,
+   "grade": "78"
+  },
+  {
+   "assignment": "Assignment 56",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/26/26",
+   "failingGrade": false,
+   "grade": "69"
+  },
+  {
+   "assignment": "Assignment 57",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "10/28/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 58",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "11/04/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 59",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "11/11/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 60",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "11/30/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 61",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "12/01/26",
+   "failingGrade": false,
+   "grade": "64"
+  },
+  {
+   "assignment": "Assignment 62",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "11/20/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 63",
+   "assignmentNote": "note",
+   "category": "Test (Grades 3-5)",
+   "course": "Course D",
+   "dueDate": "12/03/26",
+   "failingGrade": false,
+   "grade": "75"
+  },
+  {
+   "assignment": "Assignment 64",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course G",
+   "dueDate": "10/08/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 65",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "08/19/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 66",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "08/27/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 67",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "08/31/26",
+   "failingGrade": false,
+   "grade": "69"
+  },
+  {
+   "assignment": "Assignment 68",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "09/03/26",
+   "failingGrade": false,
+   "grade": "65"
+  },
+  {
+   "assignment": "Assignment 69",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "09/04/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 70",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "09/09/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 71",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "09/14/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 72",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "09/18/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 73",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "09/23/26",
+   "failingGrade": false,
+   "grade": "61"
+  },
+  {
+   "assignment": "Assignment 74",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "09/28/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 75",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "10/02/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 76",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "10/14/26",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 77",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "10/16/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 78",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "10/23/26",
+   "failingGrade": false,
+   "grade": "92"
+  },
+  {
+   "assignment": "Assignment 79",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "10/29/26",
+   "failingGrade": false,
+   "grade": "100"
+  },
+  {
+   "assignment": "Assignment 80",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "11/06/26",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 81",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "11/11/26",
+   "failingGrade": false,
+   "grade": "70"
+  },
+  {
+   "assignment": "Assignment 82",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "11/12/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 83",
+   "assignmentNote": "note",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "11/20/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 76",
+   "assignmentNote": "note",
+   "category": "Test (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "12/17/26",
+   "failingGrade": false,
+   "grade": "73"
+  },
+  {
+   "assignment": "Assignment 84",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "11/19/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 85",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "12/01/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 86",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "12/04/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 87",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course C",
+   "dueDate": "12/09/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 88",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "08/28/26",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 89",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/02/26",
+   "failingGrade": false,
+   "grade": "68"
+  },
+  {
+   "assignment": "Assignment 90",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/04/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 91",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/04/26",
+   "failingGrade": false,
+   "grade": "65"
+  },
+  {
+   "assignment": "Assignment 92",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/09/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 93",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/11/26",
+   "failingGrade": false,
+   "grade": "5.0/0"
+  },
+  {
+   "assignment": "Assignment 94",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/11/26",
+   "failingGrade": false,
+   "grade": "82"
+  },
+  {
+   "assignment": "Assignment 95",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/18/26",
+   "failingGrade": false,
+   "grade": "65"
+  },
+  {
+   "assignment": "Assignment 96",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/18/26",
+   "failingGrade": false,
+   "grade": "75"
+  },
+  {
+   "assignment": "Assignment 97",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/24/26",
+   "failingGrade": false,
+   "grade": "73"
+  },
+  {
+   "assignment": "Assignment 98",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/24/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 99",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/29/26",
+   "failingGrade": false,
+   "grade": "1.0/0"
+  },
+  {
+   "assignment": "Assignment 100",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "09/29/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 101",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "10/02/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 102",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "10/08/26",
+   "failingGrade": false,
+   "grade": "5.0/0"
+  },
+  {
+   "assignment": "Assignment 103",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "10/16/26",
+   "failingGrade": false,
+   "grade": "61"
+  },
+  {
+   "assignment": "Assignment 104",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "10/23/26",
+   "failingGrade": false,
+   "grade": "75"
+  },
+  {
+   "assignment": "Assignment 105",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "10/23/26",
+   "failingGrade": false,
+   "grade": "60"
+  },
+  {
+   "assignment": "Assignment 106",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "11/02/26",
+   "failingGrade": false,
+   "grade": "4.0/0"
+  },
+  {
+   "assignment": "Assignment 107",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "11/02/26",
+   "failingGrade": false,
+   "grade": "78"
+  },
+  {
+   "assignment": "Assignment 108",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "11/06/26",
+   "failingGrade": false,
+   "grade": "94"
+  },
+  {
+   "assignment": "Assignment 109",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "11/12/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 110",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "11/19/26",
+   "failingGrade": false,
+   "grade": "4.0/0"
+  },
+  {
+   "assignment": "Assignment 111",
+   "assignmentNote": "",
+   "category": "Test (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "11/20/26",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 112",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "12/04/26",
+   "failingGrade": false,
+   "grade": "69"
+  },
+  {
+   "assignment": "Assignment 1",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "12/07/26",
+   "failingGrade": false,
+   "grade": "61"
+  },
+  {
+   "assignment": "Assignment 113",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "12/08/26",
+   "failingGrade": false,
+   "grade": "100"
+  },
+  {
+   "assignment": "Assignment 2",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course B",
+   "dueDate": "12/10/26",
+   "failingGrade": false,
+   "grade": "64"
+  }
+ ]
+}

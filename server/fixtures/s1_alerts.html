@@ -1,0 +1,963 @@
+<!DOCTYPE html><html lang="en"><head>
+    <title data-localize="headTitle.alerts">Alerts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/ParentPortal/css/plugins/responsive.dataTables.min.css">
+    
+<meta name="_csrf" content="csrf-fixture-token">
+<meta name="_csrf_header" content="X-CSRF-TOKEN">
+<!-- ALC-17 import the tab icon from commonwebportals -->
+<link rel="shortcut icon" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="Bookmark" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="stylesheet" href="/ParentPortal/css/bootstrap.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.dataTables.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/fullcalendar.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.realperson.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/roll.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-toggle.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-datepicker3.css">
+
+<link rel="stylesheet" href="/ParentPortal/css/plugins/material.css">
+
+
+
+
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/font-awesome.min.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/animate.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/foundation-datepicker.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/common.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/gap.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/button.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/bar.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/content.css">
+</head><body class="hold-transition sidebar-mini sidebar-open"><input type="hidden" id="urlMainId" value="/ParentPortal">
+<!-- // ALC-34/39 -->
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/license.css">
+
+<!-- 
+<link rel="stylesheet" href="/ParentPortal/css/less/defaulttheme.css">
+ -->
+
+
+
+
+<!-- foundation datepicker control language package  end -->
+
+
+<!-- Plugins-->
+
+
+
+
+
+
+
+
+<!-- -->
+
+
+
+
+<!-- foundation-datepicker -->
+
+
+
+<!-- datepicker language package -->
+
+
+
+<!-- color picker start -->
+
+
+
+
+
+<!-- color picker end-->
+
+
+
+
+
+
+
+<!-- LESS -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/ParentPortal/css/less/defaulttheme.css">
+
+
+
+<!--  
+
+
+-->
+<!-- AUS-643 Improved function of left bar-->
+
+
+
+
+
+
+    <div class="wrapper">
+        <button id="skipNav" data-localize="label.skipNav"></button>
+<!--Loading style-->
+
+<!-- <div class="text-center">
+    <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+    &nbsp;<span data-localize="label.loading"></span>
+</div> -->
+
+<!--end Loading style-->
+
+<!-- Navbar -->
+            <nav class="main-header navbar navbar-expand navbar-light clearfix">
+                <!-- Left navbar links -->
+                <ul class="navbar-nav menuIconList">
+                    <li class="nav-item">
+                        <button class="nav-link menuList tab-click" data-widget="pushmenu" aria-label="" data-localize="label.collapseOrExpand" data-localize-nottext="true"><i class="fa fa-bars"></i></button>
+                    </li>
+                </ul>
+
+
+
+                <!-- Right navbar links -->
+                <ul class="navbar-nav nav-right">
+                    <!-- Notifications Dropdown Menu -->
+                    
+                    <li class="nav-item dropdown messageDropdown">
+                        <button class="nav-link tab-click" data-toggle="dropdown" aria-label="" data-localize="label.notification" data-localize-nottext="true" aria-owns="studentList">
+                            <i class="fa fa-bell-o" aria-hidden="true"></i>
+                            <span class="navbar-badge" id="selected-student-unread-alerts">0</span>
+                        </button>
+                        <ul class="dropdown-menu msg-list list-unstyled dropdown-menu-right" id="studentList" role="listbox">
+                            <li>
+                                <a href="/ParentPortal/alerts" class="text-center" role="option">
+                                    <strong data-localize="label.seeAllAlerts"></strong>&nbsp;
+                                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link help-link tab-click" onclick="clickHelp('false' == ''?'':false)" href="javascript:void(0)" role="link" aria-label="" data-localize="label.goToHelpPage" data-localize-nottext="true">
+                            <i class="fa fa-question-circle"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="nav-link dropdown">
+                            <button class="btn btn-default dropdown-toggle tab-click" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" role="button" aria-label="" data-localize="label.usersDropdown" data-localize-nottext="true">
+                                <i class="fa fa-user-circle"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu1">
+                                
+                                <li><a href="/ParentPortal/myaccount"><i class="fa fa-user pull-right" aria-hidden="true"></i><span data-localize="summary.myaccount"></span></a></li>
+                                
+                                <li>
+                               
+                               		<a href="javascript:document.getElementById('logoutForm').submit()">
+                               			<i class="fa fa-sign-out pull-right" aria-hidden="true"></i>
+                               			<span data-localize="summary.logout"></span>
+                               		</a>
+	        						<form action="/ParentPortal/logoutPP" method="post" id="logoutForm">
+                                		<input type="hidden" name="_csrf" value="csrf-fixture-token">
+                                		 <input type="submit" style="display:none" value="submit">
+                                	</form>
+                                
+                                
+                                </li>
+                            </ul>
+                        </div>
+
+                    </li>
+                    
+                </ul>
+            </nav>
+            <!-- /.navbar -->
+        <!-- Main Sidebar Container -->
+
+<input type="hidden" id="maxTimeoutTime" value="5400">
+<aside class="main-sidebar sidebar-dark-primary">
+    <div class="scroll_wrap">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- My Account Hide -->
+            <!-- Logo -->
+            <div class="navbar nav_title">
+                <a href="/ParentPortal/home" class="site-title">
+                    <img src="/ParentPortal/images/ascender_logo.png" alt="" class="mCS_img_loaded" data-localize="label.logoAlt">
+                </a>
+                <ul class="navbar-nav menuIconList">
+                    <li class="nav-item">
+                        <button class="nav-link menuList" data-widget="pushmenu" aria-label="" data-localize="label.collapseOrExpand" data-localize-nottext="true"><i class="fa fa-bars"></i></button>
+                    </li>
+                </ul>
+            </div>
+
+            <p id="dropDownTips" class="forAria" data-localize="label.dropDownTips" aria-hidden="true"></p>
+            
+                <!-- Sidebar user panel -->
+                <div class="user-panel pb-3 d-flex">
+                    
+                        <!-- <div id="selected-student-picture" class="image"
+                             style="background-image:url(/PicturesDirectory/default.jpg)">
+                        </div>-->
+                        <div id="selected-student-picture" class="image" style="background-image:url('/ParentPortal/getStudentPicture/900002')"></div>
+                        <div class="info">
+                            <span data-localize="summary.selectstudent"></span>
+                            
+                                <h2 id="selectedstudentname">Blake Example</h2>
+                            
+                        </div>
+                    
+                </div>
+
+
+                <div class="menu-section">
+                    
+                        <h3><span data-localize="summary.district"></span>:</h3>
+                        <ul class="nav side-menu campusList partialResults" data-url="">
+                            <li class="nonSelectable">
+                            <span>
+                                <i class="fa fa-building" aria-hidden="true"></i> &nbsp;
+                                <span class="inline-block"></span>
+                            </span>
+                            </li>
+                        </ul>
+                        <h3><span data-localize="summary.campus"></span>:</h3>
+                        <ul class="nav side-menu campusList partialResults" data-url="">
+                            <li class="nonSelectable">
+                        <span>
+                            <i class="fa fa-building" aria-hidden="true"></i>
+                            
+                                &nbsp;
+                                
+                                <span class="inline-block" id="selected-campus-name">Example Elementary</span>
+                            
+                        </span>
+                            </li>
+                        </ul>
+                    
+                    <h3 class="menu-title">
+                        <span data-localize="summary.student"></span>:
+                        <button data-target="#addStudentModal" id="addStudentNavLink" data-toggle="modal" class="btn
+                        btn-theme-outline btn-xs pull-right" data-localize="summary.addstudent">
+                        </button>
+                        <span class="clearfix"></span>
+                        <!-- INNER PANEL BREAK -->
+                    </h3>
+                    
+                        <nav>
+                            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" data-accordion="false">
+                                <li class="nav-item has-treeview m-b-35">
+                                    <button class="nav-link" aria-haspopup="true" aria-describedby="dropDownTips">
+                                        <i class="nav-icon fa fa-users" aria-hidden="true"></i>
+                                        <span class="nav-right-part">
+                                            <i class="i-word" data-localize="summary.mystudent"></i>
+                                            <i class="right fa fa-angle-down"></i>
+                                        </span>
+                                    </button>
+                                    <ul class="nav nav-treeview">
+                                        
+                                            <li class="nav-item student-list-panel ">
+                                                <button class="nav-link selectstudentbyid" data-id="900001">
+                                                    <b class="fontNormal">Alex Example</b>
+                                                </button>
+                                            </li>
+                                        
+                                            <li class="nav-item student-list-panel  activeStu">
+                                                <button class="nav-link selectstudentbyid" data-id="900002">
+                                                    <b class="fontNormal">Blake Example</b>
+                                                </button>
+                                            </li>
+                                        
+
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                    
+                </div>
+            
+            <!-- / My Account Hide-->
+
+            <!--My Account Show-->
+            <!-- Sidebar Menu -->
+            <nav class="mt-2 ">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" data-accordion="false">
+                    <!-- menu-open -->
+
+                    <li class="menu-section">
+                        <h3><span data-localize="summary.navigation"></span>:</h3>
+
+                    </li>
+
+
+                    <!--start Admin sidebar -->
+                    
+                    <!--end Admin sidebar -->
+                    <li><input type="hidden" id="activeMenu" value="alerts"></li>
+                    
+                        
+                            <li class="nav-item " id="summaryMenu">
+                                <a href="/ParentPortal/home" class="nav-link" data-id="summaryNav">
+                                    <i class="nav-icon fa fa-home" aria-hidden="true"></i>
+                                    <p data-localize="summary.title"></p>
+                                </a>
+                            </li>
+                            <li class="nav-item " id="attendanceMenu">
+                                <a href="/ParentPortal/attendance" class="nav-link" data-id="attendanceNav">
+                                    <i class="nav-icon fa fa-calendar" aria-hidden="true"></i>
+                                    <p data-localize="attendance.title"></p>
+                                </a>
+                            </li>
+                            
+                            <li class="nav-item has-treeview">
+                                <button class="nav-link" aria-haspopup="true" aria-describedby="dropDownTips">
+                                    <i class="nav-icon fa fa-graduation-cap" aria-hidden="true"></i>
+                                    <span class="nav-right-part">
+                                        <i class="i-word" data-localize="summary.grades"></i>
+                                        <i class="right fa fa-angle-down"></i>
+                                    </span>
+                                </button>
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item " id="gradesMenu">
+                                        <a href="/ParentPortal/grades" class="nav-link" data-id="gradesNav">
+                                            <p data-localize="grades.title"></p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item " id="assignmentsMenu">
+                                        <a href="/ParentPortal/assignments" class="nav-link" data-id="assignmentsNav">
+                                            <p data-localize="assignments.title"></p>
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            
+							
+                            
+                                <li class="nav-item " id="immunizationsMenu">
+                                    <a href="/ParentPortal/immunizations" class="nav-link" data-id="immunizationsNav">
+                                        <i class="nav-icon fa fa-user-md" aria-hidden="true"></i>
+                                        <p data-localize="immunizations.title"></p>
+                                    </a>
+                                </li>
+                            
+                            <li class="nav-item current-page" id="alertsMenu">
+                                <a href="/ParentPortal/alerts" class="nav-link" data-id="alertsNav">
+                                    <i class="nav-icon fa fa-bell" aria-hidden="true"></i>
+                                    <p data-localize="alerts.title"></p>
+                                </a>
+                            </li>
+                        
+                        <li class="nav-item" id="linksMenu">
+                            <a href="/ParentPortal/links" class="nav-link" data-id="linksNav">
+                                <i class="nav-icon fa fa-anchor" aria-hidden="true"></i>
+                                <p data-localize="links.title"></p>
+                            </a>
+                        </li>
+                    
+
+                </ul>
+            </nav>
+            <!-- /.sidebar-menu -->
+            <!-- ALC-17 version should be in the bottom of the navigation menu -->
+            <!-- ALC-17 version should be in the bottom of the navigation menu -->
+
+
+<div class="version-Info">
+  <span data-localize="login.versionLabel"></span><span data-localize="login.version"></span><span class="hide" id="lastNumberSpan" data-localize="login.versionLastNumber"></span><span class="hide" id="timeStampSpan"></span>
+</div>
+
+        </div>
+        <div class="scroll_bar">
+            <div class="scroll_slider"></div>
+        </div>
+    </div>
+    <!-- /.sidebar -->
+    <ul class="sidebar-btm">
+        
+            <li>
+                <a class="myAccountToolTip" href="/ParentPortal/myaccount" role="link" aria-label="" data-localize="label.myAccount" data-localize-location="title" data-localize-nottext="true" data-toggle="tooltip" data-placement="top" title="label.myAccount"><i class="fa fa-user"></i></a>
+            </li>
+        
+        <li>
+            
+                <form class="userLogoutForm" action="/ParentPortal/logoutPP" method="post" id="userLogoutForm">
+                    <button class="logoutBtn" type="submit" role="button" aria-label="" data-localize="label.logout" data-localize-nottext="true" data-toggle="tooltip" data-placement="top" data-localize-location="title" title="label.logout">
+                        <i class="fa fa-sign-out"></i>
+                    </button>
+                    <input type="hidden" name="_csrf" value="csrf-fixture-token">
+                </form>
+            
+            
+            <!-- <a href="/ParentPortal/logout" role="logout" aria-label="" data-localize="label.logout" data-localize-notText="true"><i class="fa fa-sign-out"></i></a> -->
+        </li>
+    </ul>
+</aside>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                <h4 class="modal-title">
+                    <span class="modal-title h5"><i class="text-primary fa fa-users"></i>
+                        &nbsp;<span data-localize="myaccount.addstu"></span></span>
+                </h4>
+            </div>
+            <form method="post" class="form-horizontal form-signin form-modal" id="addStudentForm" role="form">
+	            <div class="modal-body">
+	                <div class="well well-lg font-15" data-localize="myaccount.enterinfo">
+	                </div>
+                
+                    <div class="form-group">
+                        <label class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.stuportalid"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="studentPortalID" aria-label="" class="form-control" placeholder="" name="portalid" data-localize="myaccount.stuportalid">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label-title col-md-3 text-right">
+                            <span data-localize="myaccount.birthdate"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="birthDayDate" aria-label="" class="form-control" placeholder="" data-localize="myaccount.birthdate" name="birthday" maxlength="10" datatype="DATE" onfocus="jsMasking('birthDayDate');" data-type="DATE">
+                        </div>
+                        <div class="col-md-4">
+                            <ul class="validate-list">
+                                <li data-localize="myaccount.format"></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                            <div class="col-md-12" style="display: none" id="idNotExitedErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.idNotExited">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="idBirthNotMatchErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.idBirthNotMatch">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="hasAddedStuErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.hasAddedStu">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="addStudentErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.processingRequest">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="invalidStudentErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.invalidRequest">
+                                </div>
+                            </div>
+                    </div>
+                    <hr>
+                    <div class="form-group text-right m-lr-none">
+                    	<button type="button" class="btn btn-default" data-dismiss="modal" data-localize="myaccount.closebtn"></button>
+                        <button type="button" class="btn btn-primary" id="addStudentBtn" data-localize="myaccount.addstubtn"></button>
+                    </div>
+	            </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end Add Student Modal -->
+
+
+
+
+
+
+        <main class="content-wrapper" tabindex="-1">
+            <section class="content admin-content">
+                <h3 class="clearfix no-print section-title" data-localize="alerts.title"></h3>
+                <div class="content-bg EMP-detail">
+                    <div class="">
+                        <div class="x-content atten-content">
+                            <div class="row content-white m-lr-none">
+                                <div class="col-md-3 col-sm-12 col-xs-12">
+                                    <div class="attendance-bar">
+                                        <!-- Tab -->
+                                        <ul class="nav nav-tab vertical-tab" role="tablist" id="vtab">
+                                            <li id="viewAlertTab">
+                                                <a href="#viewalerts" class="active activeViewAlerts" data-toggle="tab" aria-selected="true" role="tab">
+                                                    <i class="fa fa-bell" aria-hidden="true"></i>&nbsp;<span data-localize="alerts.viewalerts"></span>&nbsp;<span class="badge badge-danger" id="unreadAlertCount">
+                                                        0
+                                                    </span></a>
+                                            </li>
+                                            <li id="alertSetTab">
+                                                <a href="#alertsettings" class="activeAlertSettings" data-toggle="tab" aria-selected="false" role="tab"><i class="fa fa-cog" aria-hidden="true"></i>&nbsp;<span data-localize="alerts.alertsettings"></span></a>
+                                            </li>
+                                        </ul>
+                                        <!-- / Tab -->
+
+                                    </div>
+                                </div>
+                                <div class="col-md-9  col-sm-12 col-xs-12">
+                                    <div class="tab-content vertical-tab-content">
+                                        <div class="alert-panel" id="viewalerts" role="tabpanel" aria-labelledby="viewAlertTab">
+
+                                            <div class="x-title">
+                                                <h4>
+                                                    <i class="fa fa-bell-o" aria-hidden="true"></i>
+                                                    &nbsp;
+                                                    <span data-localize="alerts.viewalerts"></span>
+                                                </h4>
+                                            </div>
+                                            <!--View Alerts-->
+                                            <div class="x-panel panel-default-outline m-t-sm m-b-md">
+                                                <div>
+                                                    <div class="x-panel panel-default-outline m-b-md">
+                                                        <div class="x-content">
+                                                            <div class="row">
+                                                                <div class="col-md-6 col-sm-6">
+                                                                    <div id="viewReadAlertsLabel" class="control-label">
+                                                                        <!-- loading -->
+                                                                        
+                                                                        <!-- loading -->
+                                                                        <label id="viewreadLabel" data-localize="alerts.viewread"></label>
+                                                                         <input id="viewReadAlerts" class="toggle-trigger" data-toggle="toggle" data-on="label.yes" data-off="label.no" aria-describedby="viewreadLabelDesc" type="checkbox" aria-labelledby="viewreadLabel">
+                                                                         <div class="forAria" id="viewreadLabelDesc">
+                                                                                <span class="toggle-desc-on" data-localize="label.yes"></span>
+                                                                                <span class="toggle-desc-off" data-localize="label.no"></span>
+                                                                            </div>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                    
+                                                                        
+                                                                        
+                                                                    
+                                                                
+                                                                <div class="col-md-6 col-sm-6">
+                                                                    <span class="alert alert-success pull-left p-tb-8 collapse" id="markAllReadSuccessMsg" role="alert" data-localize="alerts.savesuccess"></span>
+                                                                    <span class="alert alert-danger pull-left p-tb-8 collapse" id="markAllReadFailMsg" role="alert" data-localize="alerts.savefail"></span>
+                                                                    <span class="alert alert-danger pull-left p-tb-8 collapse" id="noUnreadNotificationsMsg" role="alert" data-localize="alerts.noUnreadNotifications"></span>
+                                                                    <button id="markAllAlertRead" title="Mark All Read" tabindex="0" class="btn btn-success pull-right markAllAlertRead" data-localize="alerts.markall"></button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="x-panel panel-default-outline min-padding">
+                                                        <div class="partialResults">
+                                                            <div>
+                                                                <div class="dataTables_wrapper form-inline">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-12">
+                                                                            <table class="table table-striped dataTable-init dataTable responsive-table w-100" data-res-target="tr" data-table-sortable="false" id="DataTables_Table_0" role="grid">
+                                                                                <thead class="sortHead">
+                                                                                    <tr role="row">
+                                                                                        <th class="text-left" id="alertDate"><span data-localize="alerts.date"></span>
+                                                                                        </th>
+                                                                                        <th class="text-left" id="alertDesc"><span data-localize="alerts.description"></span>
+                                                                                        </th>
+                                                                                        <th class="text-center" id="alertStatus"><span data-localize="alerts.read"></span>
+                                                                                        </th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody id="viewAlerts_id">
+                                                                                
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--end View Alerts-->
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="alert-panel" id="alertsettings" role="tabpanel" aria-labelledby="alertSetTab">
+                                            <div class="x-title">
+                                                <h4>
+                                                    <i class="fa fa-bell-o" aria-hidden="true"></i>
+                                                    &nbsp;
+                                                    <span data-localize="alerts.alertsettings"></span>
+                                                </h4>
+                                            </div>
+                                            <!--Alerts Settings-->
+                                            <div class="x-panel panel-default-outline m-b-md">
+                                                <div class="x-content">
+                                                    <div id="alertStatusPanel" class="x-panel panel-info-outline m-b-md">
+                                                        <div class="x-title" role="heading">
+                                                            <h4 data-localize="alerts.alertnotification"></h4>
+                                                        </div>
+                                                        <div class="x-content">
+                                                                <div class="well" data-localize="alerts.alerttype"></div>
+                                                                <div class="form-group">
+                                                                    <label id="alertStatusLabel" class="control-label col-lg-7 col-md-6 col-sm-6" data-localize="alerts.wouldalerts">
+                                                                    </label>
+                                                                    <div class="col-lg-5 col-md-6 col-sm-6">
+                                                                        <div class="dropdown">
+                                                                            <button class="btn-default form-control text-left" aria-owns="availableStateList" type="button" id="availableAlertStates" data-toggle="dropdown" aria-haspopup="true">
+                                                                                <span class="button-label" data-localize="alerts.wouldalerts"></span>
+                                                                                
+                                                                                <span data-localize="alerts.emailmessage" class="btnText"></span>
+
+
+                                                                                <span class="caret"></span>
+                                                                                <!-- loading -->
+                                                                                <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                                <!-- loading -->
+                                                                            </button>
+                                                                            <ul class="dropdown-menu" role="listbox" id="availableStateList">
+                                                                                <li> <button class="option-tab-click" role="option" id="emailAlert0" value="0" onclick="showText('alerts.sendanything', $(this).attr('value'), 'emailAlert', 'emailAlertDivId')"><span data-localize="alerts.sendanything"></span></button></li>
+                                                                               	
+                                                                                <li> <button class="option-tab-click" role="option" id="emailAlert1" value="1" onclick="showText('alerts.emailmessage', $(this).attr('value'), 'emailAlert', 'emailAlertDivId')"><span data-localize="alerts.emailmessage"></span></button></li>
+                                                                                
+
+
+
+
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 text-right collapse" id="emailAlertDivId">
+                                                                    <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                                </div>
+
+                                                            <div class="clearfix"></div>
+                                                            <!-- PANEL BREAK -->
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="clearfix"></div>
+                                                    <!-- PANEL BREAK -->
+                                                    <div id="attendanceAlertPanel" class="x-panel panel-info-outline m-b-md alertSettings">
+                                                        <div class="x-title" role="heading">
+                                                            <h4 data-localize="alerts.attendalerts"></h4>
+                                                        </div>
+                                                        <div class="x-content">
+                                                            <div class="well" data-localize="alerts.changesmes"></div>
+
+                                                                <div class="form-group col-lg-12 col-md-12 col-sm-12">
+                                                                    <label id="unexcusedLabel" class="control-label col-lg-4 col-md-5 col-sm-5">
+                                                                        <span data-localize="alerts.unabsences"></span>:
+                                                                    </label>
+                                                                    <div class="col-lg-8 col-md-7 col-sm-7">
+                                                                        <div class="dropdown">
+                                                                            <button class="btn-default form-control text-left" aria-owns="unabsencesStateList" id="unexcusedOptions" data-toggle="dropdown" aria-haspopup="true">
+                                                                                <span class="button-label" data-localize="alerts.unabsences"></span>
+                                                                                
+                                                                                
+                                                                                <span data-localize="alerts.sendmeevery" class="btnText"></span>
+                                                                                <span class="caret"></span>
+                                                                                <!-- loading -->
+                                                                                <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                                <!-- loading -->
+                                                                            </button>
+                                                                            <ul class="dropdown-menu" id="unabsencesStateList" role="listbox">
+                                                                                <li><button class="option-tab-click" role="option" id="unexcAlert0" value="0" onclick="showText('alerts.dontsend', $(this).attr('value'), 'unexcAlert', 'unexcAlertDivId')"><span data-localize="alerts.dontsend"></span></button></li>
+                                                                                <li><button class="option-tab-click" role="option" id="unexcAlert1" value="1" onclick="showText('alerts.sendmefirst', $(this).attr('value'), 'unexcAlert', 'unexcAlertDivId')"><span data-localize="alerts.sendmefirst"></span></button></li>
+                                                                                <li><button class="option-tab-click" role="option" id="unexcAlert2" value="2" onclick="showText('alerts.sendmeevery', $(this).attr('value'), 'unexcAlert', 'unexcAlertDivId')"><span data-localize="alerts.sendmeevery"></span></button></li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row m-t-sm m-b-sm collapse" id="unexcAlertDivId">
+                                                                    <div class="col-md-12 text-right">
+                                                                        <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div class="clearfix"></div>
+                                                                <!-- PANEL BREAK -->
+                                                                <div class="form-group col-lg-12 col-md-12 col-sm-12">
+                                                                    <label id="excusedLabel" for="excusedOptions" class="control-label col-lg-4 col-md-5 col-sm-5">
+                                                                        <span data-localize="alerts.exabsences"></span>:
+                                                                    </label>
+                                                                    <div class="col-lg-8 col-md-7 col-sm-7">
+                                                                        <div class="dropdown">
+                                                                            <button class="btn-default form-control text-left" type="button" aria-owns="exabsencesStateList" id="excusedOptions" data-toggle="dropdown" aria-haspopup="true">
+                                                                            <span class="button-label" data-localize="alerts.exabsences"></span>
+                                                                                
+                                                                                
+                                                                                <span data-localize="alerts.sendmeevery" class="btnText"></span>
+                                                                                <span class="caret"></span>
+                                                                                <!-- loading -->
+                                                                                <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                                <!-- loading -->
+                                                                            </button>
+                                                                            <ul class="dropdown-menu" role="listbox" id="exabsencesStateList">
+                                                                                <li><button class="option-tab-click" role="option" id="excAlert0" value="0" onclick="showText('alerts.dontsend', $(this).attr('value'), 'excAlert', 'excAlertDivId')"><span data-localize="alerts.dontsend"></span></button></li>
+                                                                                <li><button class="option-tab-click" role="option" id="excAlert1" value="1" onclick="showText('alerts.sendmefirst', $(this).attr('value'), 'excAlert', 'excAlertDivId')"><span data-localize="alerts.sendmefirst"></span></button></li>
+                                                                                <li><button class="option-tab-click" role="option" id="excAlert2" value="2" onclick="showText('alerts.sendmeevery', $(this).attr('value'), 'excAlert', 'excAlertDivId')"><span data-localize="alerts.sendmeevery"></span></button></li>
+
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row m-t-sm m-b-sm collapse" id="excAlertDivId">
+                                                                    <div class="col-md-12 text-right">
+                                                                        <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <!-- PANEL BREAK -->
+                                                                <div class="form-group col-lg-12 col-md-12 col-sm-12">
+                                                                    <label id="tardyLabel" for="tardyOptions" class="control-label col-lg-4 col-md-5 col-sm-5">
+                                                                        <span data-localize="alerts.tardies"></span>:
+                                                                    </label>
+                                                                    <div class="col-lg-8 col-md-7 col-sm-7">
+                                                                        <div class="dropdown">
+                                                                            <button class="btn-default form-control text-left" type="button" aria-owns="tardiesStateList" id="tardyOptions" data-toggle="dropdown" aria-haspopup="true">
+                                                                            <span class="button-label" data-localize="alerts.tardies"></span>
+                                                                                
+                                                                                
+                                                                                <span data-localize="alerts.sendmeevery" class="btnText"></span>
+                                                                                <span class="caret"></span>
+                                                                                <!-- loading -->
+                                                                                <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                                <!-- loading -->
+                                                                            </button>
+                                                                            <ul class="dropdown-menu" role="listbox" id="tardiesStateList">
+                                                                                <li><button class="option-tab-click" role="option" id="tdyAlert0" value="0" onclick="showText('alerts.dontsend', $(this).attr('value'), 'tdyAlert', 'tdyAlertDivId')"><span data-localize="alerts.dontsend"></span></button></li>
+                                                                                <li><button class="option-tab-click" role="option" id="tdyAlert1" value="1" onclick="showText('alerts.sendmefirst', $(this).attr('value'), 'tdyAlert', 'tdyAlertDivId')"><span data-localize="alerts.sendmefirst"></span></button></li>
+                                                                                <li><button class="option-tab-click" role="option" id="tdyAlert2" value="2" onclick="showText('alerts.sendmeevery', $(this).attr('value'), 'tdyAlert', 'tdyAlertDivId')"><span data-localize="alerts.sendmeevery"></span></button></li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row m-t-sm m-b-sm collapse" id="tdyAlertDivId">
+                                                                    <div class="col-md-12 text-right">
+                                                                        <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                                    </div>
+                                                                </div>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <!-- PANEL BREAK -->
+                                                    </div>
+
+                                                    <div class="clearfix"></div>
+                                                    <!-- PANEL BREAK -->
+                                                    <input id="isImpersonatedUserId" style="display: none" aria-label="impersonateduser">
+                                                    <div id="averageAlertPanel" class="x-panel panel-info-outline m-b-md alertSettings
+                                                                                            ">
+                                                        <div class="x-title" role="heading">
+                                                            <h4 data-localize="alerts.averalerts"></h4>
+                                                        </div>
+                                                        <div class="x-content">
+                                                            <div class="well" data-localize="alerts.sendcont"></div>
+                                                            <div class="clearfix"></div>
+
+
+                                                            <div class="col-md-12">
+                                                                <div style="display:inline-block;" class="pull-right">
+                                                                    <span>
+                                                                        <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                    </span>
+                                                                     <label id="customAverageThresholdToggleLabel" for="avgAlertCust" class="control-label" style="line-height:3;padding-right:2px;">
+                                                                      	<span id="setthreshold" data-localize="alerts.setthreshold"></span>
+                                                                     </label>
+	                                                                <div style="display:inline" onclick="savePrefsValue('avgAlertCust', 'avgAlertCust', 'avgAlertCustDivId')">
+	                                                                    <input class="toggle-trigger" data-toggle="toggle" id="avgAlertCust" aria-labelledby="setthreshold" type="checkbox" checked="">
+	                                                                </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12 text-right m-b-sm collapse" id="avgAlertCustDivId">
+                                                                <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <!-- Off show/On hide -->
+                                                            <div id="currentAverageAlert" class="row m-lr-none" style="display: none;">
+                                                                <div role="alert" class=" alert alert-warning-outline-fill p-15">
+                                                                    <span data-localize="alerts.currentselection"></span><strong data-localize="alerts.failing"></strong>
+                                                                </div>
+                                                            </div>
+                                                            <!-- end -->
+                                                            <!-- On show/Off hide -->
+                                                            <!--AMP-4255-->
+                                                            <div class="row m-lr-none" id="editCustomAverage">
+                                                                <form id="customAverage" class="custionaverform editGradePanelForm" method="get" style="display: block">
+                                                                    <div id="customAvgThresholdInputDiv" class="form-group average row">
+                                                                        <label for="customAverageGrade" class="col-sm-8 control-label text-right" style="position: relative !important;>
+                                                                            <!-- loading -->
+                                                                            <span class=" loading"=""><i class="fa fa-check" aria-hidden="true" style="display: none;"></i>
+                                                                            <!-- loading -->
+                                                                            <span data-localize="alerts.cuaverage"></span>:
+                                                                            
+                                                                        </label>
+                                                                        <div class="col-sm-4">
+                                                                            <div class="input-group">
+																		      <input class="form-control" id="customAverageGrade" name="customAverageGrade" type="text" value="90">
+																		      <span class="input-group-btn">
+																		      <button type="button" name="saveCustomAverageGrd" class="btn btn-primary" data-localize="alerts.savebtn" onclick="saveAlertGrade($('#customAverageGrade').val(), 'avgAlertGrd', 'avgAlertGrdDivId')"></button>
+																		      </span>
+																		    </div><!-- /input-group -->
+                                                                            
+                                                                        </div>
+                                                                    </div>
+                                                                 
+                                                                    <input type="hidden" name="_csrf" value="csrf-fixture-token">
+                                                                </form>
+                                                                <div class="col-md-12 text-right m-t-sm collapse" id="avgAlertGrdDivId">
+                                                                    <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                                </div>
+                                                            </div>
+                                                            <!-- end -->
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="clearfix"></div>
+
+                                                    <div id="assigmentAlertPanel" class="x-panel panel-info-outline m-b-md alertSettings">
+                                                        <div class="x-title" role="heading">
+                                                            <h4 data-localize="alerts.assignalerts"></h4>
+                                                        </div>
+                                                        <div class="x-content">
+                                                            <div class="well" data-localize="alerts.sendassign"></div>
+                                                            <div class="clearfix"></div>
+
+                                                            <div class="col-md-12">
+                                                                <div style="display:inline-block" class="pull-right">
+                                                                    <span>
+                                                                        <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                    </span>
+                                                                    <label id="customAssignmentThresholdToggleLabel" for="assgnAlertCust" class="control-label" style="line-height:3;padding-right:2px;">
+                                                                      <span id="setassth" data-localize="alerts.setassth"></span>
+                                                                    </label>
+	                                                                <div style="display:inline" onclick="savePrefsValue('assgnAlertCust', 'assgnAlertCust', 'assgnAlertCustDivId')">
+	                                                                    <input class="toggle-trigger" data-toggle="toggle" aria-labelledby="setassth" type="checkbox" id="assgnAlertCust" checked="">
+	                                                                </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12 text-right m-b-sm collapse" id="assgnAlertCustDivId">
+                                                                <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <!-- Off show/On hide -->
+                                                            <div id="currentAssignmentAlert" class="row m-lr-none" style="display: none;">
+                                                                <div role="alert" class="alert alert-warning-outline-fill p-15">
+                                                                    <span data-localize="alerts.currentselection"></span><strong data-localize="alerts.failing"></strong>
+                                                                </div>
+                                                            </div>
+                                                            <!-- end -->
+                                                            <!-- On show/Off hide -->
+                                                            <!-- AMP-4255 -->
+                                                            <div class="row m-lr-none" id="editCustomAssignment">
+                                                                <form id="customAssignment" class="custionaverform editGradePanelForm" method="get" style="display: block">
+                                                                    <div id="assignmentThresholdInputDiv" class="form-group assign row">
+                                                                        <label for="customAssignmentGrade" class="col-sm-8 control-label text-right" style="position: relative !important;">
+                                                                            <!-- loading -->
+                                                                            <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                            <!-- loading -->
+                                                                            <span data-localize="alerts.cuassignthreshold"></span>:
+                                                                            
+                                                                        </label>
+                                                                        <div class="col-sm-4">
+                                                                           <div class="input-group">
+                                                                              <input class="form-control" id="customAssignmentGrade" name="customAssignmentGrade" type="text" value="85">
+                                                                              <span class="input-group-btn">
+																		       <button type="button" name="saveCustomAssignmentGrd" class="btn btn-primary" data-localize="alerts.savebtn" onclick="saveAlertGrade($('#customAssignmentGrade').val(), 'assgnAlertGrd', 'assgnAlertGrdDivId')"></button>
+																		      </span>
+                                                                           </div>
+                                                                        </div>
+                                                                    </div>
+              
+                                                                    <input type="hidden" name="_csrf" value="csrf-fixture-token">
+                                                                </form>
+                                                                <div class="col-md-12 text-right m-t-sm collapse" id="assgnAlertGrdDivId">
+                                                                    <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                                </div>
+                                                            </div>
+                                                            <!-- end -->
+                                                            <div class="clearfix"></div>
+                                                            <hr>
+
+                                                            <div class="col-md-12">
+                                                                <div style="display:inline-block" class="control-label pull-right">
+                                                                    <!-- loading -->
+                                                                    <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                    <!-- loading -->
+                                                                    <label id="incompleteAssignmentsToggleLabel" for="incompltAlert" class="control-label" style="line-height:3;padding-right:2px;">
+                                                                      <span id="inassignLable" data-localize="alerts.inassign"></span>:
+                                                                    </label>
+	                                                                <div style="display:inline" onclick="savePrefsValue('incompltAlert', 'incompltAlert', 'incompltAlertDivId')">
+	                                                                    <input class="toggle-trigger" data-toggle="toggle" aria-labelledby="inassignLable" type="checkbox" id="incompltAlert" checked="">
+	                                                                </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12 text-right m-b-sm collapse" id="incompltAlertDivId">
+                                                                <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <!-- PANEL BREAK -->
+                                                            <div class="col-md-12">
+                                                                <div style="display:inline-block" class="pull-right">
+                                                                    <!-- loading -->
+                                                                    <span class="loading"><i class="fa fa-check" aria-hidden="true" style="display: none;"></i></span>
+                                                                    <!-- loading -->
+                                                                    <label id="missingAssignmentsToggleLabel" for="msngAlert" class="control-label" style="line-height:3;padding-right:2px;">
+                                                                     <span id="missassignLable" data-localize="alerts.missassign"></span>:
+                                                                    </label>
+                                                                    
+	                                                                <div style="display:inline" onclick="savePrefsValue('msngAlert', 'msngAlert', 'msngAlertDivId')">
+	                                                                    <input class="toggle-trigger" data-toggle="toggle" aria-labelledby="missassignLable" type="checkbox" id="msngAlert" checked="">
+	                                                                </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12 text-right m-b-sm collapse" id="msngAlertDivId">
+                                                                <span class="alert alert-danger alert-error" role="alert" data-localize="validation.processingRequest"></span>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <!-- PANEL BREAK -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--end Alerts Settings-->
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+     <footer class="main-footer">
+   <strong>Copyright © 2020 by the Texas Computer Cooperative.&nbsp;</strong> All
+    rights reserved.&nbsp;
+    <strong>Host: 10.0.0.1</strong>
+</footer>
+<div class="loadingOn" style="display:none;" id="loadingOn">
+  <div class="loadEffect">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+  </div>
+</div>
+<!-- ALC-39 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

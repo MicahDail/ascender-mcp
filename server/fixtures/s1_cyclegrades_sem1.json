@@ -1,0 +1,245 @@
+{
+ "previousCycleHeaderSpan": 1,
+ "previousCycleHeaderVisibe": true,
+ "currentCycleHeaderVisibe": true,
+ "cycleRepeat": [
+  1,
+  2
+ ],
+ "code": 1,
+ "message": "Success",
+ "data": [
+  {
+   "assessmentType": 0,
+   "courseId": "9000000001",
+   "courseName": "Course H",
+   "cycleGrades": [
+    {
+     "score": "",
+     "cycle": 1,
+     "isCurrentCycle": false,
+     "isFailingGrade": false
+    },
+    {
+     "score": "",
+     "cycle": 2,
+     "isCurrentCycle": true,
+     "isFailingGrade": false
+    }
+   ],
+   "nonGradeColSpan": 0,
+   "nonGradeLabelVisibe": false,
+   "nonGradeVisibility": false,
+   "note": "",
+   "period": "1",
+   "secondaryMeetingTimeLabelVisibe": false,
+   "studentScheduleItemID": 1,
+   "teacher": "Teacher P",
+   "withdrawalDate": "",
+   "withdrawn": false
+  },
+  {
+   "assessmentType": 0,
+   "courseId": "9000000003",
+   "courseName": "Course I",
+   "cycleGrades": [
+    {
+     "score": "",
+     "cycle": 1,
+     "isCurrentCycle": false,
+     "isFailingGrade": false
+    },
+    {
+     "score": "",
+     "cycle": 2,
+     "isCurrentCycle": true,
+     "isFailingGrade": false
+    }
+   ],
+   "nonGradeColSpan": 0,
+   "nonGradeLabelVisibe": false,
+   "nonGradeVisibility": false,
+   "note": "",
+   "period": "2-3",
+   "secondaryMeetingTimeLabelVisibe": false,
+   "studentScheduleItemID": 2,
+   "teacher": "Teacher P",
+   "withdrawalDate": "",
+   "withdrawn": false
+  },
+  {
+   "assessmentType": 0,
+   "courseId": "9000000005",
+   "courseName": "Course J",
+   "cycleGrades": [
+    {
+     "score": "",
+     "cycle": 1,
+     "isCurrentCycle": false,
+     "isFailingGrade": false
+    },
+    {
+     "score": "",
+     "cycle": 2,
+     "isCurrentCycle": true,
+     "isFailingGrade": false
+    }
+   ],
+   "nonGradeColSpan": 0,
+   "nonGradeLabelVisibe": false,
+   "nonGradeVisibility": false,
+   "note": "",
+   "period": "4-5",
+   "secondaryMeetingTimeLabelVisibe": false,
+   "studentScheduleItemID": 3,
+   "teacher": "Teacher P",
+   "withdrawalDate": "",
+   "withdrawn": false
+  },
+  {
+   "assessmentType": 0,
+   "courseId": "9000000011",
+   "courseName": "Course K",
+   "cycleGrades": [
+    {
+     "score": "69",
+     "cycle": 1,
+     "isCurrentCycle": false,
+     "isFailingGrade": false
+    },
+    {
+     "score": "",
+     "cycle": 2,
+     "isCurrentCycle": true,
+     "isFailingGrade": false
+    }
+   ],
+   "nonGradeColSpan": 0,
+   "nonGradeLabelVisibe": false,
+   "nonGradeVisibility": false,
+   "note": "",
+   "period": "6",
+   "secondaryMeetingTimeLabelVisibe": false,
+   "studentScheduleItemID": 4,
+   "teacher": "Teacher M",
+   "withdrawalDate": "",
+   "withdrawn": false
+  },
+  {
+   "assessmentType": 0,
+   "courseId": "9000000013",
+   "courseName": "Course L",
+   "cycleGrades": [
+    {
+     "score": "69",
+     "cycle": 1,
+     "isCurrentCycle": false,
+     "isFailingGrade": false
+    },
+    {
+     "score": "",
+     "cycle": 2,
+     "isCurrentCycle": true,
+     "isFailingGrade": false
+    }
+   ],
+   "nonGradeColSpan": 0,
+   "nonGradeLabelVisibe": false,
+   "nonGradeVisibility": false,
+   "note": "",
+   "period": "6",
+   "secondaryMeetingTimeLabelVisibe": false,
+   "studentScheduleItemID": 5,
+   "teacher": "Teacher N",
+   "withdrawalDate": "",
+   "withdrawn": false
+  },
+  {
+   "assessmentType": 0,
+   "courseId": "9000000015",
+   "courseName": "Course M",
+   "cycleGrades": [
+    {
+     "score": "69",
+     "cycle": 1,
+     "isCurrentCycle": false,
+     "isFailingGrade": false
+    },
+    {
+     "score": "",
+     "cycle": 2,
+     "isCurrentCycle": true,
+     "isFailingGrade": false
+    }
+   ],
+   "nonGradeColSpan": 0,
+   "nonGradeLabelVisibe": false,
+   "nonGradeVisibility": false,
+   "note": "",
+   "period": "6",
+   "secondaryMeetingTimeLabelVisibe": false,
+   "studentScheduleItemID": 6,
+   "teacher": "Teacher O",
+   "withdrawalDate": "",
+   "withdrawn": false
+  },
+  {
+   "assessmentType": 0,
+   "courseId": "9000000007",
+   "courseName": "Course N",
+   "cycleGrades": [
+    {
+     "score": "",
+     "cycle": 1,
+     "isCurrentCycle": false,
+     "isFailingGrade": false
+    },
+    {
+     "score": "",
+     "cycle": 2,
+     "isCurrentCycle": true,
+     "isFailingGrade": false
+    }
+   ],
+   "nonGradeColSpan": 0,
+   "nonGradeLabelVisibe": false,
+   "nonGradeVisibility": false,
+   "note": "",
+   "period": "7",
+   "secondaryMeetingTimeLabelVisibe": false,
+   "studentScheduleItemID": 7,
+   "teacher": "Teacher P",
+   "withdrawalDate": "",
+   "withdrawn": false
+  },
+  {
+   "assessmentType": 0,
+   "courseId": "9000000009",
+   "courseName": "Course O",
+   "cycleGrades": [
+    {
+     "score": "",
+     "cycle": 1,
+     "isCurrentCycle": false,
+     "isFailingGrade": false
+    },
+    {
+     "score": "",
+     "cycle": 2,
+     "isCurrentCycle": true,
+     "isFailingGrade": false
+    }
+   ],
+   "nonGradeColSpan": 0,
+   "nonGradeLabelVisibe": false,
+   "nonGradeVisibility": false,
+   "note": "",
+   "period": "8",
+   "secondaryMeetingTimeLabelVisibe": false,
+   "studentScheduleItemID": 8,
+   "teacher": "Teacher P",
+   "withdrawalDate": "",
+   "withdrawn": false
+  }
+ ]
+}

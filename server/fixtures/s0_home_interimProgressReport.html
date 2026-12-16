@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="en"><head>
+<title data-localize="headTitle.ipr">Interim Progress Report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/responsive.dataTables.min.css">
+
+<meta name="_csrf" content="csrf-fixture-token">
+<meta name="_csrf_header" content="X-CSRF-TOKEN">
+<!-- ALC-17 import the tab icon from commonwebportals -->
+<link rel="shortcut icon" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="Bookmark" type="images/x-icon" href="/CommonWebPortals/images/ParentPortal/favicon.ico">
+<link rel="stylesheet" href="/ParentPortal/css/bootstrap.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.dataTables.min.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/fullcalendar.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/jquery.realperson.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/roll.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-toggle.css">
+<link rel="stylesheet" href="/ParentPortal/css/plugins/bootstrap-datepicker3.css">
+
+<link rel="stylesheet" href="/ParentPortal/css/plugins/material.css">
+
+
+
+
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/font-awesome.min.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/animate.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/foundation-datepicker.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/common.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/gap.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/button.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/bar.css">
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/content.css">
+</head><body class="hold-transition sidebar-mini sidebar-open"><input type="hidden" id="urlMainId" value="/ParentPortal">
+<!-- // ALC-34/39 -->
+<link rel="stylesheet" href="/CommonWebPortals/styles/CommonCss/static/css/license.css">
+
+<!-- 
+<link rel="stylesheet" href="/ParentPortal/css/less/defaulttheme.css">
+ -->
+
+
+
+
+<!-- foundation datepicker control language package  end -->
+
+
+<!-- Plugins-->
+
+
+
+
+
+
+
+
+<!-- -->
+
+
+
+
+<!-- foundation-datepicker -->
+
+
+
+<!-- datepicker language package -->
+
+
+
+<!-- color picker start -->
+
+
+
+
+
+<!-- color picker end-->
+
+
+
+
+
+
+
+<!-- LESS -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/ParentPortal/css/less/defaulttheme.css">
+
+
+
+<!--  
+
+
+-->
+<!-- AUS-643 Improved function of left bar-->
+
+
+
+<style>
+thead>tr>th {
+	border: 1px solid grey !important;
+}
+.form-inline .form-group{
+  display:inline-block;
+  width: auto;
+}
+@media (max-width: 767px) {
+.testBorder  {
+    border-right: 0px !important;
+    border-bottom: 0px !important;
+}
+</style>
+
+
+
+
+
+
+	<div class="wrapper">
+		<button id="skipNav" data-localize="label.skipNav"></button>
+<!--Loading style-->
+
+<!-- <div class="text-center">
+    <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+    &nbsp;<span data-localize="label.loading"></span>
+</div> -->
+
+<!--end Loading style-->
+
+<!-- Navbar -->
+            <nav class="main-header navbar navbar-expand navbar-light clearfix">
+                <!-- Left navbar links -->
+                <ul class="navbar-nav menuIconList">
+                    <li class="nav-item">
+                        <button class="nav-link menuList tab-click" data-widget="pushmenu" aria-label="" data-localize="label.collapseOrExpand" data-localize-nottext="true"><i class="fa fa-bars"></i></button>
+                    </li>
+                </ul>
+
+
+
+                <!-- Right navbar links -->
+                <ul class="navbar-nav nav-right">
+                    <!-- Notifications Dropdown Menu -->
+                    
+                    <li class="nav-item dropdown messageDropdown">
+                        <button class="nav-link tab-click" data-toggle="dropdown" aria-label="" data-localize="label.notification" data-localize-nottext="true" aria-owns="studentList">
+                            <i class="fa fa-bell-o" aria-hidden="true"></i>
+                            <span class="navbar-badge" id="selected-student-unread-alerts">5</span>
+                        </button>
+                        <ul class="dropdown-menu msg-list list-unstyled dropdown-menu-right" id="studentList" role="listbox">
+                            <li>
+                                <a href="/ParentPortal/alerts" class="text-center" role="option">
+                                    <strong data-localize="label.seeAllAlerts"></strong>&nbsp;
+                                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link help-link tab-click" onclick="clickHelp('false' == ''?'':false)" href="javascript:void(0)" role="link" aria-label="" data-localize="label.goToHelpPage" data-localize-nottext="true">
+                            <i class="fa fa-question-circle"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="nav-link dropdown">
+                            <button class="btn btn-default dropdown-toggle tab-click" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" role="button" aria-label="" data-localize="label.usersDropdown" data-localize-nottext="true">
+                                <i class="fa fa-user-circle"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu1">
+                                
+                                <li><a href="/ParentPortal/myaccount"><i class="fa fa-user pull-right" aria-hidden="true"></i><span data-localize="summary.myaccount"></span></a></li>
+                                
+                                <li>
+                               
+                               		<a href="javascript:document.getElementById('logoutForm').submit()">
+                               			<i class="fa fa-sign-out pull-right" aria-hidden="true"></i>
+                               			<span data-localize="summary.logout"></span>
+                               		</a>
+	        						<form action="/ParentPortal/logoutPP" method="post" id="logoutForm">
+                                		<input type="hidden" name="_csrf" value="csrf-fixture-token">
+                                		 <input type="submit" style="display:none" value="submit">
+                                	</form>
+                                
+                                
+                                </li>
+                            </ul>
+                        </div>
+
+                    </li>
+                    
+                </ul>
+            </nav>
+            <!-- /.navbar -->
+		<!-- Main Sidebar Container -->
+
+<input type="hidden" id="maxTimeoutTime" value="5400">
+<aside class="main-sidebar sidebar-dark-primary">
+    <div class="scroll_wrap">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- My Account Hide -->
+            <!-- Logo -->
+            <div class="navbar nav_title">
+                <a href="/ParentPortal/home" class="site-title">
+                    <img src="/ParentPortal/images/ascender_logo.png" alt="" class="mCS_img_loaded" data-localize="label.logoAlt">
+                </a>
+                <ul class="navbar-nav menuIconList">
+                    <li class="nav-item">
+                        <button class="nav-link menuList" data-widget="pushmenu" aria-label="" data-localize="label.collapseOrExpand" data-localize-nottext="true"><i class="fa fa-bars"></i></button>
+                    </li>
+                </ul>
+            </div>
+
+            <p id="dropDownTips" class="forAria" data-localize="label.dropDownTips" aria-hidden="true"></p>
+            
+                <!-- Sidebar user panel -->
+                <div class="user-panel pb-3 d-flex">
+                    
+                        <!-- <div id="selected-student-picture" class="image"
+                             style="background-image:url(/PicturesDirectory/000000/900001.jpg?uploadTime=1797360336314)">
+                        </div>-->
+                        <div id="selected-student-picture" class="image" style="background-image:url('/ParentPortal/getStudentPicture/900001')"></div>
+                        <div class="info">
+                            <span data-localize="summary.selectstudent"></span>
+                            
+                                <h2 id="selectedstudentname">Alex Example</h2>
+                            
+                        </div>
+                    
+                </div>
+
+
+                <div class="menu-section">
+                    
+                        <h3><span data-localize="summary.district"></span>:</h3>
+                        <ul class="nav side-menu campusList partialResults" data-url="">
+                            <li class="nonSelectable">
+                            <span>
+                                <i class="fa fa-building" aria-hidden="true"></i> &nbsp;
+                                <span class="inline-block"></span>
+                            </span>
+                            </li>
+                        </ul>
+                        <h3><span data-localize="summary.campus"></span>:</h3>
+                        <ul class="nav side-menu campusList partialResults" data-url="">
+                            <li class="nonSelectable">
+                        <span>
+                            <i class="fa fa-building" aria-hidden="true"></i>
+                            
+                                &nbsp;
+                                
+                                <span class="inline-block" id="selected-campus-name">Example Elementary</span>
+                            
+                        </span>
+                            </li>
+                        </ul>
+                    
+                    <h3 class="menu-title">
+                        <span data-localize="summary.student"></span>:
+                        <button data-target="#addStudentModal" id="addStudentNavLink" data-toggle="modal" class="btn
+                        btn-theme-outline btn-xs pull-right" data-localize="summary.addstudent">
+                        </button>
+                        <span class="clearfix"></span>
+                        <!-- INNER PANEL BREAK -->
+                    </h3>
+                    
+                        <nav>
+                            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" data-accordion="false">
+                                <li class="nav-item has-treeview m-b-35">
+                                    <button class="nav-link" aria-haspopup="true" aria-describedby="dropDownTips">
+                                        <i class="nav-icon fa fa-users" aria-hidden="true"></i>
+                                        <span class="nav-right-part">
+                                            <i class="i-word" data-localize="summary.mystudent"></i>
+                                            <i class="right fa fa-angle-down"></i>
+                                        </span>
+                                    </button>
+                                    <ul class="nav nav-treeview">
+                                        
+                                            <li class="nav-item student-list-panel  activeStu">
+                                                <button class="nav-link selectstudentbyid" data-id="900001">
+                                                    <b class="fontNormal">Alex Example</b>
+                                                </button>
+                                            </li>
+                                        
+                                            <li class="nav-item student-list-panel ">
+                                                <button class="nav-link selectstudentbyid" data-id="900002">
+                                                    <b class="fontNormal">Blake Example</b>
+                                                </button>
+                                            </li>
+                                        
+
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                    
+                </div>
+            
+            <!-- / My Account Hide-->
+
+            <!--My Account Show-->
+            <!-- Sidebar Menu -->
+            <nav class="mt-2 ">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" data-accordion="false">
+                    <!-- menu-open -->
+
+                    <li class="menu-section">
+                        <h3><span data-localize="summary.navigation"></span>:</h3>
+
+                    </li>
+
+
+                    <!--start Admin sidebar -->
+                    
+                    <!--end Admin sidebar -->
+                    <li><input type="hidden" id="activeMenu" value=""></li>
+                    
+                        
+                            <li class="nav-item " id="summaryMenu">
+                                <a href="/ParentPortal/home" class="nav-link" data-id="summaryNav">
+                                    <i class="nav-icon fa fa-home" aria-hidden="true"></i>
+                                    <p data-localize="summary.title"></p>
+                                </a>
+                            </li>
+                            <li class="nav-item " id="attendanceMenu">
+                                <a href="/ParentPortal/attendance" class="nav-link" data-id="attendanceNav">
+                                    <i class="nav-icon fa fa-calendar" aria-hidden="true"></i>
+                                    <p data-localize="attendance.title"></p>
+                                </a>
+                            </li>
+                            
+                            <li class="nav-item has-treeview">
+                                <button class="nav-link" aria-haspopup="true" aria-describedby="dropDownTips">
+                                    <i class="nav-icon fa fa-graduation-cap" aria-hidden="true"></i>
+                                    <span class="nav-right-part">
+                                        <i class="i-word" data-localize="summary.grades"></i>
+                                        <i class="right fa fa-angle-down"></i>
+                                    </span>
+                                </button>
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item " id="gradesMenu">
+                                        <a href="/ParentPortal/grades" class="nav-link" data-id="gradesNav">
+                                            <p data-localize="grades.title"></p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item " id="assignmentsMenu">
+                                        <a href="/ParentPortal/assignments" class="nav-link" data-id="assignmentsNav">
+                                            <p data-localize="assignments.title"></p>
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            
+							
+                            
+                                <li class="nav-item " id="immunizationsMenu">
+                                    <a href="/ParentPortal/immunizations" class="nav-link" data-id="immunizationsNav">
+                                        <i class="nav-icon fa fa-user-md" aria-hidden="true"></i>
+                                        <p data-localize="immunizations.title"></p>
+                                    </a>
+                                </li>
+                            
+                            <li class="nav-item " id="alertsMenu">
+                                <a href="/ParentPortal/alerts" class="nav-link" data-id="alertsNav">
+                                    <i class="nav-icon fa fa-bell" aria-hidden="true"></i>
+                                    <p data-localize="alerts.title"></p>
+                                </a>
+                            </li>
+                        
+                        <li class="nav-item" id="linksMenu">
+                            <a href="/ParentPortal/links" class="nav-link" data-id="linksNav">
+                                <i class="nav-icon fa fa-anchor" aria-hidden="true"></i>
+                                <p data-localize="links.title"></p>
+                            </a>
+                        </li>
+                    
+
+                </ul>
+            </nav>
+            <!-- /.sidebar-menu -->
+            <!-- ALC-17 version should be in the bottom of the navigation menu -->
+            <!-- ALC-17 version should be in the bottom of the navigation menu -->
+
+
+<div class="version-Info">
+  <span data-localize="login.versionLabel"></span><span data-localize="login.version"></span><span class="hide" id="lastNumberSpan" data-localize="login.versionLastNumber"></span><span class="hide" id="timeStampSpan"></span>
+</div>
+
+        </div>
+        <div class="scroll_bar">
+            <div class="scroll_slider"></div>
+        </div>
+    </div>
+    <!-- /.sidebar -->
+    <ul class="sidebar-btm">
+        
+            <li>
+                <a class="myAccountToolTip" href="/ParentPortal/myaccount" role="link" aria-label="" data-localize="label.myAccount" data-localize-location="title" data-localize-nottext="true" data-toggle="tooltip" data-placement="top" title="label.myAccount"><i class="fa fa-user"></i></a>
+            </li>
+        
+        <li>
+            
+                <form class="userLogoutForm" action="/ParentPortal/logoutPP" method="post" id="userLogoutForm">
+                    <button class="logoutBtn" type="submit" role="button" aria-label="" data-localize="label.logout" data-localize-nottext="true" data-toggle="tooltip" data-placement="top" data-localize-location="title" title="label.logout">
+                        <i class="fa fa-sign-out"></i>
+                    </button>
+                    <input type="hidden" name="_csrf" value="csrf-fixture-token">
+                </form>
+            
+            
+            <!-- <a href="/ParentPortal/logout" role="logout" aria-label="" data-localize="label.logout" data-localize-notText="true"><i class="fa fa-sign-out"></i></a> -->
+        </li>
+    </ul>
+</aside>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-remove" aria-hidden="true"></i></button>
+                <h4 class="modal-title">
+                    <span class="modal-title h5"><i class="text-primary fa fa-users"></i>
+                        &nbsp;<span data-localize="myaccount.addstu"></span></span>
+                </h4>
+            </div>
+            <form method="post" class="form-horizontal form-signin form-modal" id="addStudentForm" role="form">
+	            <div class="modal-body">
+	                <div class="well well-lg font-15" data-localize="myaccount.enterinfo">
+	                </div>
+                
+                    <div class="form-group">
+                        <label class="control-label-title col-md-3 text-right" title="">
+                            <span data-localize="myaccount.stuportalid"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="studentPortalID" aria-label="" class="form-control" placeholder="" name="portalid" data-localize="myaccount.stuportalid">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label-title col-md-3 text-right">
+                            <span data-localize="myaccount.birthdate"></span>:
+                        </label>
+                        <div class="col-md-4">
+                            <input type="text" id="birthDayDate" aria-label="" class="form-control" placeholder="" data-localize="myaccount.birthdate" name="birthday" maxlength="10" datatype="DATE" onfocus="jsMasking('birthDayDate');" data-type="DATE">
+                        </div>
+                        <div class="col-md-4">
+                            <ul class="validate-list">
+                                <li data-localize="myaccount.format"></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                            <div class="col-md-12" style="display: none" id="idNotExitedErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.idNotExited">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="idBirthNotMatchErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.idBirthNotMatch">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="hasAddedStuErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.hasAddedStu">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="addStudentErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.processingRequest">
+                                </div>
+                            </div>
+                            <div class="col-md-12 successAlerts" style="display: none" id="invalidStudentErrorMsg">
+                                <div class="alertContent alert alert-error" data-dismiss="alert" data-localize="validation.invalidRequest">
+                                </div>
+                            </div>
+                    </div>
+                    <hr>
+                    <div class="form-group text-right m-lr-none">
+                    	<button type="button" class="btn btn-default" data-dismiss="modal" data-localize="myaccount.closebtn"></button>
+                        <button type="button" class="btn btn-primary" id="addStudentBtn" data-localize="myaccount.addstubtn"></button>
+                    </div>
+	            </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end Add Student Modal -->
+
+
+
+
+
+
+		<main class="content-wrapper" tabindex="-1">
+			<section class="content">
+			<div id="sectionDiv" style="display:block; overflow-x: auto; white-space: nowrap;" class="col-md-12 col-lg-12">
+				 <div class="visible-lg text-right no-print">
+                      <button class="  btn btn-primary" id="printRC" onclick="javascript:window.print()">Print Screen</button>
+                  </div>
+			<h3 class="clearfix no-print section-title" data-localize="summary.ipr">Interim Progress Report</h3>
+				<div class="content-bg EMP-detail" style="display:block; overflow-x: auto; white-space: nowrap;">
+						<div class="x-content iprElementary-cont">
+							<div class="row content-white m-lr-none">
+							<div class="col-md-12" style="padding:0px; border: 0px solid;">
+								<div id="DataTables_SecondaryGrade_wrapper" class=" dataTables_wrapper form-inline">
+									<div id="tableDiv">
+										<table class="table table-bordered dataTable compact" data-res-target="tr" data-table-sortable="false" id="DataTables_Secondary2SemGrades" role="grid" style="background-color:white">
+											<thead class="sortHead">
+												<tr>
+													<th colspan="1" class="text-left">
+													<!-- AMP-1944 Accessibility issues -->
+													<label class="control-label col-lg-12"></label>
+														<div class="clearfix">
+														  
+														</div>
+														<div class="clearfix">
+														    
+														</div>	
+														<div class="clearfix">
+															
+														</div>
+														</th>
+													<th><label class="control-label  col-lg-3">Student: </label>
+														
+														<div class="w-auto"></div>
+														<div class="clearfix">
+															<label class="control-label col-lg-3">Grade:
+															</label>
+															
+																<label class="control-label col-lg-1">Track: </label>
+															
+														</div>
+														<div class="clearfix">
+															<label class="control-label col-lg-3">Address:
+															</label>
+															
+														</div>
+														<div class="clearfix">
+															<span class="control-label col-lg-3"></span>
+															
+														</div>
+														</th>
+													<th><label class="col-md-2 control-label">Sem:</label>
+														
+
+														<label class="col-md-2 control-label">Cyc:</label>
+														
+
+														<div class="clearfix">
+															<label class="col-md-4 control-label">Control
+																Nbr:</label>
+														
+														</div>
+														<div class="clearfix">
+															<label class="col-md-4 control-label">School
+																Year:</label> 
+																
+																<label class="col-md-8  control-label">2026-2027</label>
+																
+														</div>
+														<div class="clearfix">
+															<label class="col-md-4 control-label">Date
+																Run:</label> 
+																
+														</div></th>
+
+												</tr>
+											</thead>
+											<tbody></tbody>
+										</table>
+									</div>
+								</div>
+								</div>
+							<div class="col-md-12 col-lg-12 col-sm-12 col-xs-12" style="padding:0px;">
+									<div class="col-md-12 col-lg-12 testBorder" style="border: 1px solid ;  border-bottom: none;   border-top: none;  padding:10px 0px 10px 10px; display:none">
+										<form class="form-inline autoXWrap">
+											<table>
+												<tbody><tr>
+													<td>
+														<div class="col-xs-2 form-group">
+															<label for="adaAttendance" class="control-label text-center " style="margin-top: 5px;"><strong>ADA
+																	Attendance</strong></label>
+														</div>
+													</td>
+													<td>
+														<div class="col-xs-2 form-group">
+														<!-- AMP-1944 Accessibility issues -->
+															<label for="adaDaysPresent" class="control-label text-center" style="margin-top: 5px;">Days Present:</label><input type="text" style="width:50px;" id="adaDaysPresent" name="adaDaysPresent" class="text-center form-control" readonly="" value="">
+														</div>
+													</td>
+													<td>
+														<div class="col-xs-2 form-group">
+														  <!-- AMP-1944 Accessibility issues -->
+															<label for="adaDaysAbsent" class="control-label" style="margin-top: 5px;">Days Absent:</label><input type="text" style="width:50px;" id="adaDaysAbsent" name="adaDaysAbsent" class="text-center form-control" readonly="" value="">
+														</div>
+													</td>
+													<td>
+														<div class="col-xs-2 form-group">
+														  <!-- AMP-1944 Accessibility issues -->
+															<label for="adaExcused" class="control-label" style="margin-top: 5px;">Excused:</label><input type="text" style="width:50px;" id="adaExcused" name="adaExcused" class="text-center form-control" readonly="" value="">
+														</div>
+													</td>
+													<td>
+														<div class="col-xs-2 form-group">
+														<!-- AMP-1944 Accessibility issues -->
+															<label for="adaunExcused" class="control-label" style="margin-top: 5px;">Unexcused:</label><input type="text" style="width:50px;" id="adaunExcused" name="adaunExcused" class="text-center form-control" readonly="" value="">
+														</div>
+													</td>
+													<td>
+														<div class="col-xs-2 form-group">
+														<!-- AMP-1944 Accessibility issues -->
+															<label for="adaTardy" class="control-label" style="margin-top: 5px;">Times Tardy:</label><input type="text" style="width:50px;" id="adaTardy" name="adaTardy" class="text-center form-control" readonly="" value="">
+														</div>
+													</td>
+												</tr>
+											</tbody></table>
+										</form>
+										
+										
+
+									</div>
+
+
+									<div class="col-md-12 col-lg-12 col-sm-12" style="border: 1px solid; display:block">
+										<div id="DataTables_iprReport_wrapper" class="dataTables_wrapper form-inline">
+											<div class="row autoXWrap">
+												<table class="table table-striped dataTable-init dataTable compact" data-res-target="tr" data-table-sortable="false" id="DataTables_iprReport" role="grid">
+													<thead class="sortHead">
+														<tr>
+															</tr><tr>
+															<th rowspan="2" class="text-center ">Course Number</th>
+															<th rowspan="2" class="text-center ">Course Title</th>
+															<th rowspan="2" class="text-center ">Period</th>
+															<th rowspan="2" class="text-center ">Teacher Name</th>
+															<th rowspan="2" class="text-center ">Curr Avg </th>
+															<!-- AMP-2046 -->
+														    
+															<th rowspan="2" class="text-center ">Overall Avg</th>
+															
+															<th rowspan="2" class="text-center ">Comment Codes</th>
+															<th rowspan="2" class="text-center ">Notes</th>
+														</tr>
+														
+													</thead>
+													<tbody id="stuGradesDetails">
+													
+														
+													</tbody>
+														
+													<tfoot>
+													<tr>
+														<th colspan="12" style="background: linear-gradient(#d4d4d4, #ededed);background-color: #ededed;">Explanation of Comment Codes Used </th>
+														
+													</tr>
+													<tr>
+													<!-- AMP-1944 Accessibility issues -->
+														
+														   
+														   <td colspan="12" class="text-left"></td>
+														   
+													    
+													</tr>
+												</tfoot>
+										
+												</table>
+											</div>
+										</div>
+									</div>
+								<div class="col-md-12" style="padding:0px; display:none">
+
+									<div class="col-md-12" style="border: 1px solid">
+										<div id="DataTables_elementaryGrade_wrapper" class="dataTables_wrapper form-inline">
+											<div class="row autoXWrap">
+												<table class="table table-striped dataTable-init dataTable " data-res-target="tr" data-table-sortable="false" id="DataTables_ElementaryGrades" role="grid">
+													<thead class="sortHead">
+														<tr>
+															<th class="text-center">Course Number</th>
+															<th class="text-center">Course Title</th>
+															<th class="text-center">Period</th>
+															<th class="text-center">Teacher Name</th>
+															<th class="text-center">Curr Avg</th>
+															<th class="text-center">Overall Avg</th>
+															<th class="text-center">Comment Codes</th>
+															<th class="text-center">Notes</th>
+														</tr>
+													</thead>
+													<tbody id="stuGradesDetails">
+														
+														
+													</tbody>
+													<tfoot>
+													<tr>
+													<th colspan="12" style="background: linear-gradient(#d4d4d4, #ededed);background-color: #ededed;">Explanation of Comment Codes Used</th>
+													</tr>
+													<tr>
+														<!-- AMP-1944 Accessibility issues -->
+														
+														   
+														   <td colspan="12" class="text-left"></td>
+														   
+													    
+													</tr>
+												</tfoot>
+												</table>
+											</div>
+										</div>
+									</div>
+
+
+								</div>
+							</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+	 <footer class="main-footer">
+   <strong>Copyright © 2020 by the Texas Computer Cooperative.&nbsp;</strong> All
+    rights reserved.&nbsp;
+    <strong>Host: 10.0.0.1</strong>
+</footer>
+<div class="loadingOn" style="display:none;" id="loadingOn">
+  <div class="loadEffect">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+  </div>
+</div>
+<!-- ALC-39 -->
+
+
+
+
+
+
+
+
+
+	
+	
+			
+
+</body></html>

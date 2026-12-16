@@ -1,0 +1,24 @@
+{
+ "code": 1,
+ "message": "Success",
+ "data": [
+  {
+   "assignment": "Assignment 5",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course L",
+   "dueDate": "",
+   "failingGrade": false,
+   "grade": "96"
+  },
+  {
+   "assignment": "Assignment 64",
+   "assignmentNote": "",
+   "category": "Daily (Grades 3-5)",
+   "course": "Course M",
+   "dueDate": "10/08/26",
+   "failingGrade": false,
+   "grade": "96"
+  }
+ ]
+}
