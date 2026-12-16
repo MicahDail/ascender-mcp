@@ -26,7 +26,7 @@ Session expiry (**verified-live**): without a valid session, `GET /ParentPortal/
 The selected student is **server-side session state**. The sidebar lists students as `button.selectstudentbyid` elements with `data-id`.
 
 - `GET /ParentPortal/home/summary/{studentId}` selects that student in the session and returns JSON (summary, schedule, campus term info). **verified-live**
-- Pages that depend on the session student (grades, assignments, immunizations, report cards, links) return data for whichever student was selected last. **verified-live** (responses differed after switching students)
+- Pages that depend on the session student (grades, assignments, report cards, links) return data for whichever student was selected last. **verified-live** (responses differed after switching students)
 - Other page-specific switch endpoints exist in the JavaScript: `GET /ParentPortal/grades/selectStudent`, `GET /ParentPortal/assignments/selectStudent`, `GET /ParentPortal/home/selectStudent/{id}`. **inferred**; the server uses `/home/summary/{id}` instead.
 - Attendance and alerts take the student id in the path, so they do not depend on the selection. **inferred** from the URL shape; the server still selects the student first and serializes all calls.
 
@@ -49,7 +49,7 @@ Because selection is shared session state, the MCP server runs every tool call u
 | `GET /ParentPortal/home/electronicReportCard` | HTML report card (header, course grades by grading period, attendance, narrative). For the student whose summary has `isERCDetailsAvailable: 0` the portal returned its "Oops! Something went wrong." error page | `ascender_get_report_card` | verified-live |
 | `GET /ParentPortal/ElementaryReportCards` | HTML; content area empty for both students. Selecting a student there submits a POST form, which the server does not do | `ascender_get_skills_report_card` | verified-live (empty) |
 | `GET /ParentPortal/home/interimProgressReport` | HTML; blank template for both students | `ascender_get_interim_progress` | verified-live (blank) |
-| `GET /ParentPortal/immunizations/getImmunization` | JSON: `data[]` (immunizationDescr, seriesDescr, dosage, immunizDate, exemption, reaction) | `ascender_get_immunizations` | verified-live |
+| `GET /ParentPortal/immunizations/getImmunization` | not documented | not exposed (intentionally) | known |
 | `GET /ParentPortal/alerts/viewalerts/{studentId}?viewRead={bool}&viewCurrentYear={bool}` | JSON: `alertList[]`, `unreadAlertCount` | `ascender_list_alerts` | verified-live (both true) |
 | `GET /ParentPortal/links` | HTML; content empty | `ascender_list_links` | verified-live (empty) |
 | `GET /ParentPortal/myaccount` | HTML: student profile panels and associated portal users; also security settings, which are not returned | `ascender_get_account_info` | verified-live |
@@ -88,7 +88,6 @@ Rule: each tool returns exactly one data source. Tools never blend, merge or fal
 | `ascender_get_report_card` | `/home/electronicReportCard` |
 | `ascender_get_skills_report_card` | `/ElementaryReportCards` |
 | `ascender_get_interim_progress` | `/home/interimProgressReport` |
-| `ascender_get_immunizations` | `immunizations/getImmunization` |
 | `ascender_list_alerts` | `alerts/viewalerts/{studentId}` |
 | `ascender_list_links` | `/links` |
 | `ascender_get_account_info` | `/myaccount` |

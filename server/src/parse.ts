@@ -238,19 +238,6 @@ export function parseAttendanceCalendar(d: any) {
   return { months: Object.keys(titles).sort().map((k) => titles[k]), events };
 }
 
-export function parseImmunizations(d: any) {
-  const rows = Array.isArray(d?.data) ? d.data : [];
-  return rows.map((r: any) => ({
-    immunization: nul(r.immunizationDescr) || nul(r.immunizationType),
-    series: nul(r.seriesDescr),
-    dose: nul(r.dosage),
-    date: nul(r.immunizDate),
-    exemption: nul(r.exemptionDescr) || nul(r.exemption),
-    affidavitDate: nul(r.affidavitDate),
-    reaction: nul(r.reaction),
-  }));
-}
-
 export function parseAlerts(d: any) {
   const rows = Array.isArray(d?.alertList) ? d.alertList : [];
   return {

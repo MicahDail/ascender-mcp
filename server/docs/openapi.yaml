@@ -169,11 +169,11 @@ paths:
         "200": { description: "JSON { calendarAttendanceMap, calendarTitleMap }" }
   /ParentPortal/immunizations/getImmunization:
     get:
-      summary: Immunization records for the session student
-      x-status: verified-live
-      x-mcp-tools: [ascender_get_immunizations]
+      summary: Known endpoint, intentionally not exposed by this MCP server
+      x-status: known
+      x-mcp-tools: []
       responses:
-        "200": { description: "JSON { data[] }" }
+        "200": { description: "Not exposed" }
   /ParentPortal/alerts/viewalerts/{studentId}:
     get:
       summary: Alerts for a student (reading does not mark them read)

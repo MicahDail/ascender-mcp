@@ -31,7 +31,6 @@ const TOOLS = [
   "ascender_get_attendance_detail",
   "ascender_get_attendance_totals",
   "ascender_get_cycle_grades",
-  "ascender_get_immunizations",
   "ascender_get_interim_progress",
   "ascender_get_report_card",
   "ascender_get_semester_grades",
@@ -197,7 +196,7 @@ describe("MCP server", () => {
     expect(n.students.every((s: any) => !s.error)).toBe(true);
   });
 
-  it("assignments, attendance, immunizations, alerts", async () => {
+  it("assignments, attendance, alerts", async () => {
     const { c, fp } = clientWith();
     await connect(c);
     const asg = parse(await mcp.callTool({ name: "ascender_list_assignments", arguments: {} }));
@@ -216,8 +215,6 @@ describe("MCP server", () => {
     const tot = parse(await mcp.callTool({ name: "ascender_get_attendance_totals", arguments: { semester: 1 } }));
     expect(tot.students[0].totals.excused).toBe(3);
     expect(tot.students[0].calendarEvents).toBeUndefined();
-    const imm = parse(await mcp.callTool({ name: "ascender_get_immunizations", arguments: {} }));
-    expect(imm.students.map((s: any) => s.count)).toEqual([27, 30]);
     const al = parse(await mcp.callTool({ name: "ascender_list_alerts", arguments: {} }));
     expect(al.students.map((s: any) => s.count)).toEqual([5, 0]);
     expect(fp.calls.some((x) => /saveAlert|markallread|alertsetting|update/i.test(x.path))).toBe(false);
@@ -264,7 +261,6 @@ describe("MCP server", () => {
       ascender_get_attendance_detail: /detailattendance/,
       ascender_get_attendance_calendar: /calendetview/,
       ascender_get_report_card: /electronicReportCard/,
-      ascender_get_immunizations: /getImmunization/,
       ascender_list_alerts: /viewalerts/,
       ascender_list_links: /\/ParentPortal\/links/,
       ascender_get_account_info: /myaccount/,
@@ -286,7 +282,7 @@ describe("MCP server", () => {
     const [g, a, i] = await Promise.all([
       mcp.callTool({ name: "ascender_get_cycle_grades", arguments: {} }),
       mcp.callTool({ name: "ascender_list_assignments", arguments: {} }),
-      mcp.callTool({ name: "ascender_get_immunizations", arguments: {} }),
+      mcp.callTool({ name: "ascender_list_alerts", arguments: {} }),
     ]);
     for (const r of [g, a, i]) expect(parse(r).students.map((s: any) => s.name)).toEqual(["Alex Example", "Blake Example"]);
     // Each session-dependent response must come from the student selected right before it.
@@ -294,12 +290,12 @@ describe("MCP server", () => {
     for (const call of fp.calls) {
       const m = call.path.match(/home\/summary\/(\d+)/);
       if (m) current = m[1];
-      if (/getCycleGrades|findAssignments|getImmunization|getCycleContent/.test(call.path)) expect(call.student).toBe(current);
+      if (/getCycleGrades|findAssignments|viewalerts|getCycleContent/.test(call.path)) expect(call.student).toBe(current);
     }
     // Grades data for student index 0 vs 1: verify content matches selection
     expect(parse(g).students[0].courses).toHaveLength(7);
     expect(parse(g).students[1].courses).toHaveLength(8);
-    expect(parse(i).students.map((s: any) => s.count)).toEqual([27, 30]);
+    expect(parse(i).students.map((s: any) => s.count)).toEqual([5, 0]);
   });
 
   it("re-logs in once when the session expires", async () => {

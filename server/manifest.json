@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "ascender-mcp",
   "display_name": "Ascender Parent Portal (unofficial, read-only)",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Unofficial read-only MCP server for the Ascender Parent Portal (district SIS: grades, attendance, report cards). Uses the portal's private pages.",
   "author": {
     "name": "Micah Dail"

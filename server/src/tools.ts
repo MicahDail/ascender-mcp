@@ -289,17 +289,6 @@ export function registerTools(server: McpServer, client: AscenderClient) {
   );
 
   server.registerTool(
-    "ascender_get_immunizations",
-    { title: "Immunizations", description: "Immunization records for all students: vaccine, series, dose, date, exemptions.", inputSchema: {}, annotations: RO },
-    wrap(async () =>
-      allStudents(async () => {
-        const list = P.parseImmunizations(await client.getJson("/ParentPortal/immunizations/getImmunization"));
-        return { count: list.length, immunizations: list };
-      }),
-    ),
-  );
-
-  server.registerTool(
     "ascender_list_alerts",
     {
       title: "Alerts",

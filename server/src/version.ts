@@ -1,2 +1,2 @@
 /** Single source for the server version; kept equal to package.json by tests/sync.test.ts. */
-export const VERSION = "0.3.4";
+export const VERSION = "0.3.5";

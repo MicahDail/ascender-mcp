@@ -3,11 +3,11 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
 
-An unofficial, **read-only** [Model Context Protocol](https://modelcontextprotocol.io) server for the **Ascender Parent Portal**, the parent view of the Ascender student information system used by Texas school districts (for example `https://portals10.ascendertx.com/ParentPortal/login?distid=<district>`). It gives an AI assistant 17 tools for grades and assignment detail, the assignment list, attendance, the schedule, report cards, interim progress reports, immunizations, alerts, links and account info.
+An unofficial, **read-only** [Model Context Protocol](https://modelcontextprotocol.io) server for the **Ascender Parent Portal**, the parent view of the Ascender student information system used by Texas school districts (for example `https://portals10.ascendertx.com/ParentPortal/login?distid=<district>`). It gives an AI assistant 16 tools for grades and assignment detail, the assignment list, attendance, the schedule, report cards, interim progress reports, alerts, links and account info.
 
 > **Unofficial private API.** Ascender publishes no public API or documentation for parents. This server signs in the way the web portal does (form login with a CSRF token and session cookies) and reads the same pages and AJAX endpoints the portal reads. Ascender or a district can change any of this without notice, which can break the server. It is not affiliated with or endorsed by Ascender or any school district. Use it only with your own account and keep request volume modest.
 
-> **Official school records.** Grades, attendance, report cards and immunizations returned here are the district's official records as shown in the parent portal. They can lag behind what teachers have entered, and the school or district is the authoritative source.
+> **Official school records.** Grades, attendance and report cards returned here are the district's official records as shown in the parent portal. They can lag behind what teachers have entered, and the school or district is the authoritative source.
 
 **Contents:** [Features](#features) · [Quick start](#quick-start) · [Find your district](#find-your-district) · [Configuration](#configuration) · [Tools](#tools) · [Tool reference](#tool-reference) · [How it works](#how-it-works) · [Data notes and caveats](#data-notes-and-caveats) · [Troubleshooting](#troubleshooting) · [Security and privacy](#security-and-privacy) · [Development](#development) · [Changelog and license](#changelog-and-license)
 
@@ -20,7 +20,6 @@ Things you can ask an assistant that has this server connected:
 - **Attendance:** "How many absences or tardies does each child have this semester, and on which days?"
 - **Schedule:** "What classes does each child have, with which teachers?" (from the summary)
 - **Report cards:** "Show the latest report card for each child."
-- **Immunizations:** "Are the immunization records complete?"
 - **Alerts:** "Are there any grade alerts?"
 
 Each tool returns exactly **one** data source (one portal endpoint). Tools never blend or fall back across sources; an assistant combines tools when it needs several data points.
@@ -178,7 +177,7 @@ Set the credentials as environment variables in the same shell. The HTTP transpo
 #### Claude Desktop: .mcpb bundle (from source)
 
 ```bash
-npm run mcpb     # writes mcpb-build/ascender-mcp-0.3.4.mcpb
+npm run mcpb     # writes mcpb-build/ascender-mcp-0.3.5.mcpb
 ```
 
 Open the `.mcpb` file with Claude Desktop. Claude Desktop asks for the user name, password and Parent Portal login link and stores the password as a sensitive setting.
@@ -201,7 +200,7 @@ Credentials come only from environment variables or `.env`. Nothing secret, and 
 
 ## Tools
 
-All 17 tools are read-only, return every linked student, and each reads exactly one portal endpoint. Results are minified JSON.
+All 16 tools are read-only, return every linked student, and each reads exactly one portal endpoint. Results are minified JSON.
 
 | Tool | Source | Description |
 | --- | --- | --- |
@@ -218,7 +217,6 @@ All 17 tools are read-only, return every linked student, and each reads exactly 
 | `ascender_get_report_card` | `/home/electronicReportCard` | Electronic report card, or null with `not_offered` when the portal hides it for a student |
 | `ascender_get_skills_report_card` | `/ElementaryReportCards` | Skills-based report card, or null with `not_offered` when the portal hides it |
 | `ascender_get_interim_progress` | `/home/interimProgressReport` | Interim progress report, or null with `not_offered` when the portal hides it |
-| `ascender_get_immunizations` | `immunizations/getImmunization` | Immunization records |
 | `ascender_list_alerts` | `alerts/viewalerts` | Grade, assignment and attendance alerts (does not mark them read) |
 | `ascender_list_links` | `/links` | Links posted by the district (often empty) |
 | `ascender_get_account_info` | `/myaccount` | Linked students and associated portal users (no security settings) |
@@ -323,10 +321,6 @@ Per student: `offered`, `available`, and `skillsReportCard` or `null`. Hidden bu
 ### `ascender_get_interim_progress`
 
 Per student: `offered`, `available`, and `interimProgressReport` or `null`. Hidden Get IPR button: `reason: "not_offered"`. A blank report: `reason: "blank"`. No parameters.
-
-### `ascender_get_immunizations`
-
-Per student: `count` and `immunizations` (immunization, series, dose, date, exemption, affidavit date, reaction). No parameters.
 
 ### `ascender_list_alerts`
 

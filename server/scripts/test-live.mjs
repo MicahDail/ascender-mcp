@@ -94,7 +94,6 @@ await call("ascender_get_attendance_calendar");
 await call("ascender_get_report_card");
 await call("ascender_get_skills_report_card");
 await call("ascender_get_interim_progress");
-await call("ascender_get_immunizations");
 await call("ascender_list_alerts");
 await call("ascender_list_links");
 await call("ascender_get_account_info");

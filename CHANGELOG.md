@@ -2,6 +2,12 @@
 
 All notable changes to ascender-mcp are documented here.
 
+## [0.3.5] - 2026-12-16
+
+### Removed
+
+- `ascender_get_immunizations`. The server now has 16 tools.
+
 ## [0.3.4] - 2026-12-16
 
 ### Changed
@@ -68,7 +74,7 @@ All notable changes to ascender-mcp are documented here.
 
 ### Added
 
-- First release: unofficial, read-only MCP server for the Ascender Parent Portal, with 13 `ascender_` tools covering summaries, schedules, grades with assignment detail, assignments, attendance, report cards, interim progress reports, immunizations, alerts, links and account info.
+- First release: unofficial, read-only MCP server for the Ascender Parent Portal, with 13 `ascender_` tools covering summaries, schedules, grades with assignment detail, assignments, attendance, report cards, interim progress reports, alerts, links and account info.
 - Form login with CSRF token and session cookies, optional session/roster cache file (mode 600), one re-login on session expiry, and login backoff after a rejected login.
 - Every tool returns all linked students: the server selects each student in turn under a lock and joins results server-side.
 - stdio and optional Streamable HTTP transports, Claude Desktop manifest, offline fixture tests, live smoke test, API map and OpenAPI description.

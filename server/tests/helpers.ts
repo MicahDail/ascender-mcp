@@ -88,7 +88,6 @@ export function fakePortal(opts: FakeOptions = {}) {
     if (p.startsWith("/ParentPortal/attendance/detailattendance/")) return json(fx("s" + (p.endsWith(IDS[1]) ? 1 : 0) + "_detailattendance_sem1.json"));
     if (p.startsWith("/ParentPortal/attendance/totalattendance/")) return json(fx("s" + (p.endsWith(IDS[1]) ? 1 : 0) + "_totalattendance_sem1.json"));
     if (p.startsWith("/ParentPortal/attendance/calendetview/")) return json(fx("s" + (p.endsWith(IDS[1]) ? 1 : 0) + "_calendetview_sem1.json"));
-    if (p === "/ParentPortal/immunizations/getImmunization") return json(fx("s" + i + "_immun.json"));
     if (p.startsWith("/ParentPortal/alerts/viewalerts/")) return json(fx("s" + (p.includes(IDS[1]) ? 1 : 0) + "_alerts.json"));
     if (p === "/ParentPortal/home/electronicReportCard") return res(200, fx("s" + i + "_home_electronicReportCard.html"));
     if (p === "/ParentPortal/ElementaryReportCards") return res(200, fx("s" + i + "_ElementaryReportCards.html"));

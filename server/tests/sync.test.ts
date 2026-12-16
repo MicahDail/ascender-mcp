@@ -57,7 +57,7 @@ describe("docs sync", () => {
     const table = full.slice(full.indexOf("\n## Tools\n"), full.indexOf("\n## Tool reference"));
     const rows = [...table.matchAll(new RegExp("^\\| " + BT + "(" + PREFIX + "_[a-z_]+)" + BT + " \\|", "gm"))].map((m) => m[1]).sort();
     expect(rows).toEqual(names);
-    expect(names.length).toBe(17);
+    expect(names.length).toBe(16);
   });
 
   test.skipIf(!built)("every tool has a reference section, and each section documents exactly its parameters", async () => {

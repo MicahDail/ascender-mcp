@@ -41,7 +41,7 @@ describe("CLI", () => {
       }
       expect(client).toBeTruthy();
       const { tools } = await client!.listTools();
-      expect(tools).toHaveLength(17);
+      expect(tools).toHaveLength(16);
       await client!.close();
       expect((await fetch("http://127.0.0.1:" + port + "/other")).status).toBe(404);
       expect((await fetch("http://127.0.0.1:" + port + "/mcp")).status).toBe(405);

@@ -128,19 +128,19 @@ describe("login and request errors", () => {
         loggedIn = true;
         return undefined;
       }
-      if (loggedIn && u.pathname === "/ParentPortal/immunizations/getImmunization") return html("", 302, { location: "/ParentPortal/login" });
+      if (loggedIn && u.pathname.startsWith("/ParentPortal/alerts/viewalerts/")) return html("", 302, { location: "/ParentPortal/login" });
       return undefined;
     });
     await connect(c);
-    const r: any = await mcp.callTool({ name: "ascender_get_immunizations", arguments: {} });
+    const r: any = await mcp.callTool({ name: "ascender_list_alerts", arguments: {} });
     expect(parse(r).students[0].error.cause).toBe("session_expired");
   });
 
   it("maps HTTP 404 and 500 from a data endpoint to per-student errors", async () => {
     for (const status of [404, 500]) {
-      const { c } = portal((u) => (u.pathname === "/ParentPortal/immunizations/getImmunization" ? html("err", status) : undefined));
+      const { c } = portal((u) => (u.pathname.startsWith("/ParentPortal/alerts/viewalerts/") ? html("err", status) : undefined));
       await connect(c);
-      const d = parse(await mcp.callTool({ name: "ascender_get_immunizations", arguments: {} }));
+      const d = parse(await mcp.callTool({ name: "ascender_list_alerts", arguments: {} }));
       expect(d.students).toHaveLength(2);
       for (const s of d.students) expect(s.error.cause).toBe(status === 404 ? "not_found" : "http_error");
       await mcp.close();
@@ -149,9 +149,9 @@ describe("login and request errors", () => {
 
   it("reports non-JSON and invalid JSON from a JSON endpoint", async () => {
     for (const body of ["<html>not json</html>", "{broken", "[broken"]) {
-      const { c } = portal((u) => (u.pathname === "/ParentPortal/immunizations/getImmunization" ? jsonRes(body) : undefined));
+      const { c } = portal((u) => (u.pathname.startsWith("/ParentPortal/alerts/viewalerts/") ? jsonRes(body) : undefined));
       await connect(c);
-      const d = parse(await mcp.callTool({ name: "ascender_get_immunizations", arguments: {} }));
+      const d = parse(await mcp.callTool({ name: "ascender_list_alerts", arguments: {} }));
       expect(d.students[0].error.cause).toBe("parse_error");
       await mcp.close();
     }
@@ -291,8 +291,6 @@ describe("parsers", () => {
     expect(P.parseAttendanceTotals({ totalAttendanceList: [{}] }).courses[0]).toMatchObject({ schoolRelated: 0, excused: 0, unexcused: 0, tardies: 0, totalAbsences: 0 });
     expect(P.parseAttendanceCalendar({})).toBeTruthy();
     expect(P.parseAttendanceCalendar({ calendarAttendanceMap: { "202609": null } })).toBeTruthy();
-    expect(P.parseImmunizations({})).toEqual([]);
-    expect(P.parseImmunizations({ data: [{ immunizationType: "07" }] })[0].immunization).toBe("07");
     expect(P.parseAlerts({})).toMatchObject({ unreadCount: null, alerts: [] });
     expect(P.parseAlerts({ alertList: [{ period: 3 }] }).alerts[0].period).toBe("3");
   });
@@ -456,7 +454,7 @@ describe("startup", () => {
     const client = new Client({ name: "stdio-test", version: "0" });
     await client.connect(transport);
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(17);
+    expect(tools).toHaveLength(16);
     await client.close();
   });
 
