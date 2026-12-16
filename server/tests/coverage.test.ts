@@ -62,7 +62,7 @@ afterEach(async () => {
 describe("config and cache", () => {
   it("configFromEnv reads every variable and falls back to defaults", () => {
     const empty = configFromEnv({});
-    expect(empty).toEqual({ username: undefined, password: undefined, districtId: undefined, baseUrl: "https://portals10.ascendertx.com", cacheFile: undefined, timeoutMs: undefined, minDelayMs: undefined });
+    expect(empty).toEqual({ username: undefined, password: undefined, districtId: undefined, baseUrl: "https://portals10.ascendertx.com", cacheFile: undefined, timeoutMs: undefined, minDelayMs: undefined, hostCacheFile: undefined, autoDiscoverHost: true });
     const full = configFromEnv({
       ASCENDER_USERNAME: "u",
       ASCENDER_PASSWORD: "p",
@@ -72,7 +72,7 @@ describe("config and cache", () => {
       ASCENDER_TIMEOUT_MS: "1234",
       ASCENDER_MIN_DELAY_MS: "5",
     });
-    expect(full).toEqual({ username: "u", password: "p", districtId: "000000", baseUrl: "https://portal.example.test", cacheFile: "/tmp/x.json", timeoutMs: 1234, minDelayMs: 5 });
+    expect(full).toEqual({ username: "u", password: "p", districtId: "000000", baseUrl: "https://portal.example.test", cacheFile: "/tmp/x.json", timeoutMs: 1234, minDelayMs: 5, hostCacheFile: undefined });
     expect(configFromEnv().baseUrl).toMatch(/^https:\/\//);
   });
 

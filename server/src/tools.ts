@@ -72,7 +72,7 @@ export function registerTools(server: McpServer, client: AscenderClient) {
         const c = campusOf(summary);
         return { currentSemester: c.currentSemester, currentCycle: c.currentCycle };
       });
-      return { ok: data.students.every((s: Any) => !s.error), baseUrl: client.cfg.baseUrl, districtIdConfigured: !!client.cfg.districtId, cacheFile: client.cfg.cacheFile ? "configured" : "none", ...data, stats: client.stats() };
+      return { ok: data.students.every((s: Any) => !s.error), ...client.hostInfo(), districtIdConfigured: !!client.cfg.districtId, cacheFile: client.cfg.cacheFile ? "configured" : "none", ...data, stats: client.stats() };
     }),
   );
 

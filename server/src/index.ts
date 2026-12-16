@@ -38,7 +38,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.includes("--help") || args.includes("-h")) {
     console.error(
-      "ascender-mcp — unofficial read-only Ascender Parent Portal MCP server\n\nUsage:\n  ascender-mcp            run over stdio (default)\n  ascender-mcp --http [--port 3335]   run Streamable HTTP on 127.0.0.1 (endpoint /mcp)\n\nEnv: ASCENDER_USERNAME + ASCENDER_PASSWORD + ASCENDER_DISTRICT_ID. See README.",
+      "ascender-mcp — unofficial read-only Ascender Parent Portal MCP server\n\nUsage:\n  ascender-mcp            run over stdio (default)\n  ascender-mcp --http [--port 3335]   run Streamable HTTP on 127.0.0.1 (endpoint /mcp)\n\nEnv: ASCENDER_USERNAME + ASCENDER_PASSWORD + ASCENDER_PORTAL_URL (or ASCENDER_DISTRICT_ID). See README.",
     );
     return;
   }

@@ -9,7 +9,7 @@ An unofficial, **read-only** [Model Context Protocol](https://modelcontextprotoc
 
 > **Official school records.** Grades, attendance, report cards and immunizations returned here are the district's official records as shown in the parent portal. They can lag behind what teachers have entered, and the school or district is the authoritative source.
 
-**Contents:** [Features](#features) · [Quick start](#quick-start) · [Configuration](#configuration) · [Tools](#tools) · [Tool reference](#tool-reference) · [How it works](#how-it-works) · [Data notes and caveats](#data-notes-and-caveats) · [Troubleshooting](#troubleshooting) · [Security and privacy](#security-and-privacy) · [Development](#development) · [Changelog and license](#changelog-and-license)
+**Contents:** [Features](#features) · [Quick start](#quick-start) · [Find your district](#find-your-district) · [Configuration](#configuration) · [Tools](#tools) · [Tool reference](#tool-reference) · [How it works](#how-it-works) · [Data notes and caveats](#data-notes-and-caveats) · [Troubleshooting](#troubleshooting) · [Security and privacy](#security-and-privacy) · [Development](#development) · [Changelog and license](#changelog-and-license)
 
 ## Features
 
@@ -29,14 +29,14 @@ Every call returns data for **all** students linked to the parent account. There
 
 ## Quick start
 
-**Requirements:** Node.js 22 or newer, and an Ascender Parent Portal account (user name and password) plus your district id (the `distid` value in your portal login URL).
+**Requirements:** Node.js 22 or newer, and an Ascender Parent Portal account (user name and password) plus your district's Parent Portal login link (see [Find your district](#find-your-district)).
 
 ### 1. Run the server with npx
 
 No clone or build step is needed. `npx` downloads the package from npm and runs it (the process waits for an MCP client on stdin; press Ctrl+C to stop):
 
 ```bash
-ASCENDER_USERNAME=your-username ASCENDER_PASSWORD=... ASCENDER_DISTRICT_ID=000000 npx -y ascender-mcp
+ASCENDER_USERNAME=your-username ASCENDER_PASSWORD=... ASCENDER_PORTAL_URL="https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX" npx -y ascender-mcp
 ```
 
 In normal use you do not start it by hand: your MCP client launches it, with the credentials in the client configuration (see below). Credentials can also go in a `.env` file in the working directory (see `.env.example`). The file is read from the working directory unless `ASCENDER_ENV_FILE` is set, and it never overrides variables already in the environment.
@@ -44,6 +44,54 @@ In normal use you do not start it by hand: your MCP client launches it, with the
 To install the `ascender-mcp` command globally instead, run `npm install -g ascender-mcp`.
 
 **From source:** if you have a copy of the source tree, run `npm ci && npm run build` in `server/` and start the server with `node dist/index.js` (or point the client at `dist/index.js` instead of `npx`).
+
+### Find your district
+
+Ascender hosts districts on numbered servers, such as `portals10.ascendertx.com` or `portals20.ascendertx.com`, and picks the district from the `distid` value in the login link. The easiest setup is to copy the whole login link from your district's website:
+
+1. Open your school district's website and find its **Parent Portal** link. It looks like `https://portals20.ascendertx.com/ParentPortal/login?distid=XXXXXX` (some districts link to `loginNN.ascendertx.com/ParentPortal/login.html?distid=XXXXXX`, which works too).
+2. Set `ASCENDER_PORTAL_URL` to that link. The server reads the host and the district id from it. A `loginNN` host is mapped to the matching `portalsNN` host, which serves the portal pages.
+3. Set `ASCENDER_USERNAME` and `ASCENDER_PASSWORD` to your own parent account.
+
+If you only know the district id, set `ASCENDER_DISTRICT_ID` and leave the host unset. On the first call the server checks the public login page of each numbered host (`portals10`, then `portals20`, then the other numbered hosts from `portals01` to `portals20`) until it finds the one that shows your district, without logging in. It remembers the result in `~/.cache/ascender-mcp/hosts.json`, so later starts do not probe again. If the host you configured does not serve your district, the server looks for the right one the same way.
+
+`ascender_healthcheck` reports the host in use (`baseUrl`) and how it was chosen (`hostSource`: `portal_url`, `configured`, `cache`, `discovered` or `default`).
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "ascender": {
+      "command": "npx",
+      "args": ["-y", "ascender-mcp"],
+      "env": {
+        "ASCENDER_USERNAME": "your-username",
+        "ASCENDER_PASSWORD": "your-password",
+        "ASCENDER_PORTAL_URL": "https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX"
+      }
+    }
+  }
+}
+```
+
+Rakazo (same `mcpServers` shape; or with only the district id, which lets the server find the host):
+
+```json
+{
+  "mcpServers": {
+    "ascender": {
+      "command": "npx",
+      "args": ["-y", "ascender-mcp"],
+      "env": {
+        "ASCENDER_USERNAME": "your-username",
+        "ASCENDER_PASSWORD": "your-password",
+        "ASCENDER_DISTRICT_ID": "XXXXXX"
+      }
+    }
+  }
+}
+```
 
 ### 2. Connect a client
 
@@ -130,7 +178,7 @@ Set the credentials as environment variables in the same shell. The HTTP transpo
 #### Claude Desktop: .mcpb bundle (from source)
 
 ```bash
-npm run mcpb     # writes mcpb-build/ascender-mcp-0.3.2.mcpb
+npm run mcpb     # writes mcpb-build/ascender-mcp-0.3.3.mcpb
 ```
 
 Open the `.mcpb` file with Claude Desktop. Claude Desktop asks for the user name, password and district id and stores the password as a sensitive setting.
@@ -143,8 +191,10 @@ Credentials come only from environment variables or `.env`. Nothing secret, and 
 | --- | --- | --- |
 | `ASCENDER_USERNAME` | none | User name for your Ascender Parent Portal account. |
 | `ASCENDER_PASSWORD` | none | Password. Used only for the login form POST. |
-| `ASCENDER_DISTRICT_ID` | none (required) | District id from your portal login URL (`?distid=`). Sent on the login page request. Required: if it is missing, the server fails before contacting the portal with `config_missing`. |
-| `ASCENDER_BASE_URL` | `https://portals10.ascendertx.com` | Portal host. Districts are served from different `portalsN.ascendertx.com` hosts; use the one in your login URL. |
+| `ASCENDER_PORTAL_URL` | none | Your district's full Parent Portal login link, for example `https://portalsNN.ascendertx.com/ParentPortal/login?distid=XXXXXX`. The host and district id are read from it. A `loginNN.ascendertx.com` host is mapped to `portalsNN.ascendertx.com`. |
+| `ASCENDER_DISTRICT_ID` | none | District id from your portal login link (`?distid=`). Needed unless `ASCENDER_PORTAL_URL` contains it. If no district is configured, the server fails with `config_missing` before contacting the portal. |
+| `ASCENDER_BASE_URL` | auto | Portal host. When unset and no `ASCENDER_PORTAL_URL` is given, the server finds the numbered host that serves the district and remembers it. Set it to pin a host. |
+| `ASCENDER_HOST_CACHE_FILE` | `~/.cache/ascender-mcp/hosts.json` | File that remembers which host serves each district id. It holds no credentials or cookies. |
 | `ASCENDER_CACHE_FILE` | unset (memory only) | File for the session cookies and student list, so restarts reuse the session instead of logging in again. Written with mode 600. It holds session cookies, so protect it like a password. |
 | `ASCENDER_TIMEOUT_MS` | `30000` | Per-request timeout in milliseconds. |
 | `ASCENDER_MIN_DELAY_MS` | `350` | Minimum delay between requests to the portal. |
@@ -338,8 +388,8 @@ Errors are returned as JSON with `cause`, `step`, `message` and sometimes `fix`.
 ## Troubleshooting
 
 - `credential_missing`: set `ASCENDER_USERNAME` and `ASCENDER_PASSWORD`.
-- `config_missing`: set `ASCENDER_DISTRICT_ID`.
-- `credential_rejected`: check the user name, password and `ASCENDER_DISTRICT_ID`, and that `ASCENDER_BASE_URL` matches your portal host.
+- `config_missing`: no district is configured, `ASCENDER_PORTAL_URL` could not be read or conflicts with another setting, or no numbered host serves the district id. The error's `fix` field says what to set.
+- `credential_rejected`: check the user name, password and `ASCENDER_DISTRICT_ID`, and that the portal link or host matches your district.
 - `login_backoff`: a login failed in the last 5 minutes; fix the credentials and wait.
 - `parse_error`: the portal's page format may have changed.
 - `rate_limited`: wait before retrying.

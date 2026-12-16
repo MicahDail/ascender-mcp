@@ -26,7 +26,7 @@ export class HttpSession {
   requests = 0;
 
   constructor(
-    public readonly baseUrl: string,
+    public baseUrl: string,
     private readonly opts: { timeoutMs: number; minDelayMs: number; fetchImpl?: typeof fetch } = { timeoutMs: 30000, minDelayMs: 350 },
   ) {}
 
